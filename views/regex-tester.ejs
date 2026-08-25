@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Regex Tester — Test Regular Expressions | PDFKro</title>
+    <meta name="description" content="Test regular expressions (Regex) online. Test pattern matching with global, case-insensitive, and multiline flags, and see highlighted string match offsets. Free.">
+    <meta name="keywords" content="regex tester, regular expression tester, online regex, regex check, regex match highlighter">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/regex-tester">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/regex-tester",
+          "url": "https://pdfkro.com/regex-tester",
+          "name": "Free Online Regex Tester — PDFKro",
+          "description": "Test regular expressions (Regex) online. Test pattern matching with global, case-insensitive, and multiline flags.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro Regex Tester",
+          "url": "https://pdfkro.com/regex-tester",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An interactive utility that tests Javascript regular expressions.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+    <style>
+        .highlighted-text mark {
+            background: rgba(255, 91, 91, 0.4);
+            color: #fff;
+            padding: 2px 0;
+            border-bottom: 2px solid #ff5b5b;
+        }
+    </style>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Regular Expression (Regex) Tester</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Test and debug your JavaScript regular expressions with real-time highlighted string matching.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div style="background: #111a24; border: 1px solid #22344a; border-radius: 12px; padding: 25px; margin-bottom: 25px;">
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label for="regexPattern" style="font-weight: 600; color: #e9eef8;">Expression Pattern</label>
+                            <div class="input-group" style="background: #0b111b; border: 1px solid #243041; border-radius: 8px; overflow: hidden; padding: 3px;">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="background: transparent; border: none; color: #ff5b5b; font-size: 1.2rem;">/</span>
+                                </div>
+                                <input type="text" id="regexPattern" class="form-control" placeholder="([a-zA-Z0-9]+)@([a-z]+)\.com" value="([a-zA-Z0-9]+)@([a-z]+)\.com" style="background: transparent; border: none; color: #e9eef8; font-family: monospace; font-size: 1.05rem; box-shadow: none;">
+                                <div class="input-group-append">
+                                    <span class="input-group-text" style="background: transparent; border: none; color: #ff5b5b; font-size: 1.2rem;">/</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="regexFlags" style="font-weight: 600; color: #e9eef8;">Flags</label>
+                            <input type="text" id="regexFlags" class="form-control" placeholder="gim" value="g" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8; font-family: monospace; border-radius: 8px; font-size: 1.05rem;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="testString" style="font-weight: 600; color: #e9eef8;">Test String</label>
+                        <textarea id="testString" class="form-control" rows="8" placeholder="Enter text to match...&#10;monu@pdfkro.com&#10;test@example.com" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8; border-radius: 8px; padding: 15px; font-family: monospace; font-size: 0.95rem; outline: none;"></textarea>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label style="font-weight: 600; color: #e9eef8;">Highlighted Matches</label>
+                        <div id="regexOutput" class="form-control highlighted-text" style="background: #111a24; border: 1px solid #22344a; color: #e9eef8; border-radius: 8px; padding: 15px; font-family: monospace; font-size: 0.95rem; overflow-y: auto; height: 202px; white-space: pre-wrap; word-break: break-all;"></div>
+                    </div>
+                </div>
+
+                <div class="row align-items-center mb-4 mt-2">
+                    <div class="col-12">
+                        <div id="matchSummary" style="color: #ff5b5b; font-size: 0.9rem; font-weight: 700;"></div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <button id="clearBtn" class="btn btn-outline-secondary pl-4 pr-4" style="border-radius: 6px; color: #9eabc1; border-color: #243041;">Clear All</button>
+                    <div></div>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">What are Regex Flags?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Regular expressions search strings for match patterns. Standard flags customize how the engine runs the match:
+                    </p>
+                    <ul style="font-size: .88rem; line-height: 1.7; padding-left: 20px; margin-bottom: 14px;">
+                        <li><strong>g (Global):</strong> Finds all matching segments in the test string instead of halting after the first match.</li>
+                        <li><strong>i (Case Insensitive):</strong> Matches letters regardless of uppercase or lowercase differences.</li>
+                        <li><strong>m (Multiline):</strong> Allows start (<code>^</code>) and end (<code>$</code>) operators to match lines individually instead of matching the start/end of the whole string.</li>
+                    </ul>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Like other PDFKro tools, no content is uploaded to any databases or remote server nodes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const regexPattern = document.getElementById('regexPattern');
+        const regexFlags = document.getElementById('regexFlags');
+        const testString = document.getElementById('testString');
+        const regexOutput = document.getElementById('regexOutput');
+        const matchSummary = document.getElementById('matchSummary');
+        const clearBtn = document.getElementById('clearBtn');
+
+        regexPattern.addEventListener('input', runRegex);
+        regexFlags.addEventListener('input', runRegex);
+        testString.addEventListener('input', runRegex);
+
+        // Run initially
+        runRegex();
+
+        function runRegex() {
+            const pattern = regexPattern.value;
+            const flags = regexFlags.value;
+            const text = testString.value;
+
+            if (!pattern || !text) {
+                regexOutput.innerHTML = '';
+                matchSummary.textContent = '';
+                return;
+            }
+
+            try {
+                const re = new RegExp(pattern, flags);
+                let html = '';
+                let matchCount = 0;
+
+                if (flags.includes('g')) {
+                    let lastIndex = 0;
+                    let match;
+                    while ((match = re.exec(text)) !== null) {
+                        matchCount++;
+                        // Prevent infinite loop on zero-width match
+                        if (match.index === re.lastIndex) re.lastIndex++;
+
+                        html += escapeHtml(text.substring(lastIndex, match.index));
+                        html += `<mark>${escapeHtml(match[0])}</mark>`;
+                        lastIndex = re.lastIndex;
+                    }
+                    html += escapeHtml(text.substring(lastIndex));
+                } else {
+                    const match = text.match(re);
+                    if (match) {
+                        matchCount = 1;
+                        const index = match.index;
+                        html += escapeHtml(text.substring(0, index));
+                        html += `<mark>${escapeHtml(match[0])}</mark>`;
+                        html += escapeHtml(text.substring(index + match[0].length));
+                    } else {
+                        html = escapeHtml(text);
+                    }
+                }
+
+                regexOutput.innerHTML = html;
+                matchSummary.style.color = '#5cb85c';
+                matchSummary.textContent = matchCount > 0 ? `Found ${matchCount} match(es) successfully!` : 'No matches found.';
+            } catch (err) {
+                regexOutput.innerHTML = '';
+                matchSummary.style.color = '#ff5b5b';
+                matchSummary.textContent = `Regex Error: ${err.message}`;
+            }
+        }
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        clearBtn.addEventListener('click', () => {
+            regexPattern.value = '';
+            regexFlags.value = 'g';
+            testString.value = '';
+            regexOutput.innerHTML = '';
+            matchSummary.textContent = '';
+        });
+    </script>
+</body>
+</html>

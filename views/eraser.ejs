@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="<%= currentLang %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <title><%= t('nav.eraser', 'AI Eraser Whiteboard & Visual Diagram Editor') %> | PDFKro</title>
+  <meta name="description" content="Free online collaborative eraser board. Draw freehand, insert shapes, edit text, map connection lines, upload images, and save state to local cache. Fully interactive visual whiteboard.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/merger.css">
+  <link rel="stylesheet" href="/css/nav-style.css">
+
+  <style>
+    :root {
+      --bg: #0A0A0F;
+      --card-bg: rgba(19, 20, 31, 0.6);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #F1F1EE;
+      --text-muted: rgba(241, 241, 238, 0.6);
+      --accent: #0066FF;
+      --accent-glow: rgba(0, 102, 255, 0.3);
+      --accent-purple: #8B5CF6;
+      --radius: 12px;
+    }
+
+    html, body {
+      height: 100vh !important;
+      overflow: hidden !important;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    .dashboard-shell, .dashboard-content {
+      height: 100vh !important;
+      overflow: hidden !important;
+    }
+
+    .dashboard-content-inner {
+      height: calc(100vh - 80px) !important;
+      overflow: hidden !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Fullscreen Whiteboard Container */
+    .eraser-shell {
+      display: flex;
+      flex-direction: row;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* Left Sidebar Styling */
+    .eraser-sidebar {
+      width: 360px;
+      height: 100%;
+      background: rgba(13, 14, 22, 0.95);
+      border-right: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+      z-index: 1001;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .eraser-sidebar.collapsed {
+      width: 0;
+      transform: translateX(-360px);
+      border-right-color: transparent;
+    }
+
+    .sidebar-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar-header h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    .sidebar-header h2 span {
+      color: var(--accent);
+    }
+
+    /* Chat Area */
+    .chat-area {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      padding: 15px;
+    }
+
+    .chat-history {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+    }
+
+    .chat-bubble {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      max-width: 85%;
+      word-wrap: break-word;
+    }
+
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .chat-bubble.ai {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+    }
+
+    /* Chat input wrap */
+    .chat-form {
+      margin-top: auto;
+      flex-shrink: 0;
+    }
+
+    .chat-input-container {
+      display: flex;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    .chat-input-container textarea {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      resize: none;
+      height: 36px;
+      outline: none;
+      font-family: inherit;
+      line-height: 18px;
+    }
+
+    .chat-send-btn {
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .chat-send-btn:hover {
+      background: #0052cc;
+    }
+
+    /* Collapse Trigger toggle button */
+    .sidebar-toggle-btn {
+      position: absolute;
+      left: 360px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1002;
+      width: 20px;
+      height: 48px;
+      background: rgba(15, 15, 25, 0.95);
+      border: 1px solid var(--card-border);
+      border-left: none;
+      border-radius: 0 8px 8px 0;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar-toggle-btn:hover {
+      color: var(--text-main);
+      background: #111b2a;
+    }
+
+    .eraser-sidebar.collapsed + .sidebar-toggle-btn {
+      left: 0;
+    }
+
+    /* Right Main Panel: Whiteboard Workspace */
+    .eraser-main {
+      flex: 1;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Floating Toolbar */
+    .eraser-toolbar {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      background: rgba(15, 15, 25, 0.7);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      padding: 8px 16px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tool-grp {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-right: 1px solid var(--card-border);
+      padding-right: 12px;
+    }
+
+    .tool-grp:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .tool-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .tool-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tool-btn.active {
+      color: #fff;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .tool-label-btn {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .tool-label-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    /* Canvas Viewport */
+    .canvas-viewport {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      background: #08080C;
+    }
+
+    .canvas-viewport:active {
+      cursor: grabbing;
+    }
+
+    .canvas-viewport.pencil-mode {
+      cursor: crosshair !important;
+    }
+
+    .canvas-grid {
+      position: absolute;
+      width: 4000px;
+      height: 4000px;
+      left: 0;
+      top: 0;
+      transform-origin: 0 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: auto;
+    }
+
+    /* Canvas Overlays */
+    .freehand-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .freehand-canvas.active-paint {
+      pointer-events: auto !important;
+    }
+
+    .svg-connections-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .shapes-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Shape Elements */
+    .shape-card {
+      position: absolute;
+      pointer-events: auto;
+      cursor: move;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .shape-card:hover {
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.05);
+    }
+
+    .shape-card.selected {
+      outline: 2px solid var(--accent);
+    }
+
+    /* Shapes Styles */
+    .shape-rect {
+      background: rgba(20, 24, 38, 0.85);
+      border: 2px solid #3B82F6;
+      border-radius: 8px;
+    }
+
+    .shape-circle {
+      background: rgba(26, 20, 38, 0.85);
+      border: 2px solid #8B5CF6;
+      border-radius: 50%;
+    }
+
+    .shape-text {
+      background: transparent;
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      color: var(--text-main);
+      padding: 8px;
+      font-size: 0.9rem;
+      min-width: 80px;
+      min-height: 40px;
+    }
+
+    .shape-text textarea {
+      background: none;
+      border: none;
+      outline: none;
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      resize: none;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+    }
+
+    .shape-image {
+      background: #000;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .shape-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* Resize Handle */
+    .resize-handle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border: 1px solid #000;
+      bottom: -4px;
+      right: -4px;
+      cursor: se-resize;
+      z-index: 10;
+      border-radius: 20px;
+      display: none;
+    }
+
+    .shape-card.selected .resize-handle {
+      display: block;
+    }
+
+    /* Connection anchors */
+    .conn-anchor {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      z-index: 100;
+      cursor: crosshair;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .shape-card:hover .conn-anchor,
+    .shape-card.selected .conn-anchor {
+      opacity: 1;
+    }
+
+    .anchor-top { top: -6px; left: 50%; transform: translateX(-50%); }
+    .anchor-bottom { bottom: -6px; left: 50%; transform: translateX(-50%); }
+    .anchor-left { left: -6px; top: 50%; transform: translateY(-50%); }
+    .anchor-right { right: -6px; top: 50%; transform: translateY(-50%); }
+
+    /* SVG connections style */
+    .conn-path {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2.5px;
+      stroke-linecap: round;
+      cursor: pointer;
+    }
+
+    .conn-path:hover {
+      stroke-width: 4px;
+      stroke: var(--accent-purple);
+    }
+
+    /* Canvas Controls Zoom/Pan HUD */
+    .canvas-hud {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      z-index: 1000;
+      background: rgba(15, 15, 25, 0.7);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(15px);
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .hud-text {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Spinner loader */
+    .loader-wrap {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1000;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .spinner {
+      border: 4px solid rgba(255, 255, 255, 0.05);
+      border-left-color: var(--accent);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Floating Image Input file picker */
+    #imageFileInput {
+      display: none;
+    }
+
+    @media (max-width: 991px) {
+      .eraser-toolbar {
+        top: 10px;
+        padding: 6px 10px;
+        gap: 8px;
+        flex-wrap: wrap;
+        width: 90%;
+        justify-content: center;
+        border-radius: 12px;
+      }
+      .tool-grp {
+        border-right: none;
+        padding-right: 0;
+      }
+      .eraser-sidebar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        transform: translateX(-360px);
+      }
+      .eraser-sidebar.open-mobile {
+        transform: translateX(0);
+      }
+      .sidebar-toggle-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <%- include('includes/nav.ejs') %>
+
+  <div class="eraser-shell">
+    
+    <!-- Left Sidebar: AI whiteboards chatbot -->
+    <aside class="eraser-sidebar" id="eraserSidebar">
+      <div class="sidebar-header">
+        <h2>AI Eraser <span>Whiteboard</span></h2>
+        <button class="tool-btn" onclick="toggleSidebar()" title="Collapse Panel"><i class="fas fa-chevron-left"></i></button>
+      </div>
+
+      <div class="chat-area">
+        <div class="chat-history" id="chatHistory">
+          <div class="chat-bubble ai">
+            Hi! Describe what system diagram or whiteboard layout you want to design. For example: <strong>"Zomato Food Delivery Flow"</strong> or <strong>"Microservices Architecture with API Gateway"</strong>. I will automatically generate those shapes and connection wires.
+          </div>
+        </div>
+        <form class="chat-form" id="chatForm" onsubmit="sendAIPrompt(event)">
+          <div class="chat-input-container">
+            <textarea id="chatInput" placeholder="Describe the layout to build..."></textarea>
+            <button class="chat-send-btn" type="submit" id="chatSendBtn"><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Collapse Toggle Trigger Button -->
+    <button class="sidebar-toggle-btn" id="sidebarToggle" onclick="toggleSidebar()" title="Toggle Sidebar Panel"><i class="fas fa-chevron-right" id="toggleIcon"></i></button>
+
+    <!-- Right Whiteboard Area -->
+    <main class="eraser-main">
+      
+      <!-- Floating Toolbar controls -->
+      <div class="eraser-toolbar" id="toolbar">
+        
+        <!-- Selection & Draw Mode Group -->
+        <div class="tool-grp">
+          <button class="tool-btn active" id="btn-select" onclick="setMode('select')" title="Select / Move Shape"><i class="fas fa-mouse-pointer"></i></button>
+          <button class="tool-btn" id="btn-pencil" onclick="setMode('pencil')" title="Pencil sketch"><i class="fas fa-pencil-alt"></i></button>
+          <button class="tool-btn" id="btn-connection" onclick="setMode('connection')" title="Connection line"><i class="fas fa-project-diagram"></i></button>
+        </div>
+
+        <!-- Add Shapes Group -->
+        <div class="tool-grp">
+          <button class="tool-btn" onclick="addShape('rect')" title="Add Rectangle"><i class="far fa-square"></i></button>
+          <button class="tool-btn" onclick="addShape('circle')" title="Add Circle"><i class="far fa-circle"></i></button>
+          <button class="tool-btn" onclick="addShape('text')" title="Add Text"><i class="fas fa-font"></i></button>
+          <button class="tool-btn" onclick="triggerImageUpload()" title="Add Image"><i class="far fa-image"></i></button>
+        </div>
+
+        <!-- Settings & Saving Group -->
+        <div class="tool-grp">
+          <button class="tool-btn" onclick="clearFreehand()" title="Clear Sketch Drawings"><i class="fas fa-eraser"></i></button>
+          <button class="tool-btn" onclick="clearCanvasAll()" title="Reset Board"><i class="fas fa-trash-alt"></i></button>
+          <button class="tool-label-btn" onclick="toggleFullscreen()" id="fullscreenBtn"><i class="fas fa-expand-arrows-alt"></i> Fullscreen</button>
+          <button class="tool-label-btn" onclick="saveCanvasState(true)" style="background: var(--accent); color:#fff; border:none;"><i class="fas fa-save"></i> Save</button>
+        </div>
+
+      </div>
+
+      <!-- Spinner loader -->
+      <div class="loader-wrap" id="loaderWrap">
+        <div class="spinner"></div>
+        <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Generating design whiteboard...</span>
+      </div>
+
+      <!-- Canvas HUD Status -->
+      <div class="canvas-hud">
+        <span class="hud-text" id="zoomText">Zoom: 100%</span>
+        <button class="tool-btn" style="width:24px; height:24px; font-size:0.65rem;" onclick="adjustZoom(0.05)"><i class="fas fa-plus"></i></button>
+        <button class="tool-btn" style="width:24px; height:24px; font-size:0.65rem;" onclick="adjustZoom(-0.05)"><i class="fas fa-minus"></i></button>
+        <button class="tool-btn" style="width:24px; height:24px; font-size:0.65rem;" onclick="resetView()"><i class="fas fa-sync-alt"></i></button>
+      </div>
+
+      <!-- Hidden file input for image upload -->
+      <input type="file" id="imageFileInput" accept="image/*" onchange="handleImageUpload(event)">
+
+      <!-- Canvas Viewport -->
+      <div class="canvas-viewport" id="canvasViewport" onmousedown="startViewportAction(event)" onwheel="handleWheelAction(event)">
+        
+        <!-- Interactive Grid Layer -->
+        <div class="canvas-grid" id="canvasGrid">
+          
+          <!-- SVG Connector Lines layer -->
+          <svg class="svg-connections-layer" id="svgLayer">
+            <defs>
+              <marker id="arrow-head" viewBox="0 0 10 10" refX="18" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0066FF" />
+              </marker>
+            </defs>
+            <g id="connectionsGroup"></g>
+            <!-- Active Line preview during drag -->
+            <line id="connectionPreview" x1="0" y1="0" x2="0" y2="0" stroke="#0066FF" stroke-width="2" stroke-dasharray="4 4" style="display:none;" />
+          </svg>
+
+          <!-- HTML5 Drawing overlay -->
+          <canvas class="freehand-canvas" id="drawCanvas" width="4000" height="4000"></canvas>
+
+          <!-- Draggable Shapes overlay container -->
+          <div class="shapes-layer" id="shapesContainer"></div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  </section>
+  </main>
+  </div>
+
+  <!-- Whiteboard Engine -->
+  <script>
+    // Canvas state registries
+    let shapes = [];
+    let connections = [];
+    let strokes = []; // Array of pencil strokes, each stroke is an array of {x, y} points
+    let chatHistory = [];
+    
+    let activeMode = 'select'; // select | pencil | connection
+    
+    // Zoom / pan viewport details
+    let zoom = 1.0;
+    let panX = 100;
+    let panY = 100;
+    
+    // Drag, Pan, Draw state tracking variables
+    let isViewportPanning = false;
+    let viewportStartX = 0;
+    let viewportStartY = 0;
+
+    let isDrawing = false;
+    let activeStroke = [];
+
+    let draggedShape = null;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let shapeStartLeft = 0;
+    let shapeStartTop = 0;
+
+    let selectedShape = null;
+    let isResizing = false;
+    let resizeStartWidth = 0;
+    let resizeStartHeight = 0;
+
+    // Connection drag link variables
+    let isLinking = false;
+    let linkSourceShapeId = null;
+    let linkSourceAnchor = '';
+
+    const canvasViewport = document.getElementById('canvasViewport');
+    const canvasGrid = document.getElementById('canvasGrid');
+    const drawCanvas = document.getElementById('drawCanvas');
+    const ctx = drawCanvas.getContext('2d');
+    const shapesContainer = document.getElementById('shapesContainer');
+    const connectionPreview = document.getElementById('connectionPreview');
+
+    // Sidebar collapse state
+    function toggleSidebar() {
+      const sidebar = document.getElementById('eraserSidebar');
+      const toggleBtn = document.getElementById('sidebarToggle');
+      const icon = document.getElementById('toggleIcon');
+      
+      sidebar.classList.toggle('collapsed');
+      
+      if (sidebar.classList.contains('collapsed')) {
+        toggleBtn.style.left = '0';
+        icon.className = 'fas fa-chevron-right';
+      } else {
+        toggleBtn.style.left = '360px';
+        icon.className = 'fas fa-chevron-left';
+      }
+      
+      // Delay reset view to allow transitions to end
+      setTimeout(resetView, 310);
+    }
+
+    // Setup viewport transforms
+    function updateTransform() {
+      canvasGrid.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+      document.getElementById('zoomText').textContent = `Zoom: ${Math.round(zoom * 100)}%`;
+    }
+
+    function adjustZoom(factor) {
+      zoom = Math.max(0.2, Math.min(3.0, zoom + factor));
+      updateTransform();
+    }
+
+    function resetView() {
+      // Find bounding box of all shapes to center them, else default
+      if (shapes.length > 0) {
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        shapes.forEach(s => {
+          if (s.x < minX) minX = s.x;
+          if (s.y < minY) minY = s.y;
+          if (s.x + s.width > maxX) maxX = s.x + s.width;
+          if (s.y + s.height > maxY) maxY = s.y + s.height;
+        });
+
+        const margin = 80;
+        const shapesW = (maxX - minX) || 400;
+        const shapesH = (maxY - minY) || 300;
+
+        const viewportW = canvasViewport.offsetWidth;
+        const viewportH = canvasViewport.offsetHeight;
+
+        // Auto calculate optimal zoom fit
+        zoom = Math.max(0.3, Math.min(1.2, Math.min(viewportW / (shapesW + margin * 2), viewportH / (shapesH + margin * 2))));
+        panX = (viewportW - shapesW * zoom) / 2 - minX * zoom;
+        panY = (viewportH - shapesH * zoom) / 2 - minY * zoom;
+      } else {
+        zoom = 1.0;
+        panX = 100;
+        panY = 100;
+      }
+      updateTransform();
+    }
+
+    function handleWheelAction(e) {
+      e.preventDefault();
+      const zoomFactor = e.deltaY < 0 ? 0.05 : -0.05;
+      adjustZoom(zoomFactor);
+    }
+
+    // Set canvas active mode
+    function setMode(mode) {
+      activeMode = mode;
+      document.querySelectorAll('.tool-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(`btn-${mode}`).classList.add('active');
+
+      if (mode === 'pencil') {
+        canvasViewport.classList.add('pencil-mode');
+        drawCanvas.classList.add('active-paint');
+        unselectAllShapes();
+      } else {
+        canvasViewport.classList.remove('pencil-mode');
+        drawCanvas.classList.remove('active-paint');
+      }
+    }
+
+    // Viewport panning or freehand sketching starts
+    function startViewportAction(e) {
+      if (activeMode === 'pencil') {
+        isDrawing = true;
+        const rect = drawCanvas.getBoundingClientRect();
+        const canvasX = (e.clientX - rect.left) / zoom;
+        const canvasY = (e.clientY - rect.top) / zoom;
+        
+        activeStroke = [{ x: canvasX, y: canvasY }];
+        
+        ctx.strokeStyle = '#0066FF';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(canvasX, canvasY);
+
+        document.addEventListener('mousemove', handleViewportMove);
+        document.addEventListener('mouseup', stopViewportAction);
+        return;
+      }
+
+      if (e.target === canvasViewport || e.target === canvasGrid || e.target.tagName === 'svg' || e.target.id === 'drawCanvas') {
+        isViewportPanning = true;
+        viewportStartX = e.clientX - panX;
+        viewportStartY = e.clientY - panY;
+        canvasViewport.style.cursor = 'grabbing';
+        
+        document.addEventListener('mousemove', handleViewportMove);
+        document.addEventListener('mouseup', stopViewportAction);
+        
+        unselectAllShapes();
+      }
+    }
+
+    function handleViewportMove(e) {
+      if (isDrawing) {
+        const rect = drawCanvas.getBoundingClientRect();
+        const canvasX = (e.clientX - rect.left) / zoom;
+        const canvasY = (e.clientY - rect.top) / zoom;
+        
+        activeStroke.push({ x: canvasX, y: canvasY });
+        ctx.lineTo(canvasX, canvasY);
+        ctx.stroke();
+        return;
+      }
+
+      if (isViewportPanning) {
+        panX = e.clientX - viewportStartX;
+        panY = e.clientY - viewportStartY;
+        updateTransform();
+      }
+    }
+
+    function stopViewportAction() {
+      if (isDrawing) {
+        isDrawing = false;
+        if (activeStroke.length > 1) {
+          strokes.push(activeStroke);
+          saveCanvasState();
+        }
+        activeStroke = [];
+      }
+      
+      isViewportPanning = false;
+      canvasViewport.style.cursor = activeMode === 'pencil' ? 'crosshair' : 'grab';
+      
+      document.removeEventListener('mousemove', handleViewportMove);
+      document.removeEventListener('mouseup', stopViewportAction);
+    }
+
+    // Freehand Drawing redraw
+    function redrawStrokes() {
+      ctx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      ctx.strokeStyle = '#0066FF';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      strokes.forEach(stroke => {
+        if (stroke.length < 2) return;
+        ctx.beginPath();
+        ctx.moveTo(stroke[0].x, stroke[0].y);
+        for (let i = 1; i < stroke.length; i++) {
+          ctx.lineTo(stroke[i].x, stroke[i].y);
+        }
+        ctx.stroke();
+      });
+    }
+
+    function clearFreehand() {
+      strokes = [];
+      redrawStrokes();
+      saveCanvasState();
+    }
+
+    // Add shapes DOM card dynamically
+    function addShape(type, xVal, yVal, wVal, hVal, textVal, idVal, imageSrc) {
+      const shapeId = idVal || `shape-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      const left = xVal !== undefined ? xVal : Math.abs(panX - 250) / zoom;
+      const top = yVal !== undefined ? yVal : Math.abs(panY - 150) / zoom;
+      
+      const width = wVal || (type === 'text' ? 140 : 130);
+      const height = hVal || (type === 'text' ? 50 : 90);
+      const text = textVal !== undefined ? textVal : (type === 'text' ? 'Type text...' : 'Double click');
+
+      const shapeObj = { id: shapeId, type, x: left, y: top, width, height, text, src: imageSrc };
+      shapes.push(shapeObj);
+
+      createShapeDOM(shapeObj);
+      saveCanvasState();
+      return shapeId;
+    }
+
+    function createShapeDOM(shape) {
+      const card = document.createElement('div');
+      card.className = `shape-card shape-${shape.type}`;
+      card.id = shape.id;
+      card.style.left = `${shape.x}px`;
+      card.style.top = `${shape.y}px`;
+      card.style.width = `${shape.width}px`;
+      card.style.height = `${shape.height}px`;
+
+      if (shape.type === 'text') {
+        card.innerHTML = `<textarea oninput="updateShapeText('${shape.id}', this.value)">${shape.text}</textarea>`;
+      } else if (shape.type === 'image') {
+        card.innerHTML = `<img src="${shape.src || ''}">`;
+      } else {
+        card.innerHTML = `<span class="shape-inner-text" style="font-size:0.8rem; font-weight:700; user-select:none;">${shape.text}</span>`;
+      }
+
+      const resizeHandle = document.createElement('div');
+      resizeHandle.className = 'resize-handle';
+      resizeHandle.addEventListener('mousedown', (e) => startResize(e, shape.id));
+      card.appendChild(resizeHandle);
+
+      const anchors = ['top', 'bottom', 'left', 'right'];
+      anchors.forEach(dir => {
+        const anchor = document.createElement('div');
+        anchor.className = `conn-anchor anchor-${dir}`;
+        anchor.addEventListener('mousedown', (e) => startLinkWire(e, shape.id, dir));
+        card.appendChild(anchor);
+      });
+
+      card.addEventListener('mousedown', (e) => {
+        if (activeMode === 'pencil' || isLinking) return;
+        if (e.target.classList.contains('resize-handle') || e.target.classList.contains('conn-anchor')) return;
+        
+        e.stopPropagation();
+        selectShape(shape.id);
+        
+        draggedShape = card;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        shapeStartLeft = shape.x;
+        shapeStartTop = shape.y;
+
+        document.addEventListener('mousemove', handleShapeDrag);
+        document.addEventListener('mouseup', stopShapeDrag);
+      });
+
+      card.addEventListener('dblclick', (e) => {
+        if (shape.type === 'text' || shape.type === 'image') return;
+        const input = prompt("Edit text:", shape.text);
+        if (input !== null) {
+          updateShapeText(shape.id, input);
+        }
+      });
+
+      shapesContainer.appendChild(card);
+    }
+
+    function selectShape(id) {
+      unselectAllShapes();
+      selectedShape = id;
+      const el = document.getElementById(id);
+      if (el) el.classList.add('selected');
+    }
+
+    function unselectAllShapes() {
+      selectedShape = null;
+      document.querySelectorAll('.shape-card').forEach(card => card.classList.remove('selected'));
+    }
+
+    // Drag Shape cards
+    function handleShapeDrag(e) {
+      if (!draggedShape) return;
+      const dx = (e.clientX - dragStartX) / zoom;
+      const dy = (e.clientY - dragStartY) / zoom;
+
+      const newX = Math.max(10, Math.min(3800, shapeStartLeft + dx));
+      const newY = Math.max(10, Math.min(3800, shapeStartTop + dy));
+
+      draggedShape.style.left = `${newX}px`;
+      draggedShape.style.top = `${newY}px`;
+
+      const shape = shapes.find(s => s.id === draggedShape.id);
+      if (shape) {
+        shape.x = newX;
+        shape.y = newY;
+      }
+
+      redrawConnections();
+    }
+
+    function stopShapeDrag() {
+      draggedShape = null;
+      document.removeEventListener('mousemove', handleShapeDrag);
+      document.removeEventListener('mouseup', stopShapeDrag);
+      saveCanvasState();
+    }
+
+    // Resize Shapes
+    function startResize(e, id) {
+      e.stopPropagation();
+      e.preventDefault();
+      isResizing = true;
+      selectedShape = id;
+      
+      const shape = shapes.find(s => s.id === id);
+      if (!shape) return;
+
+      resizeStartWidth = shape.width;
+      resizeStartHeight = shape.height;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+
+      document.addEventListener('mousemove', handleResizeDrag);
+      document.addEventListener('mouseup', stopResize);
+    }
+
+    function handleResizeDrag(e) {
+      if (!isResizing || !selectedShape) return;
+      const dx = (e.clientX - dragStartX) / zoom;
+      const dy = (e.clientY - dragStartY) / zoom;
+
+      const shape = shapes.find(s => s.id === selectedShape);
+      if (!shape) return;
+
+      const newWidth = Math.max(50, Math.min(800, resizeStartWidth + dx));
+      const newHeight = Math.max(30, Math.min(800, resizeStartHeight + dy));
+
+      shape.width = newWidth;
+      shape.height = newHeight;
+
+      const el = document.getElementById(selectedShape);
+      if (el) {
+        el.style.width = `${newWidth}px`;
+        el.style.height = `${newHeight}px`;
+      }
+
+      redrawConnections();
+    }
+
+    function stopResize() {
+      isResizing = false;
+      document.removeEventListener('mousemove', handleResizeDrag);
+      document.removeEventListener('mouseup', stopResize);
+      saveCanvasState();
+    }
+
+    // Text Updates
+    function updateShapeText(id, val) {
+      const shape = shapes.find(s => s.id === id);
+      if (shape) {
+        shape.text = val;
+        const el = document.getElementById(id);
+        if (el && shape.type !== 'text') {
+          const textEl = el.querySelector('.shape-inner-text');
+          if (textEl) textEl.textContent = val;
+        }
+      }
+      saveCanvasState();
+    }
+
+    // Image Uploading Mechanics
+    function triggerImageUpload() {
+      document.getElementById('imageFileInput').click();
+    }
+
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        addShape('image', undefined, undefined, 200, 150, '', undefined, evt.target.result);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    // Connection wires drawer mapping
+    function startLinkWire(e, shapeId, anchorDir) {
+      e.stopPropagation();
+      e.preventDefault();
+      
+      isLinking = true;
+      linkSourceShapeId = shapeId;
+      linkSourceAnchor = anchorDir;
+
+      const coords = getAnchorCoordinates(shapeId, anchorDir);
+      connectionPreview.setAttribute('x1', coords.x);
+      connectionPreview.setAttribute('y1', coords.y);
+      connectionPreview.setAttribute('x2', coords.x);
+      connectionPreview.setAttribute('y2', coords.y);
+      connectionPreview.style.display = 'block';
+
+      document.addEventListener('mousemove', handleLinkMove);
+      document.addEventListener('mouseup', stopLinkWire);
+    }
+
+    function handleLinkMove(e) {
+      if (!isLinking) return;
+      const rect = drawCanvas.getBoundingClientRect();
+      const cursorX = (e.clientX - rect.left) / zoom;
+      const cursorY = (e.clientY - rect.top) / zoom;
+
+      connectionPreview.setAttribute('x2', cursorX);
+      connectionPreview.setAttribute('y2', cursorY);
+    }
+
+    function stopLinkWire(e) {
+      if (!isLinking) return;
+      isLinking = false;
+      connectionPreview.style.display = 'none';
+
+      document.removeEventListener('mousemove', handleLinkMove);
+      document.removeEventListener('mouseup', stopLinkWire);
+
+      const targetAnchorEl = e.target.closest('.conn-anchor');
+      if (targetAnchorEl) {
+        const targetCard = targetAnchorEl.closest('.shape-card');
+        if (targetCard && targetCard.id !== linkSourceShapeId) {
+          let targetAnchorDir = 'top';
+          if (targetAnchorEl.classList.contains('anchor-bottom')) targetAnchorDir = 'bottom';
+          if (targetAnchorEl.classList.contains('anchor-left')) targetAnchorDir = 'left';
+          if (targetAnchorEl.classList.contains('anchor-right')) targetAnchorDir = 'right';
+
+          connections.push({
+            from: linkSourceShapeId,
+            fromAnchor: linkSourceAnchor,
+            to: targetCard.id,
+            toAnchor: targetAnchorDir
+          });
+          
+          redrawConnections();
+          saveCanvasState();
+        }
+      }
+    }
+
+    function getAnchorCoordinates(shapeId, anchorDir) {
+      const shape = shapes.find(s => s.id === shapeId);
+      if (!shape) return { x: 0, y: 0 };
+
+      let x = shape.x;
+      let y = shape.y;
+
+      if (anchorDir === 'top') {
+        x += shape.width / 2;
+      } else if (anchorDir === 'bottom') {
+        x += shape.width / 2;
+        y += shape.height;
+      } else if (anchorDir === 'left') {
+        y += shape.height / 2;
+      } else if (anchorDir === 'right') {
+        x += shape.width;
+        y += shape.height / 2;
+      }
+
+      return { x, y };
+    }
+
+    function redrawConnections() {
+      const group = document.getElementById('connectionsGroup');
+      group.innerHTML = '';
+
+      connections.forEach((conn, index) => {
+        const p1 = getAnchorCoordinates(conn.from, conn.fromAnchor);
+        const p2 = getAnchorCoordinates(conn.to, conn.toAnchor);
+
+        const dx = Math.abs(p2.x - p1.x);
+        let cx1 = p1.x;
+        let cy1 = p1.y;
+        let cx2 = p2.x;
+        let cy2 = p2.y;
+
+        if (conn.fromAnchor === 'left') cx1 -= dx * 0.4;
+        if (conn.fromAnchor === 'right') cx1 += dx * 0.4;
+        if (conn.fromAnchor === 'top') cy1 -= Math.abs(p2.y - p1.y) * 0.4;
+        if (conn.fromAnchor === 'bottom') cy1 += Math.abs(p2.y - p1.y) * 0.4;
+
+        if (conn.toAnchor === 'left') cx2 += dx * 0.4;
+        if (conn.toAnchor === 'right') cx2 -= dx * 0.4;
+        if (conn.toAnchor === 'top') cy2 += Math.abs(p2.y - p1.y) * 0.4;
+        if (conn.toAnchor === 'bottom') cy2 -= Math.abs(p2.y - p1.y) * 0.4;
+
+        const dAttr = `M ${p1.x} ${p1.y} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${p2.x} ${p2.y}`;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', dAttr);
+        path.setAttribute('class', 'conn-path');
+        path.setAttribute('marker-end', 'url(#arrow-head)');
+        
+        path.addEventListener('dblclick', () => {
+          connections.splice(index, 1);
+          redrawConnections();
+          saveCanvasState();
+        });
+
+        group.appendChild(path);
+      });
+    }
+
+    // Clear Board
+    function clearCanvasAll() {
+      if (confirm('Are you sure you want to clear the entire whiteboard canvas?')) {
+        shapes = [];
+        connections = [];
+        strokes = [];
+        shapesContainer.innerHTML = '';
+        redrawStrokes();
+        redrawConnections();
+        saveCanvasState();
+      }
+    }
+
+    // Fullscreen View Mode
+    function toggleFullscreen() {
+      const workspace = document.querySelector('.eraser-shell');
+      const btn = document.getElementById('fullscreenBtn');
+
+      if (!document.fullscreenElement) {
+        workspace.requestFullscreen().then(() => {
+          btn.innerHTML = '<i class="fas fa-compress-arrows-alt"></i> Exit';
+        }).catch(err => {
+          console.error(`Error enabling fullscreen: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btn = document.getElementById('fullscreenBtn');
+      if (!document.fullscreenElement) {
+        btn.innerHTML = '<i class="fas fa-expand-arrows-alt"></i> Fullscreen';
+      } else {
+        btn.innerHTML = '<i class="fas fa-compress-arrows-alt"></i> Exit';
+      }
+    });
+
+    // Local Storage Autosave & Load
+    function saveCanvasState(manual = false) {
+      const state = {
+        shapes,
+        connections,
+        strokes,
+        zoom,
+        panX,
+        panY
+      };
+      localStorage.setItem('eraser_canvas_state', JSON.stringify(state));
+      if (manual) {
+        alert('Canvas state saved successfully to local browser cache!');
+      }
+    }
+
+    function loadCanvasState() {
+      const dataStr = localStorage.getItem('eraser_canvas_state');
+      if (!dataStr) {
+        addShape('rect', 300, 100, 140, 80, 'APIGateway');
+        addShape('circle', 550, 100, 100, 100, 'Controller');
+        addShape('text', 400, 260, 200, 60, 'Double-click to write notes or drag anchors to link!');
+        saveCanvasState();
+        return;
+      }
+
+      try {
+        const state = JSON.parse(dataStr);
+        shapes = [];
+        connections = state.connections || [];
+        strokes = state.strokes || [];
+        zoom = state.zoom || 1.0;
+        panX = state.panX || 100;
+        panY = state.panY || 100;
+
+        shapesContainer.innerHTML = '';
+        if (state.shapes && state.shapes.length) {
+          state.shapes.forEach(s => {
+            addShape(s.type, s.x, s.y, s.width, s.height, s.text, s.id, s.src);
+          });
+        }
+
+        redrawStrokes();
+        redrawConnections();
+        updateTransform();
+      } catch (err) {
+        console.error('Error loading whiteboard state from local storage:', err);
+      }
+    }
+
+    // AI whiteboards chatbot handlers
+    async function sendAIPrompt(e) {
+      if (e) e.preventDefault();
+      const inputEl = document.getElementById('chatInput');
+      const promptText = inputEl.value.trim();
+      if (!promptText) return;
+
+      addChatMessage('user', promptText);
+      inputEl.value = '';
+
+      document.getElementById('loaderWrap').style.display = 'flex';
+
+      try {
+        const response = await fetch('/api/eraser', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt: promptText,
+            history: chatHistory
+          })
+        });
+
+        if (!response.ok) {
+          try {
+            const errData = await response.json();
+            if (errData && errData.fallback) {
+              applyGeneratedWhiteboard(errData.fallback);
+              addChatMessage('ai', `Displaying offline whiteboard flow for <strong>${errData.fallback.diagramName}</strong>.`);
+              return;
+            }
+          } catch (_) {}
+          throw new Error('API server returned error');
+        }
+
+        const data = await response.json();
+        applyGeneratedWhiteboard(data);
+        addChatMessage('ai', `Whiteboard generated successfully for <strong>${data.diagramName}</strong>! Check class cards and drag/edit on canvas.`);
+        
+        chatHistory.push({ role: 'user', content: promptText });
+        chatHistory.push({ role: 'assistant', content: JSON.stringify(data) });
+      } catch (err) {
+        console.error('Error generating AI whiteboard:', err);
+        addChatMessage('ai', `Failed to generate architecture automatically. Rendering offline blueprint.`);
+        const fallback = getMockFallback(promptText);
+        applyGeneratedWhiteboard(fallback);
+      } finally {
+        document.getElementById('loaderWrap').style.display = 'none';
+      }
+    }
+
+    function applyGeneratedWhiteboard(data) {
+      shapes = [];
+      connections = [];
+      shapesContainer.innerHTML = '';
+
+      if (Array.isArray(data.shapes)) {
+        data.shapes.forEach(s => {
+          addShape(s.type || 'rect', s.x, s.y, s.width, s.height, s.text, s.id);
+        });
+      }
+
+      if (Array.isArray(data.connections)) {
+        connections = data.connections;
+      }
+
+      redrawConnections();
+      resetView();
+      saveCanvasState();
+    }
+
+    function addChatMessage(role, content) {
+      const historyEl = document.getElementById('chatHistory');
+      const msg = document.createElement('div');
+      msg.className = `chat-bubble ${role}`;
+      msg.innerHTML = content;
+      historyEl.appendChild(msg);
+      historyEl.scrollTop = historyEl.scrollHeight;
+    }
+
+    // Local JS Mockup fallback in case GSC/API errors out
+    function getMockFallback(promptText) {
+      const normalized = promptText.toLowerCase();
+      if (normalized.includes('zomato') || normalized.includes('swiggy') || normalized.includes('delivery')) {
+        return {
+          diagramName: "Zomato Delivery flow",
+          shapes: [
+            { id: "app", type: "circle", x: 150, y: 200, width: 90, height: 90, text: "Customer App" },
+            { id: "gateway", type: "rect", x: 350, y: 205, width: 140, height: 80, text: "ApiGateway" },
+            { id: "orders", type: "rect", x: 600, y: 100, width: 140, height: 80, text: "OrderService" },
+            { id: "delivery", type: "rect", x: 600, y: 300, width: 140, height: 80, text: "DeliveryService" },
+            { id: "db", type: "rect", x: 880, y: 205, width: 140, height: 80, text: "Database" }
+          ],
+          connections: [
+            { from: "app", fromAnchor: "right", to: "gateway", toAnchor: "left" },
+            { from: "gateway", fromAnchor: "top", to: "orders", toAnchor: "left" },
+            { from: "gateway", fromAnchor: "bottom", to: "delivery", toAnchor: "left" },
+            { from: "orders", fromAnchor: "right", to: "db", toAnchor: "top" },
+            { from: "delivery", fromAnchor: "right", to: "db", toAnchor: "bottom" }
+          ]
+        };
+      }
+
+      return {
+        diagramName: `${promptText || 'System'} Layout`,
+        shapes: [
+          { id: "client", type: "circle", x: 150, y: 200, width: 90, height: 90, text: "Client App" },
+          { id: "server", type: "rect", x: 400, y: 205, width: 140, height: 80, text: "Backend Server" },
+          { id: "cache", type: "rect", x: 680, y: 100, width: 130, height: 80, text: "Redis Cache" },
+          { id: "database", type: "rect", x: 680, y: 300, width: 130, height: 80, text: "Database Store" }
+        ],
+        connections: [
+          { from: "client", fromAnchor: "right", to: "server", toAnchor: "left" },
+          { from: "server", fromAnchor: "top", to: "cache", toAnchor: "left" },
+          { from: "server", fromAnchor: "bottom", to: "database", toAnchor: "left" }
+        ]
+      };
+    }
+
+    canvasViewport.addEventListener('mousedown', (e) => {
+      if (e.target === canvasViewport || e.target === canvasGrid || e.target.id === 'drawCanvas') {
+        unselectAllShapes();
+      }
+    });
+
+    // Initialize View
+    loadCanvasState();
+    setMode('select');
+  </script>
+</body>
+</html>

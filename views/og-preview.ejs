@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Open Graph (OG) Preview — Social Share Mock | PDFKro</title>
+    <meta name="description" content="Preview Open Graph metadata card visual layouts online for free. Simulate how your links look on Facebook, LinkedIn, Slack, and Discord. Optimize title, desc, and images.">
+    <meta name="keywords" content="og preview, open graph preview, social share preview, mock link display, facebook tag checker">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/og-preview">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/og-preview",
+          "url": "https://pdfkro.com/og-preview",
+          "name": "Free Online Open Graph (OG) Preview — PDFKro",
+          "description": "Preview Open Graph metadata card visual layouts online for free. Simulate how your links look.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro Social Previewer",
+          "url": "https://pdfkro.com/og-preview",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An interactive utility that simulates social media URL share cards.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+    <style>
+        .social-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #1d2129;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            text-align: left;
+        }
+        .social-image {
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-color: #f2f3f5;
+        }
+        .social-info {
+            padding: 12px;
+            background: #f2f3f5;
+            border-top: 1px solid #ddd;
+        }
+        .social-domain {
+            text-transform: uppercase;
+            font-size: 11px;
+            color: #606770;
+            margin-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+        .social-title {
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 20px;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .social-description {
+            font-size: 12px;
+            color: #606770;
+            line-height: 16px;
+            height: 32px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+    </style>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Open Graph (OG) Preview</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Test how your links will display on social timelines when shared by users.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="row">
+                    <!-- Form Controls -->
+                    <div class="col-md-6 mb-3">
+                        <div style="background: #111a24; border: 1px solid #22344a; border-radius: 12px; padding: 20px;">
+                            <h4 style="font-size: 1.1rem; font-weight: 700; color: #f2f6ff; margin-bottom: 20px;">OG Properties</h4>
+                            
+                            <div class="form-group">
+                                <label for="ogDomain" style="color: #9eabc1; font-size: 0.85rem;">Domain Name</label>
+                                <input type="text" id="ogDomain" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;" placeholder="pdfkro.com" value="pdfkro.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ogTitle" style="color: #9eabc1; font-size: 0.85rem;">OG Title</label>
+                                <input type="text" id="ogTitle" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;" value="PDFKro — Premium Web Tools Hub">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ogDesc" style="color: #9eabc1; font-size: 0.85rem;">OG Description</label>
+                                <textarea id="ogDesc" class="form-control" rows="3" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;">Discover our collection of free conversion, text, developer and sitemap tools built client-side.</textarea>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label for="ogImageUrl" style="color: #9eabc1; font-size: 0.85rem;">OG Banner Image URL</label>
+                                <input type="url" id="ogImageUrl" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;" value="https://pdfkro.com/images/og/home.png">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Preview -->
+                    <div class="col-md-6 mb-3">
+                        <label style="font-weight: 600; color: #e9eef8;">Timeline Share Preview</label>
+                        <div class="social-card">
+                            <div class="social-image" id="cardImage" style="background-image: url('https://pdfkro.com/images/og/home.png');"></div>
+                            <div class="social-info">
+                                <div class="social-domain" id="cardDomain">pdfkro.com</div>
+                                <div class="social-title" id="cardTitle">PDFKro — Premium Web Tools Hub</div>
+                                <div class="social-description" id="cardDesc">Discover our collection of free conversion, text, developer and sitemap tools built client-side.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0; margin-bottom: 40px;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">Why Test Social Share Cards?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Social media networks generate post boxes containing links by scanning specific tags (like <code>og:image</code>, <code>og:title</code>, and <code>og:description</code>). If tags are missing, or if the images have incorrect aspect ratios, the post cards can display cropped pictures or raw paths that reduce organic clicks.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Our previewer mirrors typical social sharing dimensions (aspect ratio 1.91:1 / banner size 1200x630px), allowing you to verify tags easily.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const ogDomain = document.getElementById('ogDomain');
+        const ogTitle = document.getElementById('ogTitle');
+        const ogDesc = document.getElementById('ogDesc');
+        const ogImageUrl = document.getElementById('ogImageUrl');
+
+        const cardDomain = document.getElementById('cardDomain');
+        const cardTitle = document.getElementById('cardTitle');
+        const cardDesc = document.getElementById('cardDesc');
+        const cardImage = document.getElementById('cardImage');
+
+        [ogDomain, ogTitle, ogDesc, ogImageUrl].forEach(e => {
+            e.addEventListener('input', updateCard);
+            e.addEventListener('change', updateCard);
+        });
+
+        function updateCard() {
+            cardDomain.textContent = ogDomain.value || 'example.com';
+            cardTitle.textContent = ogTitle.value || 'Link Title';
+            cardDesc.textContent = ogDesc.value || 'Description text...';
+            
+            const url = ogImageUrl.value.trim();
+            if (url) {
+                cardImage.style.backgroundImage = `url('${url}')`;
+            } else {
+                cardImage.style.backgroundImage = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

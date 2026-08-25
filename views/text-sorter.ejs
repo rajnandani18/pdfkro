@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Text Sorter — Sort Lines & Lists | PDFKro</title>
+    <meta name="description" content="Sort lines of text or lists online instantly. Sort alphabetically (A-Z, Z-A), numerically, reverse, and ignore case or trim spaces. Free, secure tool.">
+    <meta name="keywords" content="text sorter, sort lines, list sorter, alphabetical sorter, sort numbers online">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/text-sorter">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/text-sorter",
+          "url": "https://pdfkro.com/text-sorter",
+          "name": "Free Online Text Sorter — PDFKro",
+          "description": "Sort lines of text or lists online instantly. Sort alphabetically (A-Z, Z-A), numerically.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro Text Sorter",
+          "url": "https://pdfkro.com/text-sorter",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An online sorting application that orders lines alphabetically, numerically, or reverses list order.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Text Sorter</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Sort list elements, alphabetical databases, numeric columns, or invert text flows in one click.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="textInput" style="font-weight: 600; color: #e9eef8;">Input Text</label>
+                        <textarea id="textInput" class="form-control" rows="10" placeholder="Enter items (one per line)...&#10;orange&#10;banana&#10;apple" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8; border-radius: 8px; padding: 15px; font-size: 1rem; outline: none;"></textarea>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="textOutput" style="font-weight: 600; color: #e9eef8;">Sorted Text</label>
+                        <textarea id="textOutput" class="form-control" rows="10" readonly placeholder="Sorted result will appear here..." style="background: #111a24; border: 1px solid #22344a; color: #e9eef8; border-radius: 8px; padding: 15px; font-size: 1rem; outline: none;"></textarea>
+                    </div>
+                </div>
+
+                <div class="row align-items-center mb-4 mt-3">
+                    <div class="col-md-6 d-flex flex-column" style="gap: 5px;">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="caseInsensitive" checked>
+                            <label class="custom-control-label" for="caseInsensitive" style="color: #9eabc1; font-size: 0.9rem;">Ignore Casing</label>
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="numericSort">
+                            <label class="custom-control-label" for="numericSort" style="color: #9eabc1; font-size: 0.9rem;">Numeric Sort</label>
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="trimSpace" checked>
+                            <label class="custom-control-label" for="trimSpace" style="color: #9eabc1; font-size: 0.9rem;">Trim Leading/Trailing Whitespace</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-md-right mt-3 mt-md-0">
+                        <button onclick="sortLines('asc')" class="btn common-btn pl-3 pr-3" style="border-radius: 6px;">Sort A-Z</button>
+                        <button onclick="sortLines('desc')" class="btn common-btn pl-3 pr-3 ml-2" style="border-radius: 6px;">Sort Z-A</button>
+                        <button onclick="sortLines('reverse')" class="btn btn-outline-danger pl-3 pr-3 ml-2" style="border-radius: 6px;">Reverse</button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <button id="clearBtn" class="btn btn-outline-secondary pl-4 pr-4" style="border-radius: 6px; color: #9eabc1; border-color: #243041;">Clear Text</button>
+                    <button id="copyBtn" class="btn btn-outline-danger pl-4 pr-4" style="border-radius: 6px;">Copy Output</button>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">What are the Sort Options?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Quickly organize data lists based on multiple parameters:
+                    </p>
+                    <ul style="font-size: .88rem; line-height: 1.7; padding-left: 20px; margin-bottom: 14px;">
+                        <li><strong>A-Z / Z-A:</strong> Sorts standard text alphabetically in ascending or descending sequence.</li>
+                        <li><strong>Numeric Sort:</strong> Orders lists by checking mathematical value rather than alphabetical digit position (e.g. placing "10" after "2" instead of after "1").</li>
+                        <li><strong>Reverse:</strong> Takes the list and flips the lines backwards from bottom-to-top.</li>
+                    </ul>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        No text data is stored or processed on external endpoints. Perfect for bulk listings or programmatic data sorting.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const textInput = document.getElementById('textInput');
+        const textOutput = document.getElementById('textOutput');
+        const caseInsensitive = document.getElementById('caseInsensitive');
+        const numericSort = document.getElementById('numericSort');
+        const trimSpace = document.getElementById('trimSpace');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+
+        function sortLines(direction) {
+            const inputVal = textInput.value;
+            if (!inputVal) return;
+
+            let lines = inputVal.split('\n');
+
+            if (trimSpace.checked) {
+                lines = lines.map(line => line.trim());
+            }
+
+            if (direction === 'reverse') {
+                lines.reverse();
+            } else {
+                lines.sort((a, b) => {
+                    let valA = a;
+                    let valB = b;
+
+                    if (numericSort.checked) {
+                        const numA = parseFloat(a);
+                        const numB = parseFloat(b);
+                        if (!isNaN(numA) && !isNaN(numB)) {
+                            return direction === 'asc' ? numA - numB : numB - numA;
+                        }
+                    }
+
+                    if (caseInsensitive.checked) {
+                        valA = a.toLowerCase();
+                        valB = b.toLowerCase();
+                    }
+
+                    if (direction === 'asc') {
+                        return valA.localeCompare(valB);
+                    } else {
+                        return valB.localeCompare(valA);
+                    }
+                });
+            }
+
+            textOutput.value = lines.join('\n');
+        }
+
+        clearBtn.addEventListener('click', () => {
+            textInput.value = '';
+            textOutput.value = '';
+        });
+
+        copyBtn.addEventListener('click', () => {
+            if (!textOutput.value) return;
+            navigator.clipboard.writeText(textOutput.value);
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.textContent = originalText, 1500);
+        });
+    </script>
+</body>
+</html>

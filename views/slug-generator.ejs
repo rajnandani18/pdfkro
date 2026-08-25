@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online URL Slug Generator — Create Clean URLs | PDFKro</title>
+    <meta name="description" content="Convert headings and text into search engine optimized (SEO) URL slugs. Remove special characters, handle casing, and customize separators. Free slug maker.">
+    <meta name="keywords" content="slug generator, url slug maker, seo friendly url, slugify, clean url generator">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/slug-generator">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/slug-generator",
+          "url": "https://pdfkro.com/slug-generator",
+          "name": "Free Online URL Slug Generator — PDFKro",
+          "description": "Convert headings and text into search engine optimized (SEO) URL slugs.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro URL Slug Generator",
+          "url": "https://pdfkro.com/slug-generator",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An online utility that creates clean, SEO-friendly slugs from raw text strings.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">URL Slug Generator</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Convert any blog title or heading into clean, readable, SEO-optimized URL paths.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="form-group">
+                    <label for="textInput" style="font-weight: 600; color: #e9eef8;">Raw Heading / Title</label>
+                    <input type="text" id="textInput" class="form-control" placeholder="Enter title (e.g. 10 Best Web Tools for Developers 2026!)..." value="10 Best Web Tools for Developers 2026!" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8; border-radius: 8px; padding: 25px 15px; font-size: 1.1rem; outline: none; transition: border-color 0.2s;">
+                </div>
+
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-6 d-flex flex-column" style="gap: 5px;">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="forceLower" checked>
+                            <label class="custom-control-label" for="forceLower" style="color: #9eabc1; font-size: 0.9rem;">Convert to Lowercase</label>
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="stripSpecial" checked>
+                            <label class="custom-control-label" for="stripSpecial" style="color: #9eabc1; font-size: 0.9rem;">Remove Special Symbols</label>
+                        </div>
+                        <div class="form-group mt-2 mb-0">
+                            <label for="separator" style="color: #9eabc1; font-size: 0.85rem; display: inline-block; margin-right: 10px;">Separator</label>
+                            <select id="separator" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8; display: inline-block; width: auto; height: 34px; padding: 2px 10px; font-size: 0.85rem; vertical-align: middle;">
+                                <option value="-">Hyphen (-)</option>
+                                <option value="_">Underscore (_)</option>
+                                <option value="">None (Concatenate)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-md-right mt-3 mt-md-0">
+                        <button onclick="generateSlug()" class="btn common-btn pl-5 pr-5" style="border-radius: 6px;">Generate Slug</button>
+                    </div>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="slugOutput" style="font-weight: 600; color: #e9eef8;">Generated Slug</label>
+                    <div class="input-group" style="background: #111a24; border: 1px solid #22344a; border-radius: 8px; overflow: hidden; padding: 5px;">
+                        <input type="text" id="slugOutput" readonly class="form-control" style="background: transparent; border: none; color: #ff5b5b; font-size: 1.15rem; font-weight: 700; height: 48px; outline: none; box-shadow: none;">
+                        <div class="input-group-append">
+                            <button id="copyBtn" class="btn btn-outline-danger" style="border-radius: 6px;"><i class="fas fa-copy mr-1"></i> Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">Why Do Clean URLs Matter for SEO?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Search engines use URLs to figure out the primary subject matter of a web page. A descriptive, human-readable URL structure like <code>/slug-generator</code> ranks significantly higher than <code>/index.php?id=832&amp;category=9</code>.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Our free generator sanitizes titles, cleans accented glyphs, strips emojis, and merges repeating dashes to create clean, optimized routes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const textInput = document.getElementById('textInput');
+        const forceLower = document.getElementById('forceLower');
+        const stripSpecial = document.getElementById('stripSpecial');
+        const separator = document.getElementById('separator');
+        const slugOutput = document.getElementById('slugOutput');
+        const copyBtn = document.getElementById('copyBtn');
+
+        textInput.addEventListener('input', generateSlug);
+        // Run initially
+        generateSlug();
+
+        function generateSlug() {
+            let str = textInput.value;
+            if (!str) {
+                slugOutput.value = '';
+                return;
+            }
+
+            const sep = separator.value;
+
+            // Remove accents and translate specific characters
+            str = str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+            if (forceLower.checked) {
+                str = str.toLowerCase();
+            }
+
+            if (stripSpecial.checked) {
+                // Keep only alphanumeric and spaces (to be replaced by separator)
+                str = str.replace(/[^a-zA-Z0-9\s-_]/g, '');
+            }
+
+            // Replace spaces, underscores, and dashes with separator
+            const regex = new RegExp(`[\\s\\-_]+`, 'g');
+            str = str.replace(regex, sep);
+
+            // Clean leading/trailing separators
+            if (sep) {
+                const escapedSep = sep.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+                const leadingRegex = new RegExp(`^${escapedSep}+`);
+                const trailingRegex = new RegExp(`${escapedSep}+$`);
+                str = str.replace(leadingRegex, '').replace(trailingRegex, '');
+            }
+
+            slugOutput.value = str;
+        }
+
+        copyBtn.addEventListener('click', () => {
+            if (!slugOutput.value) return;
+            navigator.clipboard.writeText(slugOutput.value);
+            const originalHtml = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check mr-1"></i> Copied!';
+            setTimeout(() => copyBtn.innerHTML = originalHtml, 1500);
+        });
+    </script>
+</body>
+</html>

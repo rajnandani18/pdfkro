@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online JSON Validator — Check JSON Syntax | PDFKro</title>
+    <meta name="description" content="Validate and check JSON syntax online. Free developer tool to find syntax errors, missing brackets, trailing commas, and format JSON code instantly.">
+    <meta name="keywords" content="json validator, check json, validate json syntax, json parser, online json linter">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/json-validator">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/json-validator",
+          "url": "https://pdfkro.com/json-validator",
+          "name": "Free Online JSON Validator — PDFKro",
+          "description": "Validate and check JSON syntax online. Free developer tool to find syntax errors, missing brackets.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro JSON Validator",
+          "url": "https://pdfkro.com/json-validator",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "A validation and linting application that identifies JSON structural errors.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">JSON Validator & Linter</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Validate and lint JSON payloads. Find missing brackets, trailing commas, or string quotes.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="form-group mb-3">
+                    <label for="jsonInput" style="font-weight: 600; color: #e9eef8;">JSON String to Validate</label>
+                    <textarea id="jsonInput" class="form-control" rows="12" placeholder='Paste your JSON code here...&#10;{&#10;  "key": "value"&#10;}' style="background: #0b111b; border: 1px solid #243041; color: #e9eef8; border-radius: 8px; padding: 15px; font-family: monospace; font-size: 0.9rem; outline: none;"></textarea>
+                </div>
+
+                <div id="validationResult" class="alert d-none mb-4" role="alert" style="border-radius: 8px; padding: 15px; font-size: 0.95rem; font-family: monospace;"></div>
+
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <button id="clearBtn" class="btn btn-outline-secondary pl-4 pr-4" style="border-radius: 6px; color: #9eabc1; border-color: #243041;">Clear Input</button>
+                    <button onclick="validateJson()" class="btn common-btn pl-5 pr-5" style="border-radius: 6px;">Validate JSON</button>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">Common JSON Errors</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        JSON syntax is extremely strict. Typical validation errors include:
+                    </p>
+                    <ul style="font-size: .88rem; line-height: 1.7; padding-left: 20px; margin-bottom: 14px;">
+                        <li><strong>Trailing Commas:</strong> Commas at the end of the last object key (e.g. <code>{"a":1,}</code>) will fail validation.</li>
+                        <li><strong>Single Quotes:</strong> JSON keys and strings must be enclosed in double quotes (<code>"key"</code>), not single quotes (<code>'key'</code>).</li>
+                        <li><strong>Missing Brackets/Curly Braces:</strong> Every opening <code>{</code> or <code>[</code> must match a closing <code>}</code> or <code>]</code>.</li>
+                    </ul>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Our validator executes inside your local browser tab, meaning your proprietary configs are completely safe and secure.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const jsonInput = document.getElementById('jsonInput');
+        const validationResult = document.getElementById('validationResult');
+        const clearBtn = document.getElementById('clearBtn');
+
+        function validateJson() {
+            const rawVal = jsonInput.value.trim();
+            if (!rawVal) return;
+
+            validationResult.classList.remove('d-none', 'alert-success', 'alert-danger');
+
+            try {
+                JSON.parse(rawVal);
+                validationResult.classList.add('alert-success');
+                validationResult.style.background = '#155724';
+                validationResult.style.color = '#d4edda';
+                validationResult.style.borderColor = '#c3e6cb';
+                validationResult.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Valid JSON! No syntax errors found.';
+            } catch (err) {
+                validationResult.classList.add('alert-danger');
+                validationResult.style.background = '#721c24';
+                validationResult.style.color = '#f8d7da';
+                validationResult.style.borderColor = '#f5c6cb';
+                validationResult.innerHTML = `<i class="fas fa-exclamation-triangle mr-2"></i> Invalid JSON:<br>${err.message}`;
+            }
+        }
+
+        clearBtn.addEventListener('click', () => {
+            jsonInput.value = '';
+            validationResult.classList.add('d-none');
+            validationResult.innerHTML = '';
+        });
+    </script>
+</body>
+</html>

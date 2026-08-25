@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Case Converter — Change Text Case Instantly | PDFKro</title>
+    <meta name="description" content="Convert text case online instantly. Convert text to UPPERCASE, lowercase, Title Case, Sentence Case, camelCase, snake_case, and kebab-case. Free and fast.">
+    <meta name="keywords" content="case converter, upper case, lower case, title case, sentence case, camelcase, snakecase, kebabcase, convert text case">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/case-converter">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/case-converter",
+          "url": "https://pdfkro.com/case-converter",
+          "name": "Free Online Case Converter — PDFKro",
+          "description": "Convert text case online instantly. Convert text to UPPERCASE, lowercase, Title Case, Sentence Case.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro Case Converter",
+          "url": "https://pdfkro.com/case-converter",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "Case changer utility converting text to uppercase, lowercase, sentence case, title case, camelCase, snake_case, etc.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Case Converter</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Change the casing of your text instantly between uppercase, lowercase, title case, sentence case, and developer formats.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="form-group">
+                    <textarea id="textInput" class="form-control" rows="8" placeholder="Paste your text here to convert..." style="background: #0b111b; border: 1px solid #243041; color: #e9eef8; border-radius: 8px; padding: 15px; font-size: 1rem; outline: none; transition: border-color 0.2s;"></textarea>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" style="gap: 10px;">
+                    <button onclick="transformCase('upper')" class="btn btn-outline-danger m-1">UPPERCASE</button>
+                    <button onclick="transformCase('lower')" class="btn btn-outline-danger m-1">lowercase</button>
+                    <button onclick="transformCase('title')" class="btn btn-outline-danger m-1">Title Case</button>
+                    <button onclick="transformCase('sentence')" class="btn btn-outline-danger m-1">Sentence case</button>
+                    <button onclick="transformCase('camel')" class="btn btn-outline-danger m-1">camelCase</button>
+                    <button onclick="transformCase('snake')" class="btn btn-outline-danger m-1">snake_case</button>
+                    <button onclick="transformCase('kebab')" class="btn btn-outline-danger m-1">kebab-case</button>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <button id="clearBtn" class="btn btn-outline-secondary pl-4 pr-4" style="border-radius: 6px; color: #9eabc1; border-color: #243041;">Clear Text</button>
+                    <button id="copyBtn" class="btn common-btn pl-4 pr-4" style="border-radius: 6px;">Copy Result</button>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">What are Case Formats Used For?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Depending on the context, text needs to follow specific standards:
+                    </p>
+                    <ul style="font-size: .88rem; line-height: 1.7; padding-left: 20px; margin-bottom: 14px;">
+                        <li><strong>Sentence Case:</strong> Capitalizes only the first letter of each sentence. Ideal for normal articles and text blocks.</li>
+                        <li><strong>Title Case:</strong> Capitalizes the first letter of every word (excluding small words like "and", "of", "the"). Ideal for book titles and blog headings.</li>
+                        <li><strong>camelCase, snake_case, kebab-case:</strong> Coding casing conventions used for variable names, database keys, and URL routes.</li>
+                    </ul>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Our free tool runs directly in your browser. Feel free to process sensitive notes without worrying about privacy leakages.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const textInput = document.getElementById('textInput');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+
+        function transformCase(mode) {
+            let str = textInput.value;
+            if (!str) return;
+
+            switch (mode) {
+                case 'upper':
+                    str = str.toUpperCase();
+                    break;
+                case 'lower':
+                    str = str.toLowerCase();
+                    break;
+                case 'title':
+                    str = str.toLowerCase().split(' ').map(word => {
+                        return word.charAt(0).toUpperCase() + word.slice(1);
+                    }).join(' ');
+                    break;
+                case 'sentence':
+                    str = str.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g, (m, p1, p2) => p1 + p2.toUpperCase());
+                    break;
+                case 'camel':
+                    str = str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase());
+                    break;
+                case 'snake':
+                    str = str.toLowerCase().replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_]/g, '');
+                    break;
+                case 'kebab':
+                    str = str.toLowerCase().replace(/\s+/g, '-').replace(/[^a-zA-Z0-9-]/g, '');
+                    break;
+            }
+
+            textInput.value = str;
+        }
+
+        clearBtn.addEventListener('click', () => {
+            textInput.value = '';
+        });
+
+        copyBtn.addEventListener('click', () => {
+            if (!textInput.value) return;
+            navigator.clipboard.writeText(textInput.value);
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.textContent = originalText, 1500);
+        });
+    </script>
+</body>
+</html>

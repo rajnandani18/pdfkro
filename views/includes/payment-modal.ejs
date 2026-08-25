@@ -1,0 +1,280 @@
+<style>
+/* Premium Payment Modal UI */
+#paymentModal {
+  display: none;
+  position: fixed;
+  z-index: 12000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  background:
+    radial-gradient(1100px 500px at 15% -5%, rgba(73, 115, 255, 0.18), transparent 55%),
+    radial-gradient(900px 480px at 95% 100%, rgba(0, 176, 255, 0.14), transparent 58%),
+    rgba(7, 10, 19, 0.62);
+  backdrop-filter: blur(10px);
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+}
+.payment-modal-content {
+  width: min(940px, 100%);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 255, 0.94));
+  padding: 30px 30px 26px;
+  border-radius: 22px;
+  border: 1px solid rgba(103, 125, 255, 0.2);
+  box-shadow: 0 24px 90px rgba(5, 12, 32, 0.32);
+  text-align: center;
+  position: relative;
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.payment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #edf2ff, #e8f8ff);
+  color: #2146aa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.payment-modal-content h2 {
+  margin: 14px 0 8px;
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  line-height: 1.2;
+  color: #0f1c3f;
+}
+
+.payment-subtitle {
+  margin: 0 auto;
+  max-width: 680px;
+  color: #4d5b80;
+  font-size: 0.98rem;
+}
+.payment-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: #4e5d86;
+  transition: all 0.2s ease;
+}
+
+.payment-modal-close:hover {
+  background: rgba(38, 67, 167, 0.1);
+  color: #17347f;
+}
+.payment-plans {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.plan-card {
+  text-align: left;
+  background: linear-gradient(170deg, #ffffff, #f4f7ff);
+  border: 1px solid #dde5ff;
+  border-radius: 16px;
+  padding: 18px;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+.plan-card:hover {
+  transform: translateY(-4px);
+  border-color: #83a1ff;
+  box-shadow: 0 14px 30px rgba(30, 53, 131, 0.16);
+}
+
+.plan-card.featured {
+  border-color: #2f62ff;
+  background: linear-gradient(165deg, #eef3ff, #f5fbff);
+  box-shadow: 0 18px 34px rgba(23, 60, 185, 0.2);
+  transform: translateY(-3px);
+}
+
+.plan-badge {
+  align-self: flex-start;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, #2f62ff, #12a6ff);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.plan-title {
+  margin-top: 2px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #1a2955;
+}
+.plan-price {
+  margin-top: 8px;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #153eb6;
+  letter-spacing: -0.5px;
+}
+.plan-desc {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #53628a;
+}
+
+.plan-meta {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #4860a0;
+  background: rgba(77, 121, 255, 0.1);
+  border-radius: 9px;
+  padding: 6px 8px;
+  display: inline-block;
+}
+.plan-btn {
+  margin-top: auto;
+  background: linear-gradient(90deg, #1f56fb, #07a1ff);
+  color: white;
+  border: none;
+  padding: 11px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  width: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.plan-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(20, 90, 240, 0.3);
+}
+
+.payment-secure-note {
+  margin-top: 14px;
+  color: #5d6b91;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .payment-plans {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 6px;
+  }
+
+  .plan-card,
+  .plan-card.featured {
+    transform: none;
+    min-height: auto;
+    min-width: 260px;
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+
+  .payment-modal-content {
+    padding: 22px 18px 18px;
+    border-radius: 18px;
+    max-height: calc(100vh - 24px);
+  }
+
+  .payment-modal-close {
+    top: 7px;
+    right: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  #paymentModal {
+    padding: 10px;
+  }
+
+  .payment-modal-content {
+    padding: 18px 14px 14px;
+    border-radius: 14px;
+  }
+
+  .plan-card,
+  .plan-card.featured {
+    min-width: 235px;
+  }
+
+  .plan-price {
+    font-size: 1.75rem;
+  }
+}
+</style>
+
+<div id="paymentModal">
+  <div class="payment-modal-content">
+    <span class="payment-modal-close" onclick="document.getElementById('paymentModal').style.display='none'">&times;</span>
+    <span class="payment-chip">Premium Access</span>
+    <h2>Unlock AI PDF Pro Experience</h2>
+    <p class="payment-subtitle">Choose a plan and continue with AI Edit and AI Chat without limits for your selected duration.</p>
+    
+    <div class="payment-plans">
+      <div class="plan-card">
+        <span class="plan-badge" style="background: linear-gradient(90deg, #4a6cf7, #5d8bff);">Starter</span>
+        <div class="plan-title">One Time</div>
+        <div class="plan-price">₹49</div>
+        <div class="plan-desc">Single use access</div>
+        <div class="plan-meta">Best for quick one-off edits</div>
+        <button class="plan-btn" onclick="executePayment('onetime', 49)">Pay ₹49</button>
+      </div>
+      <div class="plan-card featured">
+        <span class="plan-badge">Most Popular</span>
+        <div class="plan-title">24 Hours</div>
+        <div class="plan-price">₹99</div>
+        <div class="plan-desc">Unlimited access for a day</div>
+        <div class="plan-meta">Ideal for heavy usage sessions</div>
+        <button class="plan-btn" onclick="executePayment('day', 99)">Pay ₹99</button>
+      </div>
+      <div class="plan-card">
+        <span class="plan-badge" style="background: linear-gradient(90deg, #1e5df0, #0ca6ff);">Best Value</span>
+        <div class="plan-title">1 Month</div>
+        <div class="plan-price">₹499</div>
+        <div class="plan-desc">Unlimited access for a month</div>
+        <div class="plan-meta">Lowest effective per-day pricing</div>
+        <button class="plan-btn" onclick="executePayment('month', 499)">Pay ₹499</button>
+      </div>
+    </div>
+
+    <p class="payment-secure-note">Secure checkout powered by Razorpay. You can continue instantly after successful payment.</p>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="/js/payment.js"></script>
+<script>
+  let pendingPaymentCallback = null;
+  function showPayment(callback) {
+    pendingPaymentCallback = callback;
+    document.getElementById('paymentModal').style.display = 'flex';
+  }
+  function executePayment(plan, amount) {
+    payFor(plan, amount, pendingPaymentCallback);
+  }
+</script>

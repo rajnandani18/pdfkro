@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Google SERP Preview Tool — Snippet Simulator | PDFKro</title>
+    <meta name="description" content="Simulate and preview search engine results page (SERP) snippets. Verify meta title and description character lengths in real-time for Google desktop and mobile.">
+    <meta name="keywords" content="serp preview, search engine snippet preview, google search simulator, meta title length checker, google serp optimizer">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/serp-preview">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/serp-preview",
+          "url": "https://pdfkro.com/serp-preview",
+          "name": "Free Online Google SERP Preview Tool — PDFKro",
+          "description": "Simulate and preview search engine results page (SERP) snippets. Verify meta title and description.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro SERP Simulator",
+          "url": "https://pdfkro.com/serp-preview",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An interactive search engine results page visual simulator.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+    <style>
+        .serp-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-family: Arial, sans-serif;
+            text-align: left;
+        }
+        .serp-domain {
+            font-size: 14px;
+            color: #202124;
+            line-height: 1.3;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .serp-domain span {
+            color: #5f6368;
+            font-size: 12px;
+        }
+        .serp-title {
+            color: #1a0dab;
+            font-size: 20px;
+            line-height: 1.3;
+            font-weight: 400;
+            margin-bottom: 3px;
+            cursor: pointer;
+        }
+        .serp-title:hover {
+            text-decoration: underline;
+        }
+        .serp-desc {
+            font-size: 14px;
+            color: #4d5156;
+            line-height: 1.58;
+            word-wrap: break-word;
+        }
+        .length-indicator {
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-top: 5px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Google SERP Snippet Preview Tool</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Simulate how your meta titles and descriptions will render on Google desktop search queries.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="row">
+                    <!-- Form Controls -->
+                    <div class="col-md-6 mb-3">
+                        <div style="background: #111a24; border: 1px solid #22344a; border-radius: 12px; padding: 20px;">
+                            <h4 style="font-size: 1.1rem; font-weight: 700; color: #f2f6ff; margin-bottom: 20px;">Google Metadata</h4>
+                            
+                            <div class="form-group">
+                                <label for="serpUrl" style="color: #9eabc1; font-size: 0.85rem;">Page URL Path</label>
+                                <input type="text" id="serpUrl" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;" placeholder="https://pdfkro.com/my-awesome-tool" value="https://pdfkro.com/tools/pdf-editor">
+                            </div>
+
+                            <div class="form-group mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <label for="serpTitle" style="color: #9eabc1; font-size: 0.85rem; margin-bottom: 2px;">Meta Title</label>
+                                    <span id="titleLen" class="length-indicator text-success">35 chars</span>
+                                </div>
+                                <input type="text" id="serpTitle" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;" value="Edit PDF Online Free — PDFKro Editor">
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <label for="serpDesc" style="color: #9eabc1; font-size: 0.85rem; margin-bottom: 2px;">Meta Description</label>
+                                    <span id="descLen" class="length-indicator text-success">86 chars</span>
+                                </div>
+                                <textarea id="serpDesc" class="form-control" rows="3" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;">Edit PDF files online for free. Add annotations, remove pages, watermark, and split PDFs instantly.</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Preview -->
+                    <div class="col-md-6 mb-3">
+                        <label style="font-weight: 600; color: #e9eef8;">Google Search Snippet Preview</label>
+                        <div class="serp-card mt-2">
+                            <div class="serp-domain" id="previewUrl">https://pdfkro.com/tools/pdf-editor <span>&#9662;</span></div>
+                            <div class="serp-title" id="previewTitle">Edit PDF Online Free — PDFKro Editor</div>
+                            <div class="serp-desc" id="previewDesc">Edit PDF files online for free. Add annotations, remove pages, watermark, and split PDFs instantly.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0; margin-bottom: 40px;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">What are Google Tag Length Constraints?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Google's search page layouts display titles and descriptions based on pixel widths, which roughly translate to character length limits:
+                    </p>
+                    <ul style="font-size: .88rem; line-height: 1.7; padding-left: 20px; margin-bottom: 14px;">
+                        <li><strong>Meta Titles:</strong> Target length is between <strong>50 and 60 characters</strong>. Longer titles will end up chopped with ellipsis (<code>...</code>).</li>
+                        <li><strong>Meta Descriptions:</strong> Target length is between <strong>120 and 155 characters</strong>. Keeping explanations within constraints avoids truncate issues.</li>
+                    </ul>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Our simulator calculates lengths dynamically, warning you if your tags are too long or too short for optimal search visibility.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const serpUrl = document.getElementById('serpUrl');
+        const serpTitle = document.getElementById('serpTitle');
+        const serpDesc = document.getElementById('serpDesc');
+
+        const previewUrl = document.getElementById('previewUrl');
+        const previewTitle = document.getElementById('previewTitle');
+        const previewDesc = document.getElementById('previewDesc');
+
+        const titleLen = document.getElementById('titleLen');
+        const descLen = document.getElementById('descLen');
+
+        [serpUrl, serpTitle, serpDesc].forEach(e => {
+            e.addEventListener('input', updateSnippet);
+            e.addEventListener('change', updateSnippet);
+        });
+
+        // Run initially
+        updateSnippet();
+
+        function updateSnippet() {
+            previewUrl.innerHTML = `${serpUrl.value || 'https://example.com'} <span>&#9662;</span>`;
+            
+            const titleVal = serpTitle.value || 'Title';
+            const descVal = serpDesc.value || 'Description text...';
+
+            previewTitle.textContent = titleVal;
+            previewDesc.textContent = descVal;
+
+            // Title limits (50-60 is ideal)
+            const tLen = titleVal.length;
+            titleLen.textContent = `${tLen} chars`;
+            if (tLen >= 50 && tLen <= 60) {
+                titleLen.className = 'length-indicator text-success';
+            } else if (tLen > 60) {
+                titleLen.className = 'length-indicator text-danger';
+                titleLen.textContent += ' (Too Long)';
+            } else {
+                titleLen.className = 'length-indicator text-warning';
+                titleLen.textContent += ' (Short)';
+            }
+
+            // Desc limits (120-155 is ideal)
+            const dLen = descVal.length;
+            descLen.textContent = `${dLen} chars`;
+            if (dLen >= 120 && dLen <= 155) {
+                descLen.className = 'length-indicator text-success';
+            } else if (dLen > 155) {
+                descLen.className = 'length-indicator text-danger';
+                descLen.textContent += ' (Too Long)';
+            } else {
+                descLen.className = 'length-indicator text-warning';
+                descLen.textContent += ' (Short)';
+            }
+        }
+    </script>
+</body>
+</html>

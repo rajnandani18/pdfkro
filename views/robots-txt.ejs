@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Robots.txt Generator — Custom Robots File | PDFKro</title>
+    <meta name="description" content="Create custom robots.txt files online for free. Control search engine crawler visibility, allow/disallow paths, and add XML sitemaps to optimize website indexation.">
+    <meta name="keywords" content="robots.txt generator, create robots.txt, robots file maker, sitemap robots, crawler directives creator">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/robots-txt">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/robots-txt",
+          "url": "https://pdfkro.com/robots-txt",
+          "name": "Free Online Robots.txt Generator — PDFKro",
+          "description": "Create custom robots.txt files online for free. Control search engine crawler visibility, allow/disallow paths.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro Robots.txt Generator",
+          "url": "https://pdfkro.com/robots-txt",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An online robots file generation tool that configures directory visibility for search crawlers.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Robots.txt Generator</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Configure custom search crawl rules to dictate which folders Googlebot, Bingbot, or Yahoo should visit.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div style="background: #111a24; border: 1px solid #22344a; border-radius: 12px; padding: 20px;">
+                            <h4 style="font-size: 1.1rem; font-weight: 700; color: #f2f6ff; margin-bottom: 20px;">Robots Parameters</h4>
+                            
+                            <div class="form-group">
+                                <label for="defaultCrawl" style="color: #9eabc1; font-size: 0.85rem;">All Bots Allowed?</label>
+                                <select id="defaultCrawl" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;">
+                                    <option value="allow">Allow All (Default)</option>
+                                    <option value="disallow">Disallow All (Blocks Crawling)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sitemapUrl" style="color: #9eabc1; font-size: 0.85rem;">Sitemap URL</label>
+                                <input type="url" id="sitemapUrl" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;" placeholder="https://example.com/sitemap.xml" value="https://pdfkro.com/sitemap.xml">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="disallowPaths" style="color: #9eabc1; font-size: 0.85rem;">Disallowed Paths (one per line)</label>
+                                <textarea id="disallowPaths" class="form-control" rows="4" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;" placeholder="/admin&#10;/temp&#10;/private"></textarea>
+                            </div>
+
+                            <button onclick="generateRobots()" class="btn common-btn btn-block" style="border-radius: 6px;">Generate Robots.txt</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="robotsOutput" style="font-weight: 600; color: #e9eef8;">Generated Code</label>
+                        <textarea id="robotsOutput" class="form-control" rows="14" readonly style="background: #111a24; border: 1px solid #22344a; color: #e9eef8; border-radius: 8px; padding: 15px; font-family: monospace; font-size: 0.9rem; outline: none; height: calc(100% - 32px); min-height: 330px;"></textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-5 mt-3">
+                    <div></div>
+                    <button id="copyBtn" class="btn btn-outline-danger pl-5 pr-5" style="border-radius: 6px;">Copy Code</button>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0; margin-bottom: 40px;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">What is a Robots.txt File?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        A robots.txt file is a text configuration that resides in the root directory of a web server. It uses the Robots Exclusion Standard to tell search engine bots which pages or directories can be requested.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        It is ideal for hiding non-public dashboard nodes, administrative pathways, or scripting outputs from Google indexes while highlighting the primary sitemap file location.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const defaultCrawl = document.getElementById('defaultCrawl');
+        const sitemapUrl = document.getElementById('sitemapUrl');
+        const disallowPaths = document.getElementById('disallowPaths');
+        const robotsOutput = document.getElementById('robotsOutput');
+        const copyBtn = document.getElementById('copyBtn');
+
+        [defaultCrawl, sitemapUrl, disallowPaths].forEach(e => {
+            e.addEventListener('input', generateRobots);
+            e.addEventListener('change', generateRobots);
+        });
+
+        // Run initially
+        generateRobots();
+
+        function generateRobots() {
+            const allowAll = defaultCrawl.value === 'allow';
+            const sitemap = sitemapUrl.value.trim();
+            const paths = disallowPaths.value.split('\n').map(p => p.trim()).filter(p => p.length > 0);
+
+            let txt = `User-agent: *\n`;
+            if (allowAll) {
+                txt += `Allow: /\n`;
+            } else {
+                txt += `Disallow: /\n`;
+            }
+
+            paths.forEach(p => {
+                txt += `Disallow: ${p}\n`;
+            });
+
+            if (sitemap) {
+                txt += `\nSitemap: ${sitemap}\n`;
+            }
+
+            robotsOutput.value = txt;
+        }
+
+        copyBtn.addEventListener('click', () => {
+            if (!robotsOutput.value) return;
+            navigator.clipboard.writeText(robotsOutput.value);
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.textContent = originalText, 1500);
+        });
+    </script>
+</body>
+</html>

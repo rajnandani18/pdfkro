@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Hashtag Generator — Social Hashtags Creator | PDFKro</title>
+    <meta name="description" content="Generate trending social media hashtags online for free. Clean tags lists for Instagram, TikTok, LinkedIn, and Twitter to scale social impressions.">
+    <meta name="keywords" content="hashtag generator, instagram hashtags, tik tok hashtags, social media hashtags, tag creator online">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/hashtags">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/hashtags",
+          "url": "https://pdfkro.com/hashtags",
+          "name": "Free Online Hashtag Generator — PDFKro",
+          "description": "Generate trending social media hashtags online for free. Clean tags lists for Instagram, TikTok, LinkedIn, and Twitter.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro Hashtag Generator",
+          "url": "https://pdfkro.com/hashtags",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An online social media hashtag parsing utility.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Social Media Hashtag Generator</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Generate optimized hashtags for Instagram, TikTok, Twitter, and LinkedIn posts to expand discoverability.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="row">
+                    <!-- Configs -->
+                    <div class="col-md-6 mb-3">
+                        <div style="background: #111a24; border: 1px solid #22344a; border-radius: 12px; padding: 25px;">
+                            <h4 style="font-size: 1.15rem; font-weight: 700; color: #f2f6ff; margin-bottom: 20px;">Hashtag Parameters</h4>
+                            
+                            <div class="form-group">
+                                <label for="seedWord" style="color: #9eabc1; font-size: 0.88rem;">Topic / Seed word</label>
+                                <input type="text" id="seedWord" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;" placeholder="e.g. coding..." value="coding">
+                            </div>
+
+                            <button onclick="generateHashtags()" class="btn common-btn btn-block" style="border-radius: 6px;">Generate Hashtags</button>
+                        </div>
+                    </div>
+
+                    <!-- Output -->
+                    <div class="col-md-6 mb-3">
+                        <label for="tagsOutput" style="font-weight: 600; color: #e9eef8;">Generated Hashtags</label>
+                        <textarea id="tagsOutput" class="form-control" rows="10" readonly placeholder="Hashtags list will appear here..." style="background: #111a24; border: 1px solid #22344a; color: #e9eef8; border-radius: 8px; padding: 15px; font-size: 1.1rem; outline: none; height: calc(100% - 32px); min-height: 250px;"></textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-5 mt-3">
+                    <div></div>
+                    <button id="copyBtn" class="btn btn-outline-danger pl-5 pr-5" style="border-radius: 6px;">Copy Hashtags</button>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0; margin-bottom: 40px;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">What are the Best Hashtag Rules?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Social platforms use hashtags (words prefixed by <code>#</code>) to index content feeds. For standard posts, it is best to use a mixture of high-volume hashtags and targeted long-tail hashtags.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Our hashtag builder takes your topic seed, strips spaces or punctuation, and creates combinations matching common search styles to help your profile scale.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const seedWord = document.getElementById('seedWord');
+        const tagsOutput = document.getElementById('tagsOutput');
+        const copyBtn = document.getElementById('copyBtn');
+
+        // Run initially
+        generateHashtags();
+
+        function generateHashtags() {
+            const seed = seedWord.value.trim().toLowerCase().replace(/[^a-zA-Z0-9]/g, '');
+            if (!seed) return;
+
+            const tags = [];
+            tags.push(`#${seed}`);
+
+            const extensions = [
+                'life',
+                'community',
+                'tips',
+                'guide',
+                'challenge',
+                'style',
+                'trends',
+                'blogger',
+                'daily',
+                'creative',
+                'ideas',
+                'expert',
+                'hub',
+                'world'
+            ];
+
+            extensions.forEach(ext => {
+                tags.push(`#${seed}${ext}`);
+            });
+
+            tagsOutput.value = tags.join(' ');
+        }
+
+        copyBtn.addEventListener('click', () => {
+            if (!tagsOutput.value) return;
+            navigator.clipboard.writeText(tagsOutput.value);
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.textContent = originalText, 1500);
+        });
+    </script>
+</body>
+</html>

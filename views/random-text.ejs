@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Random Text & String Generator | PDFKro</title>
+    <meta name="description" content="Generate random text, strings, paragraphs, or random word lists online. Select length, characters, letters, numbers, and symbols. Free, customizable, and instant.">
+    <meta name="keywords" content="random text generator, random string generator, random words, generate random text, string generator">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/random-text">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/random-text",
+          "url": "https://pdfkro.com/random-text",
+          "name": "Free Online Random Text & String Generator | PDFKro",
+          "description": "Generate random text, strings, paragraphs, or random word lists online.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro Random Text Generator",
+          "url": "https://pdfkro.com/random-text",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An online generator that produces randomized character string sequences or lists.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Random Text Generator</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Generate random strings, letters, passwords, placeholder word sets, or test text blocks instantly.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div style="background: #111a24; border: 1px solid #22344a; border-radius: 8px; padding: 20px;">
+                            <h4 style="font-size: 1.1rem; font-weight: 700; color: #f2f6ff; margin-bottom: 20px;">Generator Options</h4>
+                            
+                            <div class="form-group">
+                                <label for="textType" style="color: #9eabc1; font-size: 0.88rem;">Format type</label>
+                                <select id="textType" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;">
+                                    <option value="string">Single Random String</option>
+                                    <option value="lines">Multiple Lines of Strings</option>
+                                    <option value="paragraphs">Random Pseudo-Paragraphs</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="textLen" style="color: #9eabc1; font-size: 0.88rem;">Length (Characters per Line / Paragraphs Count)</label>
+                                <input type="number" id="textLen" class="form-control" value="20" min="1" max="10000" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;">
+                            </div>
+
+                            <div class="form-group" id="linesGroup">
+                                <label for="linesCount" style="color: #9eabc1; font-size: 0.88rem;">Number of Lines</label>
+                                <input type="number" id="linesCount" class="form-control" value="5" min="1" max="500" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;">
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label style="color: #9eabc1; font-size: 0.88rem; display: block;">Character Pool</label>
+                                <div class="custom-control custom-checkbox mb-1">
+                                    <input type="checkbox" class="custom-control-input" id="includeUpper" checked>
+                                    <label class="custom-control-label" for="includeUpper" style="color: #c5d0e0; font-size: 0.85rem;">Uppercase Letters (A-Z)</label>
+                                </div>
+                                <div class="custom-control custom-checkbox mb-1">
+                                    <input type="checkbox" class="custom-control-input" id="includeLower" checked>
+                                    <label class="custom-control-label" for="includeLower" style="color: #c5d0e0; font-size: 0.85rem;">Lowercase Letters (a-z)</label>
+                                </div>
+                                <div class="custom-control custom-checkbox mb-1">
+                                    <input type="checkbox" class="custom-control-input" id="includeNums" checked>
+                                    <label class="custom-control-label" for="includeNums" style="color: #c5d0e0; font-size: 0.85rem;">Numbers (0-9)</label>
+                                </div>
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="includeSyms">
+                                    <label class="custom-control-label" for="includeSyms" style="color: #c5d0e0; font-size: 0.85rem;">Symbols (!@#$%^&*)</label>
+                                </div>
+                            </div>
+
+                            <button onclick="generateRandomText()" class="btn common-btn btn-block" style="border-radius: 6px;">Generate</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="textOutput" style="font-weight: 600; color: #e9eef8;">Generated Output</label>
+                        <textarea id="textOutput" class="form-control" rows="16" readonly placeholder="Output will render here..." style="background: #111a24; border: 1px solid #22344a; color: #e9eef8; border-radius: 8px; padding: 15px; font-size: 1rem; outline: none; height: calc(100% - 32px); min-height: 380px;"></textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-5 mt-3">
+                    <div></div>
+                    <button id="copyBtn" class="btn btn-outline-danger pl-5 pr-5" style="border-radius: 6px;">Copy Result</button>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">What are Random Strings Used For?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Developers use random text arrays to run program simulations, populate test databases, simulate chat messaging, generate mock API keys, or create unique IDs.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Because the generator relies entirely on Javascript's math libraries inside your device, no data is sent to foreign clouds, ensuring absolute secrecy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const textType = document.getElementById('textType');
+        const textLen = document.getElementById('textLen');
+        const linesCount = document.getElementById('linesCount');
+        const linesGroup = document.getElementById('linesGroup');
+        const includeUpper = document.getElementById('includeUpper');
+        const includeLower = document.getElementById('includeLower');
+        const includeNums = document.getElementById('includeNums');
+        const includeSyms = document.getElementById('includeSyms');
+        const textOutput = document.getElementById('textOutput');
+        const copyBtn = document.getElementById('copyBtn');
+
+        textType.addEventListener('change', () => {
+            if (textType.value === 'lines') {
+                linesGroup.style.display = 'block';
+                textLen.previousElementSibling.textContent = 'Characters per Line';
+            } else if (textType.value === 'paragraphs') {
+                linesGroup.style.display = 'none';
+                textLen.previousElementSibling.textContent = 'Paragraphs Count';
+                textLen.value = '3';
+            } else {
+                linesGroup.style.display = 'none';
+                textLen.previousElementSibling.textContent = 'String Length';
+                textLen.value = '20';
+            }
+        });
+
+        // Trigger change initially to adjust inputs
+        textType.dispatchEvent(new Event('change'));
+
+        function generateRandomText() {
+            const type = textType.value;
+            const length = parseInt(textLen.value) || 10;
+            const lines = parseInt(linesCount.value) || 5;
+
+            let charPool = '';
+            if (includeUpper.checked) charPool += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (includeLower.checked) charPool += 'abcdefghijklmnopqrstuvwxyz';
+            if (includeNums.checked) charPool += '0123456789';
+            if (includeSyms.checked) charPool += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+            if (!charPool && type !== 'paragraphs') {
+                alert('Please select at least one character type!');
+                return;
+            }
+
+            let result = '';
+
+            if (type === 'string') {
+                result = makeString(length, charPool);
+            } else if (type === 'lines') {
+                const arr = [];
+                for (let i = 0; i < lines; i++) {
+                    arr.push(makeString(length, charPool));
+                }
+                result = arr.join('\n');
+            } else if (type === 'paragraphs') {
+                const arr = [];
+                for (let i = 0; i < length; i++) {
+                    arr.push(makeParagraph());
+                }
+                result = arr.join('\n\n');
+            }
+
+            textOutput.value = result;
+        }
+
+        function makeString(len, pool) {
+            let str = '';
+            for (let i = 0; i < len; i++) {
+                str += pool.charAt(Math.floor(Math.random() * pool.length));
+            }
+            return str;
+        }
+
+        function makeParagraph() {
+            const loremWords = ['lorem', 'ipsum', 'dolor', 'sit', 'amet', 'consectetur', 'adipiscing', 'elit', 'sed', 'do', 'eiusmod', 'tempor', 'incididunt', 'ut', 'labore', 'et', 'dolore', 'magna', 'aliqua', 'enim', 'ad', 'minim', 'veniam', 'quis', 'nostrud', 'exercitation', 'ullamco', 'laboris', 'nisi', 'ut', 'aliquip', 'ex', 'ea', 'commodo', 'consequat', 'duis', 'aute', 'irure', 'dolor', 'in', 'reprehenderit', 'in', 'voluptate', 'velit', 'esse', 'cillum', 'dolore', 'eu', 'fugiat', 'nulla', 'pariatur', 'excepteur', 'sint', 'occaecat', 'cupidatat', 'non', 'proident', 'sunt', 'in', 'culpa', 'qui', 'officia', 'deserunt', 'mollit', 'anim', 'id', 'est', 'laborum'];
+            
+            const numSentences = Math.floor(Math.random() * 4) + 4; // 4 to 7 sentences
+            const sentences = [];
+            for (let i = 0; i < numSentences; i++) {
+                const numWords = Math.floor(Math.random() * 8) + 6; // 6 to 13 words
+                const words = [];
+                for (let j = 0; j < numWords; j++) {
+                    words.push(loremWords[Math.floor(Math.random() * loremWords.length)]);
+                }
+                let sentence = words.join(' ');
+                sentence = sentence.charAt(0).toUpperCase() + sentence.slice(1) + '.';
+                sentences.push(sentence);
+            }
+            return sentences.join(' ');
+        }
+
+        copyBtn.addEventListener('click', () => {
+            if (!textOutput.value) return;
+            navigator.clipboard.writeText(textOutput.value);
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.textContent = originalText, 1500);
+        });
+    </script>
+</body>
+</html>

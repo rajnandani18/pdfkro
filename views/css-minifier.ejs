@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online CSS Minifier — Compress CSS Files | PDFKro</title>
+    <meta name="description" content="Minify and compress CSS code online for free. Strip comments, delete duplicate spacing, remove unnecessary semicolons, and reduce stylesheet size instantly.">
+    <meta name="keywords" content="css minifier, compress css, online css compressor, css optimizer, shrink css code">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/css-minifier">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/css-minifier",
+          "url": "https://pdfkro.com/css-minifier",
+          "name": "Free Online CSS Minifier — PDFKro",
+          "description": "Minify and compress CSS code online for free. Strip comments, delete duplicate spacing.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro CSS Minifier",
+          "url": "https://pdfkro.com/css-minifier",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An online optimizer that compresses Cascading Style Sheet variables and layouts.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">CSS Minifier</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Compress your CSS files to decrease web load latencies and speed up your rendering times.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="cssInput" style="font-weight: 600; color: #e9eef8;">Source CSS</label>
+                        <textarea id="cssInput" class="form-control" rows="12" placeholder="Paste your clean CSS here...&#10;.class {&#10;  color: #fff;&#10;  margin: 0px;&#10;}" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8; border-radius: 8px; padding: 15px; font-family: monospace; font-size: 0.9rem; outline: none;"></textarea>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="cssOutput" style="font-weight: 600; color: #e9eef8;">Minified CSS</label>
+                        <textarea id="cssOutput" class="form-control" rows="12" readonly placeholder="Minified stylesheet output..." style="background: #111a24; border: 1px solid #22344a; color: #e9eef8; border-radius: 8px; padding: 15px; font-family: monospace; font-size: 0.9rem; outline: none;"></textarea>
+                    </div>
+                </div>
+
+                <div class="row align-items-center mb-4 mt-2">
+                    <div class="col-md-6">
+                        <span id="statsLabel" style="color: #ff5b5b; font-size: 0.9rem; font-weight: 600;"></span>
+                    </div>
+                    <div class="col-md-6 text-md-right mt-3 mt-md-0">
+                        <button onclick="minifyCss()" class="btn common-btn pl-5 pr-5" style="border-radius: 6px;">Minify CSS</button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <button id="clearBtn" class="btn btn-outline-secondary pl-4 pr-4" style="border-radius: 6px; color: #9eabc1; border-color: #243041;">Clear All</button>
+                    <button id="copyBtn" class="btn btn-outline-danger pl-4 pr-4" style="border-radius: 6px;">Copy Output</button>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">What Does Minifying CSS Do?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Web browsers read CSS stylesheet structures to calculate UI displays. Extra indentation, spacing comments, and repeating semicolons are completely ignored by computer rendering engines, but they add unnecessary weight to your files.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Our <strong>CSS Minifier</strong> cleans out all non-essential formatting nodes while keeping the selectors intact. Compression is handled strictly in-browser for absolute confidentiality.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const cssInput = document.getElementById('cssInput');
+        const cssOutput = document.getElementById('cssOutput');
+        const statsLabel = document.getElementById('statsLabel');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+
+        function minifyCss() {
+            const rawVal = cssInput.value;
+            if (!rawVal.trim()) return;
+
+            // Remove comments
+            let minified = rawVal.replace(/\/\*[\s\S]*?\*\//g, '');
+            // Remove space around braces and symbols
+            minified = minified.replace(/\s*([\{\}:;,])\s*/g, '$1');
+            // Remove unnecessary semicolons before closing brackets
+            minified = minified.replace(/;}/g, '}');
+            // Remove repeating whitespaces
+            minified = minified.replace(/\s+/g, ' ').trim();
+
+            cssOutput.value = minified;
+
+            // Calculations
+            const originalSize = rawVal.length;
+            const minifiedSize = minified.length;
+            const saved = originalSize - minifiedSize;
+            const pct = originalSize > 0 ? Math.round((saved / originalSize) * 100) : 0;
+
+            statsLabel.textContent = `Size reduced from ${originalSize}B to ${minifiedSize}B (Saved ${saved}B, -${pct}%)`;
+        }
+
+        clearBtn.addEventListener('click', () => {
+            cssInput.value = '';
+            cssOutput.value = '';
+            statsLabel.textContent = '';
+        });
+
+        copyBtn.addEventListener('click', () => {
+            if (!cssOutput.value) return;
+            navigator.clipboard.writeText(cssOutput.value);
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.textContent = originalText, 1500);
+        });
+    </script>
+</body>
+</html>

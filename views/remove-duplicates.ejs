@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Remove Duplicate Lines — Clean Text Lists | PDFKro</title>
+    <meta name="description" content="Remove duplicate lines from text or list online instantly. Clean arrays, email lists, keywords, or raw texts with options to sort and ignore casing.">
+    <meta name="keywords" content="remove duplicates, remove duplicate lines, text cleaner, deduplicate list, clean list online">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/remove-duplicates">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/remove-duplicates",
+          "url": "https://pdfkro.com/remove-duplicates",
+          "name": "Free Online Remove Duplicate Lines — PDFKro",
+          "description": "Remove duplicate lines from text or list online instantly. Clean arrays, email lists, keywords.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro Duplicate Line Remover",
+          "url": "https://pdfkro.com/remove-duplicates",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "A line deduplication utility that eliminates repeating lines with optional case matching and sorting.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Remove Duplicate Lines</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Deduplicate lists, keywords, spreadsheet values, and emails instantly. Output clean, unique lines.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="textInput" style="font-weight: 600; color: #e9eef8;">Input Text</label>
+                        <textarea id="textInput" class="form-control" rows="10" placeholder="Enter list (one item per line)...&#10;apple&#10;banana&#10;apple&#10;orange" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8; border-radius: 8px; padding: 15px; font-size: 1rem; outline: none;"></textarea>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="textOutput" style="font-weight: 600; color: #e9eef8;">Output (Unique Lines)</label>
+                        <textarea id="textOutput" class="form-control" rows="10" readonly placeholder="Unique result will appear here..." style="background: #111a24; border: 1px solid #22344a; color: #e9eef8; border-radius: 8px; padding: 15px; font-size: 1rem; outline: none;"></textarea>
+                    </div>
+                </div>
+
+                <div class="row align-items-center mb-4 mt-3">
+                    <div class="col-md-6 d-flex flex-column" style="gap: 5px;">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="caseSensitive" checked>
+                            <label class="custom-control-label" for="caseSensitive" style="color: #9eabc1; font-size: 0.9rem;">Case Sensitive Deduplication</label>
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="sortResult">
+                            <label class="custom-control-label" for="sortResult" style="color: #9eabc1; font-size: 0.9rem;">Sort Output Alphabetically</label>
+                        </div>
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="ignoreEmpty" checked>
+                            <label class="custom-control-label" for="ignoreEmpty" style="color: #9eabc1; font-size: 0.9rem;">Ignore Empty Lines</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-md-right mt-3 mt-md-0">
+                        <span id="lineDiff" style="color: #ff5b5b; font-size: 0.9rem; font-weight: 600; margin-right: 15px;"></span>
+                        <button id="processBtn" class="btn common-btn pl-4 pr-4" style="border-radius: 6px;">Deduplicate</button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <button id="clearBtn" class="btn btn-outline-secondary pl-4 pr-4" style="border-radius: 6px; color: #9eabc1; border-color: #243041;">Clear All</button>
+                    <button id="copyBtn" class="btn btn-outline-danger pl-4 pr-4" style="border-radius: 6px;">Copy Output</button>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">Why Clean Lists Online?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Data cleaning is a critical step in database configuration, SEO research, and email marketing. Repeating lines can double execution times or send multiple emails to the same subscriber.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Our client-side tool handles everything locally inside your browser, ensuring no email addresses, usernames, or sensitive keywords are stored on a third-party server.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const textInput = document.getElementById('textInput');
+        const textOutput = document.getElementById('textOutput');
+        const caseSensitive = document.getElementById('caseSensitive');
+        const sortResult = document.getElementById('sortResult');
+        const ignoreEmpty = document.getElementById('ignoreEmpty');
+        const processBtn = document.getElementById('processBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const lineDiff = document.getElementById('lineDiff');
+
+        processBtn.addEventListener('click', deduplicateText);
+
+        function deduplicateText() {
+            const inputVal = textInput.value;
+            if (!inputVal) return;
+
+            let lines = inputVal.split('\n');
+            const originalCount = lines.length;
+
+            if (ignoreEmpty.checked) {
+                lines = lines.filter(line => line.trim().length > 0);
+            }
+
+            const uniqueLines = [];
+            const seen = new Set();
+
+            lines.forEach(line => {
+                const checkVal = caseSensitive.checked ? line : line.toLowerCase();
+                if (!seen.has(checkVal)) {
+                    seen.add(checkVal);
+                    uniqueLines.push(line);
+                }
+            });
+
+            if (sortResult.checked) {
+                uniqueLines.sort((a, b) => a.localeCompare(b));
+            }
+
+            textOutput.value = uniqueLines.join('\n');
+            const removed = originalCount - uniqueLines.length;
+            lineDiff.textContent = `Removed ${removed} duplicates (${uniqueLines.length} unique remaining)`;
+        }
+
+        clearBtn.addEventListener('click', () => {
+            textInput.value = '';
+            textOutput.value = '';
+            lineDiff.textContent = '';
+        });
+
+        copyBtn.addEventListener('click', () => {
+            if (!textOutput.value) return;
+            navigator.clipboard.writeText(textOutput.value);
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.textContent = originalText, 1500);
+        });
+    </script>
+</body>
+</html>

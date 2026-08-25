@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>PDF to JSON Converter – Convert PDF to JSON Online Free | PDFKro</title>
+    <meta name="description" content="Convert PDF to JSON online for free. Extract structured text, tables, layout and schemas from PDF files into programmatically usable JSON data instantly.">
+    <meta name="keywords" content="pdf to json, convert pdf to json, pdf to json converter, convert pdf to json free, extract PDF data, parse PDF online, PDF developer tool">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/pdf-to-json">
+
+    <!-- Open Graph tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pdfkro.com/pdf-to-json">
+    <meta property="og:title" content="Convert PDF to JSON Online Free — PDFKro">
+    <meta property="og:description" content="Extract structured text and data from any PDF file to JSON online instantly. Free, secure, and no registration required.">
+    <meta property="og:image" content="https://pdfkro.com/images/og/pdf-to-json.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Convert PDF to JSON Free Online — PDFKro">
+    <meta name="twitter:description" content="Convert any PDF file to programmatic JSON format in a single click. Security assured.">
+    <meta name="twitter:image" content="https://pdfkro.com/images/og/pdf-to-json.png">
+
+    <!-- Preconnect links -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/pdf-to-json",
+          "url": "https://pdfkro.com/pdf-to-json",
+          "name": "PDF to JSON Converter – Convert PDF to JSON Online Free | PDFKro",
+          "description": "Convert PDF to JSON online for free. Extract structured text, tables, layout and schemas from PDF files into programmatically usable JSON data instantly.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro PDF to JSON Converter",
+          "url": "https://pdfkro.com/pdf-to-json",
+          "applicationCategory": "ProductivityApplication",
+          "operatingSystem": "Any",
+          "description": "Convert PDF files into structured JSON files online. Extract text contents, layout elements, and other data for easy programmatic consumption.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "featureList": [
+            "Free online PDF to JSON conversion",
+            "Extract raw text content into JSON structures",
+            "Instant secure download",
+            "Browser-based, zero installation required"
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <%- include('includes/analytics') %>
+</head>
+
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">PDF to JSON Converter</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Convert your PDF files to structured JSON online quickly and securely.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10 text-center">
+                <form action="convert-pdf-to-json" method="post" enctype="multipart/form-data">
+                    <div class="fallback">
+                        <div class="custom-file-upload custom-file-upload-color-1" id="pdf-dropzone" style="cursor: pointer; transition: border-color 0.2s;">
+                            <img src="/images/pdf.png" alt="PDF Icon" width="72" height="72">
+                            <label for="pdfs" style="cursor: pointer;">Choose PDF File</label>
+                            <input type="file" name="file" id="pdfs" accept=".pdf" required class="form-control-file" style="display: none;">
+                        </div>
+                        <br>
+                    </div>
+                    <input type="submit" value="Convert PDF" class="btn-lg common-btn pl-5 pr-5 mb-5 mt-3">
+                </form>
+
+                <div class="container">
+                    <div class="pdfhead mt-4 text-center mb-3"></div>
+                    <ul id="pdf-list" class="list-group mb-4"></ul>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0; margin-bottom: 40px;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">How PDF to JSON Conversion Works</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Converting PDF documents into structured <strong>JSON</strong> format allows developers, data analysts, and automation tools to easily parse and ingest document data. Our free online utility processes your PDF, extracts the raw text blocks, and presents it in a well-formatted JSON structure. If the text within the PDF is already in structured JSON format, the converter automatically formats and validates the output JSON.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        This tool is ideal for developer pipelines, data extraction workflows, and automated text parsing. Unlike PDF readers that only allow manual reading, a <strong>PDF to JSON converter</strong> turns un-structured visual text into highly structured programmatic data. You can parse tables, headers, metadata, and body copy instantly without writing complex OCR scripts.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        All conversions are executed securely in memory and are never saved to any database. Upload your file, click Convert, and get your JSON file in under 5 seconds — completely free, with no sign-ups or restrictions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const dropzone = document.getElementById('pdf-dropzone');
+        const input = document.getElementById('pdfs');
+        const pdfList = document.getElementById('pdf-list');
+
+        // Click dropzone to trigger input selection
+        dropzone.addEventListener('click', () => input.click());
+
+        // Drag-over styling
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.style.borderColor = '#ff4f4f';
+        });
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.style.borderColor = '';
+        });
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.style.borderColor = '';
+            if (e.dataTransfer.files.length) {
+                input.files = e.dataTransfer.files;
+                updateFileList();
+            }
+        });
+
+        input.addEventListener('change', updateFileList);
+
+        function updateFileList() {
+            pdfList.innerHTML = '';
+            Array.from(input.files).forEach(file => {
+                const li = document.createElement('li');
+                li.className = 'list-group-item list-group-item-dark d-flex align-items-center justify-content-between';
+                li.style.background = '#131f2e';
+                li.style.border = '1px solid #2d3d55';
+                li.style.color = '#c5d0e0';
+                li.innerHTML = `<span><i class="fas fa-file-pdf mr-2" style="color: #ff5b5b;"></i>${file.name} (${(file.size / 1024).toFixed(1)} KB)</span>`;
+                pdfList.appendChild(li);
+            });
+        }
+    </script>
+</body>
+
+</html>

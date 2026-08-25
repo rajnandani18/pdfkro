@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= blog.metaTitle || blog.title + ' | PDFKro' %></title>
+  <meta name="description" content="<%= blog.metaDescription %>">
+  <meta name="keywords"    content="<%= (blog.keywords || []).join(', ') %>">
+  <meta name="author"      content="<%= blog.author %>">
+  <meta name="robots"      content="index, follow">
+  <link rel="canonical"    href="https://pdfkro.com/blog/<%= blog.slug %>">
+  <meta property="og:type"        content="article">
+  <meta property="og:title"       content="<%= blog.title %>">
+  <meta property="og:description" content="<%= blog.metaDescription %>">
+  <meta property="og:url"         content="https://pdfkro.com/blog/<%= blog.slug %>">
+  <meta property="article:published_time" content="<%= blog.publishedAt %>">
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="<%= blog.title %>">
+  <meta name="twitter:description" content="<%= blog.metaDescription %>">
+  <link rel="icon" href="/images/favicon.ico">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- JSON-LD: Article + FAQPage + Breadcrumb -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://pdfkro.com/blog/<%= blog.slug %>#article",
+        "headline": "<%= blog.title.replace(/"/g, '\\"') %>",
+        "description": "<%= (blog.metaDescription || '').replace(/"/g, '\\"') %>",
+        "author": {
+          "@type": "Person", 
+          "name": "<%= blog.author %>",
+          "url": "https://pdfkro.com/about"
+        },
+        "publisher": {"@type":"Organization","name":"PDFKro","url":"https://pdfkro.com"},
+        "datePublished": "<%= blog.publishedAt %>",
+        "dateModified": "<%= blog.publishedAt %>",
+        "url": "https://pdfkro.com/blog/<%= blog.slug %>",
+        "keywords": "<%= (blog.keywords || []).join(', ') %>",
+        "image": {
+          "@type": "ImageObject",
+          "url": "<%= blog.coverImage ? 'https://pdfkro.com' + blog.coverImage : 'https://pdfkro.com/images/og/blog.png' %>",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type":"ListItem","position":1,"name":"Home","item":"https://pdfkro.com"},
+          {"@type":"ListItem","position":2,"name":"Blog","item":"https://pdfkro.com/blog"},
+          {"@type":"ListItem","position":3,"name":"<%= blog.title.replace(/"/g, '\\"') %>","item":"https://pdfkro.com/blog/<%= blog.slug %>"}
+        ]
+      }<% if (blog.faq && blog.faq.length) { %>,
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          <% blog.faq.forEach((item, i) => { %>
+          {
+            "@type": "Question",
+            "name": "<%= item.question.replace(/"/g, '\\"') %>",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "<%= item.answer.replace(/"/g, '\\"').replace(/\n/g, ' ') %>"
+            }
+          }<%= i < blog.faq.length - 1 ? ',' : '' %>
+          <% }) %>
+        ]
+      }<% } %>
+    ]
+  }
+  </script>
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#070c12;--bg2:#0a1018;--surface:#0d1520;--surface2:#111e2e;
+      --border:rgba(99,179,237,.08);--border2:rgba(99,179,237,.14);
+      --cyan:#06b6d4;--cyan2:#0891b2;--cyan-glow:rgba(6,182,212,.15);
+      --purple:#7c3aed;--purple-light:#a78bfa;
+      --green:#22c55e;--amber:#f59e0b;
+      --text:#daeaff;--text2:#9bbdd4;--text3:#5a7a9b;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#1e3a50;border-radius:4px}
+    .container{width:100%;max-width:780px;margin:0 auto;padding:0 20px}
+    .container-wide{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+
+    /* Nav */
+    .topnav{position:sticky;top:0;z-index:999;background:rgba(7,12,18,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:0 20px}
+    .topnav-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:28px;height:58px}
+    .nav-brand{display:flex;align-items:center;gap:8px;font-size:1.1rem;font-weight:800;color:var(--text)}
+    .nav-brand-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));flex-shrink:0}
+    .nav-links{display:flex;gap:2px;flex:1}
+    .nav-link-i{font-size:.76rem;font-weight:500;color:var(--text2);padding:5px 11px;border-radius:7px;transition:all .15s}
+    .nav-link-i:hover{color:var(--text);background:var(--surface2)}
+    .nav-cta{background:linear-gradient(120deg,var(--cyan),var(--cyan2));color:#fff;font-size:.76rem;font-weight:700;padding:7px 16px;border-radius:8px;white-space:nowrap;margin-left:auto}
+    .nav-cta:hover{opacity:.88;color:#fff}
+
+    /* Breadcrumb */
+    .breadcrumb{padding:16px 0 0;font-size:.68rem;color:var(--text3);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+    .breadcrumb a{color:var(--text3);transition:color .15s}
+    .breadcrumb a:hover{color:var(--cyan)}
+    .breadcrumb-sep{opacity:.4}
+
+    /* Article header */
+    .article-wrap{padding:28px 0 80px}
+    .article-cat{display:inline-flex;align-items:center;gap:6px;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+    .article-cat::before{content:'';width:16px;height:2px;background:var(--cyan);border-radius:2px}
+    .article-h1{font-size:clamp(1.45rem,3.5vw,2.05rem);font-weight:800;letter-spacing:-.02em;line-height:1.22;color:var(--text);margin-bottom:14px}
+    .article-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:.66rem;color:var(--text3);padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:28px}
+    .article-meta i{margin-right:3px}
+    .ai-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(124,58,237,.1);color:var(--purple-light);border-radius:4px;padding:2px 8px;font-size:.58rem;font-weight:600}
+    .tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+    .tag{font-size:.6rem;padding:3px 10px;border-radius:5px;background:var(--surface);border:1px solid var(--border2);color:var(--text3)}
+
+    /* Article body */
+    .article-body{font-size:.92rem;color:var(--text2);line-height:1.8}
+    .article-body h2{font-size:1.15rem;font-weight:800;color:var(--text);margin:32px 0 10px;letter-spacing:-.01em}
+    .article-body h3{font-size:.98rem;font-weight:700;color:var(--text);margin:22px 0 8px}
+    .article-body p{margin-bottom:14px}
+    .article-body ul,.article-body ol{padding-left:20px;margin-bottom:14px}
+    .article-body li{margin-bottom:6px}
+    .article-body strong{color:var(--text);font-weight:700}
+    .article-body a{color:var(--cyan);border-bottom:1px solid rgba(6,182,212,.25);transition:border-color .15s}
+    .article-body a:hover{border-color:var(--cyan)}
+    .article-body code{background:#0a1622;padding:2px 6px;border-radius:4px;font-size:.84em;color:var(--cyan)}
+    .article-body blockquote{border-left:3px solid var(--cyan);padding:10px 18px;background:rgba(6,182,212,.05);border-radius:0 8px 8px 0;margin:16px 0;font-style:italic;color:var(--text2)}
+
+    /* FAQ */
+    .faq-section{margin-top:44px;padding-top:32px;border-top:1px solid var(--border)}
+    .faq-label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+    .faq-label::before{content:'';width:16px;height:2px;background:var(--cyan);border-radius:2px}
+    .faq-h2{font-size:1.15rem;font-weight:800;color:var(--text);margin-bottom:20px}
+    .faq-item{border:1px solid var(--border);border-radius:12px;margin-bottom:8px;overflow:hidden}
+    .faq-q{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;cursor:pointer;font-size:.84rem;font-weight:600;color:var(--text);transition:background .15s;gap:12px}
+    .faq-q:hover{background:var(--surface2)}
+    .faq-q i{font-size:.7rem;color:var(--text3);flex-shrink:0;transition:transform .2s}
+    .faq-item.open .faq-q i{transform:rotate(180deg)}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease,padding .2s}
+    .faq-item.open .faq-a{max-height:600px;padding:0 18px 14px}
+    .faq-a p{font-size:.82rem;color:var(--text2);line-height:1.7}
+
+    /* CTA */
+    .post-cta{background:linear-gradient(135deg,rgba(6,182,212,.09),rgba(124,58,237,.09));border:1px solid var(--border2);border-radius:16px;padding:28px 26px;margin-top:44px;text-align:center}
+    .post-cta h3{font-size:1rem;font-weight:800;color:var(--text);margin-bottom:8px}
+    .post-cta p{font-size:.82rem;color:var(--text2);margin-bottom:18px}
+    .post-cta-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+    .btn-p{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(120deg,var(--cyan),var(--cyan2));color:#fff;font-size:.78rem;font-weight:700;padding:10px 20px;border-radius:9px;transition:opacity .15s}
+    .btn-p:hover{opacity:.88;color:#fff}
+    .btn-s{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border2);color:var(--text);font-size:.78rem;font-weight:600;padding:10px 20px;border-radius:9px;transition:all .15s}
+    .btn-s:hover{border-color:var(--border2);background:var(--surface2);color:var(--text)}
+
+    /* Related */
+    .related-section{padding:48px 0 0;border-top:1px solid var(--border);margin-top:48px}
+    .related-label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:16px}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .related-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 16px;transition:all .18s}
+    .related-card:hover{border-color:var(--border2);transform:translateY(-1px)}
+    .related-cat{font-size:.55rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+    .related-title{font-size:.8rem;font-weight:700;color:var(--text);line-height:1.35;margin-bottom:8px}
+    .related-meta{font-size:.6rem;color:var(--text3)}
+
+    /* Footer */
+    .site-footer{background:#050a0f;border-top:1px solid var(--border);padding:44px 20px 28px;margin-top:64px}
+    .footer-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
+    .footer-brand-text{font-size:.76rem;color:var(--text3);line-height:1.7;margin-top:10px;max-width:240px}
+    .footer-col-title{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:13px}
+    .footer-links{display:flex;flex-direction:column;gap:8px}
+    .footer-link{font-size:.74rem;color:var(--text3);transition:color .15s}
+    .footer-link:hover{color:var(--cyan)}
+    .footer-bottom{max-width:1140px;margin:0 auto;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .footer-copy{font-size:.68rem;color:var(--text3)}
+
+    @media(max-width:700px){.related-grid{grid-template-columns:1fr}.nav-links{display:none}.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:500px){.footer-grid{grid-template-columns:1fr}}
+  </style>
+  <%- include('includes/analytics') %>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a href="/" class="nav-brand"><span class="nav-brand-dot"></span>PDFKro</a>
+    <div class="nav-links">
+      <a href="/#ai-tools"  class="nav-link-i">AI Tools</a>
+      <a href="/#all-tools" class="nav-link-i">All Tools</a>
+      <a href="/blog"       class="nav-link-i">Blog</a>
+      <a href="/about"      class="nav-link-i">About</a>
+    </div>
+    <a href="/ai-edit" class="nav-cta">Try AI Edit Free →</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="breadcrumb-sep">/</span>
+    <a href="/blog">Blog</a><span class="breadcrumb-sep">/</span>
+    <span><%= blog.title.slice(0, 55) %><%= blog.title.length > 55 ? '…' : '' %></span>
+  </nav>
+
+  <article class="article-wrap" itemscope itemtype="https://schema.org/Article">
+
+    <!-- Article Header -->
+    <div class="article-cat"><%= blog.category %></div>
+    <h1 class="article-h1" itemprop="headline"><%= blog.title %></h1>
+
+    <div class="article-meta">
+      <span itemprop="author"><i class="fas fa-user-circle"></i> <%= blog.author %></span>
+      <span><i class="fas fa-clock"></i> <%= blog.readTime %> min read</span>
+      <span itemprop="datePublished" content="<%= blog.publishedAt %>">
+        <i class="fas fa-calendar"></i>
+        <%= new Date(blog.publishedAt).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}) %>
+      </span>
+    </div>
+
+    <% if (blog.tags && blog.tags.length) { %>
+    <div class="tag-row">
+      <% blog.tags.forEach(t => { %><span class="tag"><%= t %></span><% }) %>
+    </div>
+    <% } %>
+
+    <!-- Article Content -->
+    <div class="article-body" itemprop="articleBody">
+      <%- blog.content %>
+    </div>
+
+    <!-- FAQ Section -->
+    <% if (blog.faq && blog.faq.length) { %>
+    <div class="faq-section">
+      <div class="faq-label">Frequently Asked Questions</div>
+      <h2 class="faq-h2">People Also Ask</h2>
+      <% blog.faq.forEach((item, i) => { %>
+      <div class="faq-item" id="faq-<%= i %>">
+        <div class="faq-q" onclick="toggleFaq(<%= i %>)">
+          <%= item.question %>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-a"><p><%= item.answer %></p></div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+
+    <!-- Post CTA -->
+    <div class="post-cta">
+      <h3>Try PDFKro's AI Tools — Free, No Sign-Up</h3>
+      <p>Edit PDFs with AI commands, chat with any document, merge, split, and convert — all free, all in your browser.</p>
+      <div class="post-cta-btns">
+        <a href="/ai-rag"  class="btn-p"><i class="fas fa-comments"></i> Chat with a PDF</a>
+        <a href="/ai-edit" class="btn-s"><i class="fas fa-robot"></i> AI PDF Editor</a>
+      </div>
+    </div>
+
+  </article>
+
+  <!-- Related Posts -->
+  <% if (related && related.length) { %>
+  <div class="related-section">
+    <div class="related-label">More Articles</div>
+    <div class="related-grid">
+      <% related.forEach(r => { %>
+      <a href="/blog/<%= r.slug %>" class="related-card">
+        <div class="related-cat"><%= r.category %></div>
+        <div class="related-title"><%= r.title %></div>
+        <div class="related-meta"><i class="fas fa-clock"></i> <%= r.readTime %> min · <%= new Date(r.publishedAt).toLocaleDateString('en-US',{month:'short',year:'numeric'}) %></div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+  <% } %>
+
+</div><!-- /container -->
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="nav-brand" style="font-size:1rem;"><span class="nav-brand-dot"></span>PDFKro</a>
+      <p class="footer-brand-text">Free AI-powered PDF tools. No registration, no watermark, no limits.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">AI Tools</div>
+      <div class="footer-links">
+        <a href="/ai-edit" class="footer-link">AI PDF Editor</a>
+        <a href="/ai-rag"  class="footer-link">AI PDF Chatbot</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">PDF Tools</div>
+      <div class="footer-links">
+        <a href="/merge-pdf"   class="footer-link">Merge PDF</a>
+        <a href="/splitpdf"    class="footer-link">Split PDF</a>
+        <a href="/pdf-to-word" class="footer-link">PDF to Word</a>
+        <a href="/pdf-to-jpg"  class="footer-link">PDF to JPG</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <div class="footer-links">
+        <a href="/about"          class="footer-link">About Us</a>
+        <a href="/blog"           class="footer-link">Blog</a>
+        <a href="/contact"        class="footer-link">Contact</a>
+        <a href="/privacy-policy" class="footer-link">Privacy Policy</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Convert</div>
+      <div class="footer-links">
+        <a href="/pdf-to-png"  class="footer-link">PDF to PNG</a>
+        <a href="/pdf-to-tiff" class="footer-link">PDF to TIFF</a>
+        <a href="/pdf-to-json" class="footer-link">PDF to JSON</a>
+        <a href="/pdf-to-txt"  class="footer-link">PDF to Text</a>
+        <a href="/word-to-pdf" class="footer-link">Word to PDF</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025–2026 PDFKro. All rights reserved.</span>
+    <a href="/blog" style="font-size:.68rem;color:var(--text3);">← Back to Blog</a>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(i) {
+  const item = document.getElementById('faq-' + i);
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>

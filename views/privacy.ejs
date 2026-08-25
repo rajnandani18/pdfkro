@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | PDFKro</title>
+  <meta name="description" content="PDFKro Privacy Policy — how we handle your files, data, and privacy. No accounts, no file storage, complete transparency.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pdfkro.com/privacy-policy">
+  <link rel="icon" href="/images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#070c12;--surface:#0d1520;--surface2:#111e2e;--border:rgba(99,179,237,.08);--border2:rgba(99,179,237,.14);--cyan:#06b6d4;--cyan2:#0891b2;--purple:#7c3aed;--purple-light:#a78bfa;--text:#daeaff;--text2:#9bbdd4;--text3:#5a7a9b}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#1e3a50;border-radius:4px}
+    .container{width:100%;max-width:800px;margin:0 auto;padding:0 20px}
+    .container-wide{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+    /* Nav */
+    .topnav{position:sticky;top:0;z-index:999;background:rgba(7,12,18,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:0 20px}
+    .topnav-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:28px;height:58px}
+    .nav-brand{display:flex;align-items:center;gap:8px;font-size:1.1rem;font-weight:800;color:var(--text)}
+    .nav-brand-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));flex-shrink:0}
+    .nav-links{display:flex;gap:2px;flex:1}
+    .nav-link-i{font-size:.76rem;font-weight:500;color:var(--text2);padding:5px 11px;border-radius:7px;transition:all .15s}
+    .nav-link-i:hover{color:var(--text);background:var(--surface2)}
+    .nav-cta{background:linear-gradient(120deg,var(--cyan),var(--cyan2));color:#fff;font-size:.76rem;font-weight:700;padding:7px 16px;border-radius:8px;white-space:nowrap;margin-left:auto}
+    .nav-cta:hover{opacity:.88;color:#fff}
+    /* Page */
+    .page-wrap{padding:52px 0 88px}
+    .page-label{display:inline-flex;align-items:center;gap:6px;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+    .page-label::before{content:'';width:16px;height:2px;background:var(--cyan);border-radius:2px}
+    .page-h1{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:800;letter-spacing:-.02em;color:var(--text);margin-bottom:8px}
+    .page-updated{font-size:.7rem;color:var(--text3);margin-bottom:32px}
+    /* Highlight box */
+    .highlight-box{background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.15);border-radius:14px;padding:20px 22px;margin-bottom:32px;display:flex;gap:14px;align-items:flex-start}
+    .highlight-box i{font-size:1.1rem;color:var(--cyan);margin-top:2px;flex-shrink:0}
+    .highlight-box p{font-size:.84rem;color:var(--text2);line-height:1.65}
+    .highlight-box strong{color:var(--text)}
+    /* Sections */
+    .policy-section{margin-bottom:32px}
+    .policy-section h2{font-size:1rem;font-weight:800;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+    .policy-section h2 i{color:var(--cyan);font-size:.9rem}
+    .policy-section p,.policy-section li{font-size:.85rem;color:var(--text2);line-height:1.75}
+    .policy-section ul{padding-left:18px;margin-top:8px}
+    .policy-section ul li{margin-bottom:6px}
+    .policy-section strong{color:var(--text)}
+    /* Footer */
+    .site-footer{background:#050a0f;border-top:1px solid var(--border);padding:44px 20px 28px}
+    .footer-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
+    .footer-brand-text{font-size:.76rem;color:var(--text3);line-height:1.7;margin-top:10px;max-width:240px}
+    .footer-col-title{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:13px}
+    .footer-links{display:flex;flex-direction:column;gap:8px}
+    .footer-link{font-size:.74rem;color:var(--text3);transition:color .15s}
+    .footer-link:hover{color:var(--cyan)}
+    .footer-bottom{max-width:1140px;margin:0 auto;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .footer-copy{font-size:.68rem;color:var(--text3)}
+    @media(max-width:600px){.nav-links{display:none}.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+  </style>
+  <%- include('includes/analytics') %>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a href="/" class="nav-brand"><span class="nav-brand-dot"></span>PDFKro</a>
+    <div class="nav-links">
+      <a href="/#ai-tools"  class="nav-link-i">AI Tools</a>
+      <a href="/#all-tools" class="nav-link-i">All Tools</a>
+      <a href="/blog"       class="nav-link-i">Blog</a>
+      <a href="/about"      class="nav-link-i">About</a>
+    </div>
+    <a href="/ai-edit" class="nav-cta">Try AI Edit Free →</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-wrap">
+    <div class="page-label"><i class="fas fa-shield-alt"></i> Legal</div>
+    <h1 class="page-h1">Privacy Policy</h1>
+    <p class="page-updated">Last updated: January 2026</p>
+
+    <div class="highlight-box">
+      <i class="fas fa-shield-alt"></i>
+      <p><strong>The short version:</strong> Your uploaded files are processed entirely in-memory and are <strong>never saved to disk</strong>. We don't create accounts, store personal data, or sell anything. Files are automatically purged from memory within 45 minutes.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><i class="fas fa-file-upload"></i> 1. Files You Upload</h2>
+      <p>When you upload a PDF or other document to PDFKro, it is:</p>
+      <ul>
+        <li>Held in <strong>server memory only</strong> during processing — never written to disk.</li>
+        <li>Associated with a temporary, anonymous session ID generated by your browser.</li>
+        <li>Automatically purged from memory after <strong>45 minutes</strong> of inactivity or when the session ends.</li>
+        <li>Never shared with any third party except as required to provide AI features (see Section 4).</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2><i class="fas fa-database"></i> 2. Data We Collect</h2>
+      <p>PDFKro collects <strong>no personal information</strong>. There are:</p>
+      <ul>
+        <li>No user accounts or sign-up flows.</li>
+        <li>No cookies other than strictly necessary session identifiers.</li>
+        <li>No tracking pixels, fingerprinting, or behavioural profiling.</li>
+        <li>No email addresses, names, or payment information collected or stored.</li>
+      </ul>
+      <p style="margin-top:10px">We may receive standard server logs (IP address, timestamp, requested URL) as part of normal hosting operations. These are not linked to your uploads and are not retained beyond 7 days.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><i class="fas fa-cog"></i> 3. How We Use Data</h2>
+      <p>The only uses of any data are:</p>
+      <ul>
+        <li>Processing your uploaded file to provide the requested tool output (merge, convert, edit, etc.).</li>
+        <li>Sending file text to the Mistral AI API to fulfil AI tool requests (AI PDF Editor, AI Chatbot).</li>
+        <li>Serving the website and its assets.</li>
+      </ul>
+    </div>
+
+    <div class="policy-section">
+      <h2><i class="fas fa-robot"></i> 4. Third-Party AI Services</h2>
+      <p>PDFKro's AI features (AI PDF Editor, AI PDF Chatbot) send extracted text from your document to the <strong>Mistral AI API</strong>. This is necessary to generate AI responses. Mistral AI may process this text according to <a href="https://mistral.ai/privacy/" target="_blank" rel="noopener" style="color:var(--cyan)">their own privacy policy</a>. We recommend not uploading documents containing sensitive personal data when using AI features.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><i class="fas fa-hdd"></i> 5. Local Storage &amp; Caching</h2>
+      <p>Some features (e.g. AI PDF Chatbot session restore) use your browser's <strong>localStorage</strong> to cache data on your own device. This data never leaves your browser unless you explicitly share it. You can clear it at any time from within the tool or via your browser settings.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><i class="fas fa-user-shield"></i> 6. Your Rights</h2>
+      <p>Because we do not store personal data or create accounts, most formal data-subject rights (access, erasure, portability) are satisfied by default — there is nothing to erase or retrieve. If you believe data about you exists, contact us at the address below and we will investigate within 30 days.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><i class="fas fa-link"></i> 7. External Links</h2>
+      <p>Blog posts and tool pages may contain links to external websites. PDFKro is not responsible for the privacy practices of those sites.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><i class="fas fa-sync-alt"></i> 8. Changes to This Policy</h2>
+      <p>We may update this policy as the service evolves. Material changes will be noted at the top of this page with a revised date. Continued use of PDFKro constitutes acceptance of the current policy.</p>
+    </div>
+
+    <div class="policy-section">
+      <h2><i class="fas fa-envelope"></i> 9. Contact</h2>
+      <p>Questions about privacy? Reach us via the <a href="/contact" style="color:var(--cyan)">Contact page</a>. We respond to all enquiries within 48 hours.</p>
+    </div>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="nav-brand" style="font-size:1rem;"><span class="nav-brand-dot"></span>PDFKro</a>
+      <p class="footer-brand-text">Free AI-powered PDF tools. No registration, no watermark, no limits.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">AI Tools</div>
+      <div class="footer-links">
+        <a href="/ai-edit" class="footer-link">AI PDF Editor</a>
+        <a href="/ai-rag"  class="footer-link">AI PDF Chatbot</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">PDF Tools</div>
+      <div class="footer-links">
+        <a href="/merge-pdf"   class="footer-link">Merge PDF</a>
+        <a href="/splitpdf"    class="footer-link">Split PDF</a>
+        <a href="/pdf-to-word" class="footer-link">PDF to Word</a>
+        <a href="/pdf-to-jpg"  class="footer-link">PDF to JPG</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <div class="footer-links">
+        <a href="/about"          class="footer-link">About Us</a>
+        <a href="/blog"           class="footer-link">Blog</a>
+        <a href="/contact"        class="footer-link">Contact</a>
+        <a href="/privacy-policy" class="footer-link active" style="color:var(--cyan)">Privacy Policy</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Convert</div>
+      <div class="footer-links">
+        <a href="/pdf-to-png"  class="footer-link">PDF to PNG</a>
+        <a href="/pdf-to-tiff" class="footer-link">PDF to TIFF</a>
+        <a href="/pdf-to-json" class="footer-link">PDF to JSON</a>
+        <a href="/pdf-to-txt"  class="footer-link">PDF to Text</a>
+        <a href="/word-to-pdf" class="footer-link">Word to PDF</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025–2026 PDFKro. All rights reserved.</span>
+  </div>
+</footer>
+
+</body>
+</html>

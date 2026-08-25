@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online AI Social Media Captions Generator | PDFKro</title>
+    <meta name="description" content="Generate catchy, engaging social media captions online for free. Custom generate Instagram, TikTok, and LinkedIn post copies in multiple tones and styles.">
+    <meta name="keywords" content="ai captions generator, social media captions, instagram caption generator, tiktok post copy, LinkedIn caption writer">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/ai-captions">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/ai-captions",
+          "url": "https://pdfkro.com/ai-captions",
+          "name": "Free Online AI Social Media Captions Generator — PDFKro",
+          "description": "Generate catchy, engaging social media captions online for free. Custom generate Instagram, TikTok, and LinkedIn.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro AI Caption Writer",
+          "url": "https://pdfkro.com/ai-captions",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An interactive caption generation application.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+    <style>
+        .caption-box {
+            background: #111a24;
+            border: 1px solid #22344a;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            color: #e9eef8;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">AI Social Media Captions Generator</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Generate high-converting post caption variations tailored for Instagram, TikTok, or LinkedIn.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="row">
+                    <!-- Form Configs -->
+                    <div class="col-md-5 mb-3">
+                        <div style="background: #111a24; border: 1px solid #22344a; border-radius: 12px; padding: 20px;">
+                            <h4 style="font-size: 1.1rem; font-weight: 700; color: #f2f6ff; margin-bottom: 20px;">AI Writer Settings</h4>
+                            
+                            <div class="form-group">
+                                <label for="captionTopic" style="color: #9eabc1; font-size: 0.85rem;">What is your post about?</label>
+                                <input type="text" id="captionTopic" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;" placeholder="e.g. launching my new portfolio website" value="launching my new portfolio website">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="captionTone" style="color: #9eabc1; font-size: 0.85rem;">Tone of voice</label>
+                                <select id="captionTone" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;">
+                                    <option value="hype" selected>Excited / Hype</option>
+                                    <option value="professional">Professional / Educational</option>
+                                    <option value="funny">Funny / Witty</option>
+                                    <option value="inspirational">Inspirational / Thoughtful</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="includeEmojis" checked>
+                                    <label class="custom-control-label" for="includeEmojis" style="color: #c5d0e0; font-size: 0.88rem;">Include Emojis</label>
+                                </div>
+                            </div>
+
+                            <button onclick="generateCaptions()" class="btn common-btn btn-block" style="border-radius: 6px;">Generate Captions</button>
+                        </div>
+                    </div>
+
+                    <!-- Visual Outputs -->
+                    <div class="col-md-7 mb-3">
+                        <h4 style="font-size: 1.15rem; font-weight: 700; color: #f2f6ff; margin-bottom: 20px;">AI Generated Captions</h4>
+                        <div id="captionsWrapper">
+                            <!-- Captions will render here -->
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0; margin-bottom: 40px;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">How To Write Captions That Convert?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Captions are the primary text hook that holds users' attention on social timelines. Good caption designs focus on:
+                    </p>
+                    <ul style="font-size: .88rem; line-height: 1.7; padding-left: 20px; margin-bottom: 14px;">
+                        <li><strong>Hook:</strong> An attention-grabbing first line that sparks curiosity.</li>
+                        <li><strong>Value / Context:</strong> The core body that describes what your link or image is about.</li>
+                        <li><strong>CTA (Call to Action):</strong> Asking readers to like, comment, or visit the link in bio.</li>
+                    </ul>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Our generator combines rules-based prompt templates with matching emoji setups to output premium, engaging copy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const captionTopic = document.getElementById('captionTopic');
+        const captionTone = document.getElementById('captionTone');
+        const includeEmojis = document.getElementById('includeEmojis');
+        const captionsWrapper = document.getElementById('captionsWrapper');
+
+        // Run initially
+        generateCaptions();
+
+        function generateCaptions() {
+            const topic = captionTopic.value.trim();
+            if (!topic) return;
+
+            const tone = captionTone.value;
+            const emoji = includeEmojis.checked;
+
+            captionsWrapper.innerHTML = '';
+
+            const list = buildCaptionsList(topic, tone, emoji);
+            list.forEach((cap, idx) => {
+                const box = document.createElement('div');
+                box.className = 'caption-box';
+                box.innerHTML = `
+                    <div style="font-size: 0.8rem; color: #ff5b5b; font-weight: 700; margin-bottom: 8px;">OPTION ${idx + 1}</div>
+                    <div style="font-size: 0.98rem; line-height: 1.6; white-space: pre-wrap; margin-bottom: 12px;">${cap}</div>
+                    <button class="btn btn-sm btn-outline-danger copy-btn" style="border-radius: 5px;" data-text="${cap.replace(/"/g, '&quot;')}">
+                        <i class="fas fa-copy mr-1"></i> Copy Caption
+                    </button>
+                `;
+                captionsWrapper.appendChild(box);
+
+                box.querySelector('.copy-btn').addEventListener('click', function() {
+                    const btn = this;
+                    const text = btn.getAttribute('data-text');
+                    navigator.clipboard.writeText(text);
+                    const originalHtml = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-check mr-1"></i> Copied!';
+                    setTimeout(() => btn.innerHTML = originalHtml, 1500);
+                });
+            });
+        }
+
+        function buildCaptionsList(topic, tone, emoji) {
+            const cleanTopic = topic.charAt(0).toLowerCase() + topic.slice(1);
+            const tag = '#' + topic.split(' ')[0].replace(/[^a-zA-Z0-9]/g, '');
+
+            const templates = {
+                hype: [
+                    () => `${emoji ? '🚀 ' : ''}IT'S FINALLY HERE! We are officially ${topic}!\n\nI couldn't be more excited to share this milestone with everyone. This has been weeks in the making and the results are incredible.\n\n👉 Check out the link in bio to explore!\n\n#launchday ${tag} #hype`,
+                    () => `${emoji ? '✨ ' : ''}Big news today: we're ${topic}!\n\nWe've worked hard to make this happen and can't wait to hear your feedback. Let me know what you think in the comments below!\n\n#milestone ${tag} #letsgo`
+                ],
+                professional: [
+                    () => `${emoji ? '📢 ' : ''}I am pleased to announce that we are ${topic}.\n\nThis update is designed to streamline workflows, optimize performance, and deliver premium results for our clients.\n\nRead more details in our latest post.\n\n#professional ${tag} #updates`,
+                    () => `${emoji ? '💡 ' : ''}Sharing some exciting project developments: we are officially ${topic}.\n\nOur team focused on building robust, scalable solutions to meet modern market challenges. Check out the link for full insights.\n\n#business ${tag} #development`
+                ],
+                funny: [
+                    () => `${emoji ? '🤷‍♂️ ' : ''}They said it was impossible, but here we are: ${topic}.\n\nMainly fueled by coffee, late nights, and mild panic. Check it out and let me know if it crashes!\n\n#developerlife ${tag} #techhumor`,
+                    () => `${emoji ? '🎉 ' : ''}Plot twist: we are actually ${topic}!\n\nNo keyboards were harmed in the making of this project (although a few coffees were sacrificed). Link in bio!\n\n#funny ${tag} #coffeebeans`
+                ],
+                inspirational: [
+                    () => `${emoji ? '✨ ' : ''}Every big achievement starts with a simple decision to try. Today, we are ${topic}.\n\nRemember to trust the process, embrace the learning curve, and stay focused on your goals.\n\n#inspiration ${tag} #motivational`,
+                    () => `${emoji ? '🌟 ' : ''}Grateful for the journey that brought us here: ${topic}.\n\nThank you to everyone who supported us along the way. Your encouragement kept us going.\n\n#gratitude ${tag} #growth`
+                ]
+            };
+
+            const selected = templates[tone] || templates.hype;
+            return selected.map(fn => fn());
+        }
+    </script>
+</body>
+</html>

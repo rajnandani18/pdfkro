@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Meta Tags Generator — SEO Meta Generator | PDFKro</title>
+    <meta name="description" content="Generate Google and Social Media meta tags for free. Generate title tags, meta descriptions, robots directives, Open Graph, and Twitter Cards code instantly.">
+    <meta name="keywords" content="meta tags generator, seo meta tags, open graph generator, twitter cards generator, tag builder">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/meta-tags">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/meta-tags",
+          "url": "https://pdfkro.com/meta-tags",
+          "name": "Free Online Meta Tags Generator — PDFKro",
+          "description": "Generate Google and Social Media meta tags for free. Generate title tags, meta descriptions.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro Meta Tags Generator",
+          "url": "https://pdfkro.com/meta-tags",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An online SEO tool that creates standard markup head meta elements.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">SEO Meta Tags Generator</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Generate Search Engine and Social Media headers to boost search rank and click-through rates.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="row">
+                    <!-- Form Controls -->
+                    <div class="col-md-6 mb-3">
+                        <div style="background: #111a24; border: 1px solid #22344a; border-radius: 12px; padding: 20px;">
+                            <h4 style="font-size: 1.1rem; font-weight: 700; color: #f2f6ff; margin-bottom: 20px;">Meta Specifications</h4>
+                            
+                            <div class="form-group">
+                                <label for="siteTitle" style="color: #9eabc1; font-size: 0.85rem;">Site Title</label>
+                                <input type="text" id="siteTitle" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;" placeholder="Max 60 chars recommended..." value="My Premium Web Application">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="siteDesc" style="color: #9eabc1; font-size: 0.85rem;">Site Description</label>
+                                <textarea id="siteDesc" class="form-control" rows="3" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;" placeholder="Max 160 chars recommended...">Learn and discover the best online resources here.</textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="siteKeywords" style="color: #9eabc1; font-size: 0.85rem;">Keywords (comma separated)</label>
+                                <input type="text" id="siteKeywords" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;" placeholder="web application, learn, tools..." value="application, developer, free tools">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="siteRobots" style="color: #9eabc1; font-size: 0.85rem;">Robots Directives</label>
+                                <select id="siteRobots" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;">
+                                    <option value="index, follow">Index, Follow (Recommended)</option>
+                                    <option value="noindex, nofollow">Noindex, Nofollow (Private Pages)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="includeOg" checked>
+                                    <label class="custom-control-label" for="includeOg" style="color: #c5d0e0; font-size: 0.88rem;">Include Open Graph (Facebook/LinkedIn)</label>
+                                </div>
+                            </div>
+
+                            <button onclick="generateMeta()" class="btn common-btn btn-block" style="border-radius: 6px;">Generate HTML Tags</button>
+                        </div>
+                    </div>
+
+                    <!-- Code Output -->
+                    <div class="col-md-6 mb-3">
+                        <label for="metaOutput" style="font-weight: 600; color: #e9eef8;">Generated Meta Code</label>
+                        <textarea id="metaOutput" class="form-control" rows="18" readonly style="background: #111a24; border: 1px solid #22344a; color: #e9eef8; border-radius: 8px; padding: 15px; font-family: monospace; font-size: 0.85rem; outline: none; height: calc(100% - 32px); min-height: 400px;"></textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-5 mt-3">
+                    <div></div>
+                    <button id="copyBtn" class="btn btn-outline-danger pl-5 pr-5" style="border-radius: 6px;">Copy Tags</button>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0; margin-bottom: 40px;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">What are SEO Meta Tags?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Meta tags are elements embedded inside the HTML <code>&lt;head&gt;</code> block of a website. Although they are not displayed directly on the screen, they inform web crawlers about the page's heading hierarchy, description, indexing status, and canonical locations.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Open Graph and Twitter Cards tags structure your content for social platforms, displaying a rich title, summary, and banner image instead of standard raw URLs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const siteTitle = document.getElementById('siteTitle');
+        const siteDesc = document.getElementById('siteDesc');
+        const siteKeywords = document.getElementById('siteKeywords');
+        const siteRobots = document.getElementById('siteRobots');
+        const includeOg = document.getElementById('includeOg');
+        const metaOutput = document.getElementById('metaOutput');
+        const copyBtn = document.getElementById('copyBtn');
+
+        [siteTitle, siteDesc, siteKeywords, siteRobots, includeOg].forEach(e => {
+            e.addEventListener('input', generateMeta);
+            e.addEventListener('change', generateMeta);
+        });
+
+        // Run initially
+        generateMeta();
+
+        function generateMeta() {
+            const titleVal = siteTitle.value;
+            const descVal = siteDesc.value;
+            const kwVal = siteKeywords.value;
+            const robotsVal = siteRobots.value;
+            const og = includeOg.checked;
+
+            let code = `<!-- HTML Meta Tags -->\n`;
+            if (titleVal) code += `<title>${titleVal}</title>\n`;
+            if (descVal) code += `<meta name="description" content="${descVal}">\n`;
+            if (kwVal) code += `<meta name="keywords" content="${kwVal}">\n`;
+            code += `<meta name="robots" content="${robotsVal}">\n`;
+
+            if (og) {
+                code += `\n<!-- Google / Search Engine Tags -->\n`;
+                if (titleVal) code += `<meta itemprop="name" content="${titleVal}">\n`;
+                if (descVal) code += `<meta itemprop="description" content="${descVal}">\n`;
+
+                code += `\n<!-- Facebook Meta Tags -->\n`;
+                code += `<meta property="og:type" content="website">\n`;
+                if (titleVal) code += `<meta property="og:title" content="${titleVal}">\n`;
+                if (descVal) code += `<meta property="og:description" content="${descVal}">\n`;
+
+                code += `\n<!-- Twitter Meta Tags -->\n`;
+                code += `<meta name="twitter:card" content="summary_large_image">\n`;
+                if (titleVal) code += `<meta name="twitter:title" content="${titleVal}">\n`;
+                if (descVal) code += `<meta name="twitter:description" content="${descVal}">\n`;
+            }
+
+            metaOutput.value = code;
+        }
+
+        copyBtn.addEventListener('click', () => {
+            if (!metaOutput.value) return;
+            navigator.clipboard.writeText(metaOutput.value);
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.textContent = originalText, 1500);
+        });
+    </script>
+</body>
+</html>

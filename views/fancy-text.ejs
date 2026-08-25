@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Fancy Text Generator — Cool Styles & Unicode Fonts | PDFKro</title>
+    <meta name="description" content="Generate cool, fancy text using unicode characters. Copy and paste stylish fonts for Instagram, Twitter, Facebook, and Discord instantly.">
+    <meta name="keywords" content="fancy text generator, cool fonts, font changer, stylish text, copy and paste fonts">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/fancy-text">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/fancy-text",
+          "url": "https://pdfkro.com/fancy-text",
+          "name": "Free Online Fancy Text Generator — PDFKro",
+          "description": "Generate cool, fancy text using unicode characters. Copy and paste stylish fonts.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro Fancy Text Generator",
+          "url": "https://pdfkro.com/fancy-text",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "Unicode text converter generating stylized variations of words for social media profiles and bios.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Fancy Text Generator</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Type your text below to instantly convert it into stylized fonts and symbols for copy-pasting.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="form-group mb-4">
+                    <input type="text" id="fancyInput" class="form-control" placeholder="Type something here (e.g., Hello World)..." value="Hello World" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8; border-radius: 8px; padding: 25px 15px; font-size: 1.2rem; outline: none; transition: border-color 0.2s;">
+                </div>
+
+                <div id="stylesGrid" class="row">
+                    <!-- Stylized text cards will be loaded here dynamically -->
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">How Do Fancy Fonts Work?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        The stylish outputs you see are not actual font files (like TrueType or OpenType). Instead, they are generated using <strong>Unicode characters</strong>. Unicode is the universal character encoding standard that assigns a unique number to every character, glyph, and symbol across languages and computers.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Because Unicode is native to almost all devices, you can copy these stylish symbols and paste them directly into social media bios, comments, chat apps, and gaming tags without any style loss.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const fancyInput = document.getElementById('fancyInput');
+        const stylesGrid = document.getElementById('stylesGrid');
+
+        // Font mappings
+        const unicodeMaps = {
+            'Mathematical Bold': {
+                capStart: 0x1D400,
+                lowStart: 0x1D41A,
+                numStart: 0x1D7CE
+            },
+            'Mathematical Italic': {
+                capStart: 0x1D434,
+                lowStart: 0x1D44E
+            },
+            'Mathematical Bold Italic': {
+                capStart: 0x1D468,
+                lowStart: 0x1D482
+            },
+            'Script (Calligraphy)': {
+                capStart: 0x1D49C,
+                lowStart: 0x1D4B6
+            },
+            'Bold Script': {
+                capStart: 0x1D4D0,
+                lowStart: 0x1D4EA
+            },
+            'Fraktur (Gothic)': {
+                capStart: 0x1D504,
+                lowStart: 0x1D51E
+            },
+            'Bold Fraktur': {
+                capStart: 0x1D538,
+                lowStart: 0x1D552
+            },
+            'Double-Struck (Outline)': {
+                capStart: 0x1D56C,
+                lowStart: 0x1D586,
+                numStart: 0x1D7D8
+            },
+            'Sans-Serif Bold': {
+                capStart: 0x1D5A0,
+                lowStart: 0x1D5BA,
+                numStart: 0x1D7EC
+            },
+            'Sans-Serif Italic': {
+                capStart: 0x1D5D4,
+                lowStart: 0x1D5EE
+            },
+            'Sans-Serif Bold Italic': {
+                capStart: 0x1D608,
+                lowStart: 0x1D622
+            },
+            'Monospace (Typewriter)': {
+                capStart: 0x1D670,
+                lowStart: 0x1D68A,
+                numStart: 0x1D7F6
+            }
+        };
+
+        function mapChar(char, config) {
+            const code = char.charCodeAt(0);
+            if (code >= 65 && code <= 90) { // Uppercase
+                return String.fromCodePoint(config.capStart + (code - 65));
+            } else if (code >= 97 && code <= 122) { // Lowercase
+                return String.fromCodePoint(config.lowStart + (code - 97));
+            } else if (code >= 48 && code <= 57 && config.numStart) { // Numbers
+                return String.fromCodePoint(config.numStart + (code - 48));
+            }
+            return char;
+        }
+
+        function convertText(text, config) {
+            return text.split('').map(c => mapChar(c, config)).join('');
+        }
+
+        fancyInput.addEventListener('input', generateStyles);
+        generateStyles();
+
+        function generateStyles() {
+            const inputVal = fancyInput.value || "Fancy Text";
+            stylesGrid.innerHTML = '';
+
+            // Add bubble text manually
+            const bubbleOutput = inputVal.split('').map(c => {
+                const code = c.charCodeAt(0);
+                if (code >= 65 && code <= 90) return String.fromCodePoint(9398 + (code - 65));
+                if (code >= 97 && code <= 122) return String.fromCodePoint(9424 + (code - 97));
+                if (code >= 49 && code <= 57) return String.fromCodePoint(9311 + (code - 49));
+                if (c === '0') return '⓪';
+                return c;
+            }).join('');
+
+            appendStyleCard('Circled (Bubble)', bubbleOutput);
+
+            // Generate map conversions
+            Object.keys(unicodeMaps).forEach(styleName => {
+                const output = convertText(inputVal, unicodeMaps[styleName]);
+                appendStyleCard(styleName, output);
+            });
+        }
+
+        function appendStyleCard(title, content) {
+            const div = document.createElement('div');
+            div.className = 'col-md-6 mb-3';
+            div.innerHTML = `
+                <div style="background: #111a24; border: 1px solid #22344a; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; height: 100%;">
+                    <div style="font-size: 0.8rem; color: #9eabc1; margin-bottom: 8px; font-weight: 600;">${title}</div>
+                    <div style="font-size: 1.15rem; color: #e9eef8; flex-grow: 1; word-break: break-all; margin-bottom: 12px;">${content}</div>
+                    <button class="btn btn-sm btn-outline-danger align-self-start copy-btn" style="border-radius: 5px; font-size: 0.78rem;" data-text="${content.replace(/"/g, '&quot;')}">
+                        <i class="fas fa-copy mr-1"></i> Copy
+                    </button>
+                </div>
+            `;
+            stylesGrid.appendChild(div);
+
+            div.querySelector('.copy-btn').addEventListener('click', function() {
+                const btn = this;
+                const textToCopy = btn.getAttribute('data-text');
+                navigator.clipboard.writeText(textToCopy);
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check mr-1"></i> Copied!';
+                setTimeout(() => btn.innerHTML = originalHtml, 1500);
+            });
+        }
+    </script>
+</body>
+</html>

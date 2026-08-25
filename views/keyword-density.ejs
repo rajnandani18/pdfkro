@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Keyword Density Checker — SEO Density Analyzer | PDFKro</title>
+    <meta name="description" content="Check keyword density of articles online. Find repeating words, two-word and three-word phrases to prevent search engine keyword stuffing penalties. Free.">
+    <meta name="keywords" content="keyword density checker, keyword analyzer, check keyword stuffing, seo density counter, analyze keyword frequency">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/keyword-density">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/keyword-density",
+          "url": "https://pdfkro.com/keyword-density",
+          "name": "Free Online Keyword Density Checker — PDFKro",
+          "description": "Check keyword density of articles online. Find repeating words, two-word and three-word phrases.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro Keyword Analyzer",
+          "url": "https://pdfkro.com/keyword-density",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An interactive utility that analyzes keyword frequency within document texts.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+    <style>
+        .table-dark {
+            background-color: #111a24;
+            border: 1px solid #22344a;
+        }
+        .table-dark th {
+            border-top: none;
+            border-bottom: 2px solid #22344a;
+            color: #9eabc1;
+        }
+        .table-dark td {
+            border-top: 1px solid #22344a;
+            color: #e9eef8;
+        }
+        .badge-warning {
+            background-color: #f0ad4e;
+            color: #111;
+        }
+    </style>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Keyword Density Checker</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Analyze word usage frequencies to prevent keyword stuffing and optimize page copy for search engines.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="form-group mb-4">
+                    <label for="textInput" style="font-weight: 600; color: #e9eef8;">Body Copy / Article Text</label>
+                    <textarea id="textInput" class="form-control" rows="8" placeholder="Paste your article content here to analyze keyword usage..." style="background: #0b111b; border: 1px solid #243041; color: #e9eef8; border-radius: 8px; padding: 15px; font-size: 1rem; outline: none;"></textarea>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <button id="clearBtn" class="btn btn-outline-secondary pl-4 pr-4" style="border-radius: 6px; color: #9eabc1; border-color: #243041;">Clear Text</button>
+                    <button onclick="analyzeDensity()" class="btn common-btn pl-5 pr-5" style="border-radius: 6px;">Analyze Text</button>
+                </div>
+
+                <!-- Density reports -->
+                <div class="row d-none" id="reportSection">
+                    <div class="col-md-4 mb-3">
+                        <h5 style="font-size: 0.95rem; font-weight: 700; color: #f2f6ff; margin-bottom: 12px;">Single Words</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-sm" id="tableOneWord">
+                                <thead>
+                                    <tr>
+                                        <th>Word</th>
+                                        <th>Count</th>
+                                        <th>Density</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <h5 style="font-size: 0.95rem; font-weight: 700; color: #f2f6ff; margin-bottom: 12px;">Two-Word Phrases</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-sm" id="tableTwoWord">
+                                <thead>
+                                    <tr>
+                                        <th>Phrase</th>
+                                        <th>Count</th>
+                                        <th>Density</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <h5 style="font-size: 0.95rem; font-weight: 700; color: #f2f6ff; margin-bottom: 12px;">Three-Word Phrases</h5>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-sm" id="tableThreeWord">
+                                <thead>
+                                    <tr>
+                                        <th>Phrase</th>
+                                        <th>Count</th>
+                                        <th>Density</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0; margin-bottom: 40px;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">What is Keyword Stuffing?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Keyword stuffing is the practice of loading a webpage with keywords or numbers in an attempt to manipulate search engine rankings. Search engines like Google detect repeating words and downgrade pages that feel unnatural.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        As a rule of thumb, keep your primary target keyword density between <strong>1.5% and 2.5%</strong>. This checker extracts key phrases client-side for maximum search page optimization.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const textInput = document.getElementById('textInput');
+        const reportSection = document.getElementById('reportSection');
+        const tableOneWord = document.getElementById('tableOneWord').getElementsByTagName('tbody')[0];
+        const tableTwoWord = document.getElementById('tableTwoWord').getElementsByTagName('tbody')[0];
+        const tableThreeWord = document.getElementById('tableThreeWord').getElementsByTagName('tbody')[0];
+        const clearBtn = document.getElementById('clearBtn');
+
+        const stopWords = new Set(['the', 'and', 'a', 'of', 'in', 'on', 'at', 'by', 'for', 'to', 'with', 'is', 'it', 'that', 'this', 'are', 'was', 'were', 'or', 'an', 'be', 'as', 'from', 'but', 'not']);
+
+        function analyzeDensity() {
+            const text = textInput.value.trim().toLowerCase();
+            if (!text) return;
+
+            // Remove punctuation and split into words
+            const words = text.replace(/[^a-zA-Z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 0);
+            if (words.length === 0) return;
+
+            reportSection.classList.remove('d-none');
+
+            // 1-Word counts (filtering stop words)
+            const map1 = {};
+            words.forEach(w => {
+                if (!stopWords.has(w)) {
+                    map1[w] = (map1[w] || 0) + 1;
+                }
+            });
+
+            // 2-Word counts
+            const map2 = {};
+            for (let i = 0; i < words.length - 1; i++) {
+                const phrase = `${words[i]} ${words[i+1]}`;
+                map2[phrase] = (map2[phrase] || 0) + 1;
+            }
+
+            // 3-Word counts
+            const map3 = {};
+            for (let i = 0; i < words.length - 2; i++) {
+                const phrase = `${words[i]} ${words[i+1]} ${words[i+2]}`;
+                map3[phrase] = (map3[phrase] || 0) + 1;
+            }
+
+            renderTable(tableOneWord, map1, words.length);
+            renderTable(tableTwoWord, map2, words.length);
+            renderTable(tableThreeWord, map3, words.length);
+        }
+
+        function renderTable(tbody, freqMap, totalWords) {
+            tbody.innerHTML = '';
+            const sorted = Object.entries(freqMap)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10); // top 10
+
+            sorted.forEach(([phrase, count]) => {
+                const pct = ((count / totalWords) * 100).toFixed(1);
+                const isHigh = parseFloat(pct) > 3.0;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${phrase}</td>
+                    <td>${count}</td>
+                    <td><span class="badge ${isHigh ? 'badge-warning' : 'badge-success'}">${pct}%</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        clearBtn.addEventListener('click', () => {
+            textInput.value = '';
+            reportSection.classList.add('d-none');
+            tableOneWord.innerHTML = '';
+            tableTwoWord.innerHTML = '';
+            tableThreeWord.innerHTML = '';
+        });
+    </script>
+</body>
+</html>

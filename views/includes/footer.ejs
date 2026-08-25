@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#121518" fill-opacity="1" d="M0,288L80,256C160,224,320,160,480,149.3C640,139,800,181,960,186.7C1120,192,1280,160,1360,144L1440,128L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path></svg>
+<div class="footer">
+  
+  <div class="container">
+    
+    <div class="newsletter col-md-12">
+      <h2>Subscribe Our Newsletter</h2>
+      <div class="form">
+        <input class="form-control" placeholder="Email here">
+        <button class="btn">Submit</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 col-lg-4">
+        <div class="footer-about">
+          <h3><%= t('nav.about') %></h3>
+          <p><%= t('brand.desc') %></p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-8">
+        <div class="row">
+          <div class="col-md-6 col-lg-3">
+            <div class="footer-link">
+              <h3><%= t('footer.pdf_tools') %></h3>
+              <a href="<%= url('/pdfeditor') %>"><%= t('nav.edit_pdf') %></a>
+              <a href="<%= url('/merge-pdf') %>"><%= t('nav.merge_pdf') %></a>
+              <a href="<%= url('/splitpdf') %>"><%= t('nav.split_pdf') %></a>
+              <a href="<%= url('/watermark-pdf') %>"><%= t('nav.watermark') %></a>
+              <a href="<%= url('/delete') %>"><%= t('nav.delete_pages') %></a>
+              <a href="<%= url('/rotate-pdf') %>"><%= t('nav.rotate_pdf') %></a>
+              <a href="<%= url('/add-page-number') %>"><%= t('nav.page_numbers') %></a>
+              <a href="<%= url('/ai-edit') %>"><%= t('nav.ai_edit') %></a>
+              <a href="<%= url('/ai-rag') %>"><%= t('nav.ai_pdf_chat') %></a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="footer-link">
+              <h3><%= t('footer.converters') %></h3>
+              <a href="<%= url('/pdf-to-word') %>"><%= t('nav.pdf_to_word') %></a>
+              <a href="<%= url('/pdf-to-excel') %>"><%= t('nav.pdf_to_excel') %></a>
+              <a href="<%= url('/pdf-to-ppt') %>"><%= t('nav.pdf_to_ppt') %></a>
+              <a href="<%= url('/pdf-to-jpg') %>"><%= t('nav.pdf_to_jpg') %></a>
+              <a href="<%= url('/pdf-to-png') %>"><%= t('nav.pdf_to_png') %></a>
+              <a href="<%= url('/pdf-to-json') %>"><%= t('nav.pdf_to_json') %></a>
+              <a href="<%= url('/pdf-to-tiff') %>"><%= t('nav.pdf_to_tiff') %></a>
+              <a href="<%= url('/pdf-to-txt') %>"><%= t('nav.pdf_to_txt') %></a>
+              <a href="<%= url('/word-to-pdf') %>"><%= t('nav.word_to_pdf') %></a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="footer-link">
+              <h3><%= t('footer.dev_tools') %></h3>
+              <a href="<%= url('/word-counter') %>"><%= t('nav.word_counter') %></a>
+              <a href="<%= url('/character-counter') %>"><%= t('nav.char_counter') %></a>
+              <a href="<%= url('/fancy-text') %>"><%= t('nav.fancy_text') %></a>
+              <a href="<%= url('/case-converter') %>"><%= t('nav.case_converter') %></a>
+              <a href="<%= url('/remove-duplicates') %>"><%= t('nav.remove_duplicates') %></a>
+              <a href="<%= url('/text-sorter') %>"><%= t('nav.text_sorter') %></a>
+              <a href="<%= url('/random-text') %>"><%= t('nav.random_text') %></a>
+              <a href="<%= url('/lorem-ipsum') %>"><%= t('nav.lorem_ipsum') %></a>
+              <a href="<%= url('/password-generator') %>"><%= t('nav.pass_generator') %></a>
+              <a href="<%= url('/password-strength') %>"><%= t('nav.pass_strength') %></a>
+              <a href="<%= url('/slug-generator') %>"><%= t('nav.slug_generator') %></a>
+              <a href="<%= url('/json-formatter') %>"><%= t('nav.json_formatter') %></a>
+              <a href="<%= url('/json-validator') %>"><%= t('nav.json_validator') %></a>
+              <a href="<%= url('/html-beautifier') %>"><%= t('nav.html_beautifier') %></a>
+              <a href="<%= url('/css-minifier') %>"><%= t('nav.css_minifier') %></a>
+              <a href="<%= url('/js-minifier') %>"><%= t('nav.js_minifier') %></a>
+              <a href="<%= url('/base64') %>"><%= t('nav.base64') %></a>
+              <a href="<%= url('/url-encode') %>"><%= t('nav.url_encode') %></a>
+              <a href="<%= url('/regex-tester') %>"><%= t('nav.regex_tester') %></a>
+              <a href="<%= url('/timestamp') %>"><%= t('nav.timestamp') %></a>
+              <a href="<%= url('/markdown') %>"><%= t('nav.markdown') %></a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="footer-link">
+              <h3><%= t('footer.seo_ai') %></h3>
+              <a href="<%= url('/meta-tags') %>"><%= t('nav.meta_tags') %></a>
+              <a href="<%= url('/robots-txt') %>"><%= t('nav.robots_txt') %></a>
+              <a href="<%= url('/sitemap') %>"><%= t('nav.sitemap_gen') %></a>
+              <a href="<%= url('/keyword-density') %>"><%= t('nav.keyword_density') %></a>
+              <a href="<%= url('/og-preview') %>"><%= t('nav.og_preview') %></a>
+              <a href="<%= url('/serp-preview') %>"><%= t('nav.serp_preview') %></a>
+              <a href="<%= url('/youtube-tags') %>"><%= t('nav.youtube_tags') %></a>
+              <a href="<%= url('/hashtags') %>"><%= t('nav.hashtags') %></a>
+              <a href="<%= url('/ai-captions') %>"><%= t('nav.ai_captions') %></a>
+              <a href="<%= url('/lld-design') %>"><%= t('nav.lld_design') %></a>
+              <a href="<%= url('/eraser') %>"><%= t('nav.eraser') %></a>
+              <a href="<%= url('/blog') %>"><%= t('nav.blog') %></a>
+              <a href="<%= url('/about') %>"><%= t('nav.about') %></a>
+              <a href="<%= url('/privacy-policy') %>"><%= t('nav.privacy') %></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-menu">
+    <div class="f-menu">
+      <a href="<%= url('/ai-pdf-tools') %>">AI PDF Tools</a>
+      <a href="<%= url('/pdf-converter-online') %>">PDF Converter</a>
+      <a href="<%= url('/free-pdf-editor') %>">PDF Editor</a>
+      <a href="<%= url('/privacy-policy') %>"><%= t('nav.privacy') %></a>
+      <a href="<%= url('/blog') %>"><%= t('nav.blog') %></a>
+      <a href="<%= url('/contact') %>"><%= t('nav.contact') %></a>
+    </div>
+  </div>
+  <div class="container copyright">
+    <div class="row">
+      <div class="col-md-6">
+        <p><%= t('footer.all_rights') %></p>
+      </div>
+      <div class="col-md-6">
+        <p><%= t('footer.developed_by') %></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</section>
+</main>
+</div>

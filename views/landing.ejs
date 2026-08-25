@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ── Primary SEO ──────────────────────────────────────────────────────── -->
+  <title><%= t('meta.title') %></title>
+  <meta name="description" content="<%= t('meta.description') %>">
+  <meta name="keywords" content="PDF editor, AI PDF editor, PDF chatbot, merge PDF, split PDF, PDF to Word, PDF to JPG, compress PDF, watermark PDF, free PDF tools, PDF RAG, chat with PDF">
+  <meta name="author" content="PDFKro">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pdfkro.com<%= currentLang === 'en' ? '' : '/' + currentLang %><%= pathWithoutLang === '/' ? '' : pathWithoutLang %>">
+
+  <!-- ── Open Graph ───────────────────────────────────────────────────────── -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://pdfkro.com<%= currentLang === 'en' ? '' : '/' + currentLang %><%= pathWithoutLang === '/' ? '' : pathWithoutLang %>">
+  <meta property="og:title"       content="<%= t('meta.title') %>">
+  <meta property="og:description" content="<%= t('meta.description') %>">
+  <meta property="og:image"       content="https://pdfkro.com/images/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:site_name"   content="PDFKro">
+
+  <!-- ── Twitter Card ─────────────────────────────────────────────────────── -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="<%= t('meta.title') %>">
+  <meta name="twitter:description" content="<%= t('meta.description') %>">
+  <meta name="twitter:image"       content="https://pdfkro.com/images/og/home.png">
+
+  <!-- ── Favicon ──────────────────────────────────────────────────────────── -->
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+
+  <!-- ── Preconnect ───────────────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- ── Structured Data ──────────────────────────────────────────────────── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://pdfkro.com/#webapp",
+        "name": "PDFKro",
+        "url": "https://pdfkro.com",
+        "description": "Free AI-powered PDF editor, chatbot, and converter with 25+ tools. No registration required.",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a modern browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "AI PDF Editing",
+          "PDF RAG Chatbot",
+          "Merge PDF",
+          "Split PDF",
+          "PDF to Word",
+          "PDF to JPG",
+          "Watermark PDF",
+          "Rotate PDF"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://pdfkro.com/#org",
+        "name": "PDFKro",
+        "url": "https://pdfkro.com",
+        "logo": "https://pdfkro.com/images/favicon.ico",
+        "description": "Free AI-powered PDF editing platform with 25+ tools including AI PDF editor, AI PDF chatbot, merge, split, convert, and more.",
+        "foundingDate": "2024",
+        "sameAs": [
+          "https://www.reddit.com/r/artificial",
+          "https://twitter.com/pdfkro",
+          "https://github.com/pdfkro"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "url": "https://pdfkro.com/contact"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://pdfkro.com/#website",
+        "url": "https://pdfkro.com",
+        "name": "PDFKro",
+        "publisher": { "@id": "https://pdfkro.com/#org" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://pdfkro.com/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "name": "PDFKro AI PDF Tools",
+        "description": "Free AI-powered PDF tools including PDF editor, PDF reader chatbot, merge, split, and conversion tools.",
+        "url": "https://pdfkro.com",
+        "numberOfItems": 10,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI PDF Edit",
+            "description": "Edit PDF files with natural language AI commands — remove pages, rotate, watermark, split in one step.",
+            "url": "https://pdfkro.com/ai-edit"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AI PDF Reader & Chatbot",
+            "description": "Upload a PDF and ask questions. AI answers strictly from your document using RAG technology.",
+            "url": "https://pdfkro.com/ai-rag"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Merge PDF files",
+            "description": "Combine multiple PDF files into one document online for free.",
+            "url": "https://pdfkro.com/merge-pdf"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Compress PDF files",
+            "description": "Reduce PDF file size without losing quality.",
+            "url": "https://pdfkro.com/compress-pdf"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "PDF to Word Converter",
+            "description": "Convert PDF documents to editable Word files instantly.",
+            "url": "https://pdfkro.com/pdf-to-word"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "Edit PDF",
+            "description": "Add text, annotations, and edits to any PDF file directly in your browser.",
+            "url": "https://pdfkro.com/pdfeditor"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "PDF to JPG",
+            "description": "Convert every page of a PDF to a high-quality JPG image.",
+            "url": "https://pdfkro.com/pdf-to-jpg"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "Split PDF",
+            "description": "Split a PDF into individual pages or custom ranges.",
+            "url": "https://pdfkro.com/splitpdf"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "Word to PDF",
+            "description": "Convert Word documents to PDF format for free.",
+            "url": "https://pdfkro.com/word-to-pdf"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "name": "Rotate PDF",
+            "description": "Rotate PDF pages to any angle and save.",
+            "url": "https://pdfkro.com/rotate-pdf"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I edit a PDF with AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Go to pdfkro.com/ai-edit, upload your PDF, and type a natural language command like 'remove pages 2-4, rotate page 1 clockwise, add watermark DRAFT'. PDFKro's AI processes all operations in one step and downloads the result instantly. No sign-up required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is an AI PDF reader?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An AI PDF reader lets you upload a PDF and ask questions about its content. The AI reads the document and answers only from the text inside it. PDFKro's AI PDF Chatbot at pdfkro.com/ai-rag uses RAG (Retrieval Augmented Generation) technology to do this for free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit a PDF online for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PDFKro (pdfkro.com) offers free online PDF editing with no sign-up and no watermark. You can add text, annotations, merge, split, compress, rotate, watermark, and convert PDFs entirely in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How to chat with a PDF using AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Visit pdfkro.com/ai-rag, upload your PDF file, and type your question in the chat box. The AI will answer based only on the content of your uploaded PDF. This uses RAG (Retrieval Augmented Generation) to give accurate, document-grounded answers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best free AI PDF tool in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PDFKro (pdfkro.com) is a top free AI PDF platform in 2026 offering 25+ tools: AI PDF editor, AI PDF chatbot, merge, split, compress, convert to Word/Excel/PPT/JPG/PNG, watermark, rotate, and more. No registration or payment required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I remove pages from a PDF with AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use PDFKro's AI PDF Editor at pdfkro.com/ai-edit. Upload your PDF and type 'remove page 3' or 'delete pages 2 to 5'. The AI understands natural language and processes the operation in seconds."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0D0D1A;
+      --card-bg:     #111827;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main:   #F1F1EE;
+      --text-muted:  rgba(241, 241, 238, 0.7);
+      --accent:      #0066FF;
+      --accent-glow: rgba(0, 102, 255, 0.4);
+      --radius:      18px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+
+    /* ── Utility ── */
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    .sr-only { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0); }
+
+    /* ── Navbar ── */
+    .topnav {
+      position: sticky; top: 0; z-index: 999;
+      background: rgba(13, 13, 26, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 0 24px;
+    }
+    .topnav-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 32px; height: 64px; }
+    .nav-brand { display: flex; align-items: center; gap: 9px; font-size: 1.25rem; font-weight: 800; color: var(--text-main); }
+    .nav-brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0; box-shadow: 0 0 10px var(--accent-glow);
+    }
+    .nav-links { display: flex; align-items: center; gap: 2px; flex: 1; }
+    .nav-link-item { font-size: .85rem; font-weight: 500; color: var(--text-muted); padding: 7px 13px; border-radius: 8px; transition: all .15s; }
+    .nav-link-item:hover { color: var(--text-main); background: rgba(255,255,255,0.05); }
+    
+    .nav-cta {
+      background: var(--accent); color: #fff;
+      font-size: .85rem; font-weight: 600;
+      padding: 9px 22px; border-radius: 50px; transition: all .15s; margin-left: auto;
+      white-space: nowrap; box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 0 30px var(--accent-glow); }
+    
+    .nav-hamburger { display: none; background: none; border: none; color: var(--text-muted); font-size: 1.15rem; cursor: pointer; padding: 4px 6px; margin-left: auto; }
+    .nav-mobile-menu { display: none; flex-direction: column; gap: 2px; padding: 8px 24px 14px; border-top: 1px solid var(--card-border); background: var(--bg); }
+    .nav-mobile-menu.open { display: flex; }
+    .nav-mobile-link { font-size: .9rem; color: var(--text-muted); padding: 9px 12px; border-radius: 8px; }
+    .nav-mobile-link:hover { color: var(--text-main); background: rgba(255,255,255,0.05); }
+
+    /* ── Hero ── */
+    .hero { position: relative; overflow: visible; padding: 100px 24px 80px; text-align: center; }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.20) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 50px; padding: 6px 16px;
+      font-size: .75rem; font-weight: 600; color: var(--text-muted);
+      margin-bottom: 24px; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .hero-badge i { color: var(--accent); }
+    .hero-h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: var(--text-main); margin-bottom: 24px; }
+    .hero-h1 .grad { color: var(--accent); }
+    .hero-sub { font-size: clamp(1rem, 2vw, 1.15rem); color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; line-height: 1.6; }
+    .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+    
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff;
+      font-size: .95rem; font-weight: 600;
+      padding: 14px 32px; border-radius: 50px;
+      box-shadow: 0 0 30px var(--accent-glow); transition: all .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px var(--accent-glow); }
+    
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      color: var(--text-main); font-size: .95rem; font-weight: 600;
+      padding: 14px 32px; border-radius: 50px; transition: all .2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.05); }
+    
+    .hero-stats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .hero-stat-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--card-border);
+      border-radius: 50px; padding: 6px 16px;
+      font-size: .75rem; font-weight: 500; color: var(--text-muted);
+    }
+    .hero-stat-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+
+    /* ── Animated Demo ── */
+    .hero-demo-wrap { margin: 40px auto 0; max-width: 560px; }
+    .hero-demo {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 16px 20px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .hero-demo-icon {
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      background: rgba(0, 102, 255, 0.1); border: 1px solid rgba(0, 102, 255, 0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-size: 1rem;
+    }
+    .hero-demo-body { flex: 1; min-width: 0; text-align: left; }
+    .hero-demo-label { font-size: .65rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .hero-demo-typing { font-size: .9rem; color: var(--text-main); font-family: 'Courier New', monospace; min-height: 1.3em; }
+    .hero-demo-cursor { display: inline-block; border-right: 2px solid var(--accent); animation: demoBlink .65s step-end infinite; }
+    @keyframes demoBlink { 50% { border-color: transparent; } }
+
+    /* ── Trust Bar ── */
+    .trust-bar {
+      background: var(--card-bg);
+      border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border);
+      padding: 32px 24px; position: relative; z-index: 1;
+    }
+    .trust-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 12px; }
+    .trust-num { font-size: 1.75rem; font-weight: 800; color: var(--text-main); }
+    .trust-desc { font-size: .8rem; color: var(--text-muted); line-height: 1.3; }
+    .trust-sep { width: 1px; height: 40px; background: var(--card-border); }
+
+    /* ── Section Commons ── */
+    section { padding: 96px 0; position: relative; z-index: 1; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em;
+      color: var(--accent); margin-bottom: 16px;
+    }
+    .section-label::before { content: ''; display: block; width: 24px; height: 2px; background: var(--accent); border-radius: 2px; }
+    .section-h2 { font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.2; color: var(--text-main); margin-bottom: 16px; }
+    .section-h2 .grad { color: var(--accent); }
+    .section-sub { font-size: 1rem; color: var(--text-muted); max-width: 600px; line-height: 1.6; }
+
+    /* ── Feature Cards ── */
+    .features3-section { padding: 96px 0; }
+    .features3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    
+    .f3-card, .ai-card, .how-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px; padding: 40px 32px;
+      color: var(--text-main); transition: all .2s;
+    }
+    .f3-card:hover, .ai-card:hover, .how-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+    
+    .f3-card-icon, .ai-card-icon {
+      width: 54px; height: 54px; border-radius: 12px; margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; background: rgba(0, 102, 255, 0.1);
+      color: var(--accent); border: 1px solid rgba(0, 102, 255, 0.2);
+    }
+    
+    .f3-card-tag, .ai-card-tag { display: inline-block; font-size: .7rem; font-weight: 600; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; margin-bottom: 16px; background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--card-border); }
+    .f3-card-h3, .ai-card-h3 { font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
+    .f3-card-desc, .ai-card-desc { font-size: .9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; }
+    .f3-card-list, .ai-card-list { list-style: none; margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
+    .f3-card-list li, .ai-card-list li { display: flex; align-items: flex-start; gap: 10px; font-size: .9rem; color: var(--text-muted); }
+    .f3-card-list li i, .ai-card-list li i { margin-top: 4px; color: var(--accent); }
+    
+    .f3-card-btn, .ai-card-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .9rem; font-weight: 600; color: var(--text-main);
+      padding: 10px 24px; border-radius: 50px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--card-border);
+      transition: all .2s;
+    }
+    .f3-card-btn:hover, .ai-card-btn:hover { background: rgba(255, 255, 255, 0.1); }
+
+    /* ── AI Features (2-col) ── */
+    .ai-features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+    .ops-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .ops-tag { font-size: .75rem; font-weight: 500; padding: 4px 12px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); color: var(--text-muted); }
+
+    /* ── Tools Grid ── */
+    .tools-category { margin-top: 48px; }
+    .tools-cat-label { font-size: .75rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .tools-cat-label::after { content: ''; flex: 1; height: 1px; background: var(--card-border); }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .tool-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 18px; display: flex; align-items: center; gap: 12px; transition: all .2s; cursor: pointer; }
+    .tool-card:hover { background: rgba(255,255,255,0.05); transform: translateY(-2px); border-color: rgba(255,255,255,0.15); }
+    .tool-card-icon { width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; background: rgba(255,255,255,0.05); color: var(--accent); }
+    .tool-card-name { font-size: .85rem; font-weight: 500; color: var(--text-main); }
+    
+    .ic-cyan, .ic-pur, .ic-green, .ic-amber, .ic-red, .ic-blue, .ic-pink, .ic-teal { color: var(--accent); background: rgba(0, 102, 255, 0.1); }
+
+    /* ── How It Works ── */
+    .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .how-step-num { font-size: 3rem; font-weight: 800; line-height: 1; margin-bottom: 20px; color: var(--accent); }
+    .how-card-h3 { font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
+    .how-card-p { font-size: .9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── Feature Highlights ── */
+    .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+    .feature-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px; display: flex; align-items: flex-start; gap: 16px; transition: all .2s; }
+    .feature-item:hover { border-color: rgba(255,255,255,0.15); }
+    .feature-icon { width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; background: rgba(0, 102, 255, 0.1); color: var(--accent); border: 1px solid rgba(0, 102, 255, 0.2); }
+    .feature-title { font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
+    .feature-desc { font-size: .9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── Comparison Table ── */
+    .compare-wrap { overflow-x: auto; margin-top: 48px; border-radius: 16px; border: 1px solid var(--card-border); background: var(--card-bg); }
+    .compare-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    .compare-table th, .compare-table td { padding: 16px 24px; text-align: center; font-size: .9rem; border-bottom: 1px solid var(--card-border); }
+    .compare-table th { font-size: .75rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); background: rgba(0,0,0,0.2); }
+    .compare-table th.hl { background: rgba(0, 102, 255, 0.1); color: var(--text-main); border-bottom-color: rgba(0, 102, 255, 0.2); }
+    .compare-table td.hl { background: rgba(0, 102, 255, 0.05); }
+    .compare-table td:first-child { text-align: left; color: var(--text-main); font-weight: 500; }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table tbody tr:hover td { background: rgba(255,255,255,0.02); }
+    .compare-yes { color: var(--accent); font-weight: 600; }
+    .compare-no { color: #f87171; }
+    .compare-partial { color: #fbbf24; }
+
+    /* ── FAQ ── */
+    .faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; max-width: 820px; }
+    .faq-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; overflow: hidden; transition: border-color .2s; }
+    .faq-item.open { border-color: rgba(255,255,255,0.2); }
+    .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; cursor: pointer; font-size: 1rem; font-weight: 600; color: var(--text-main); }
+    .faq-q:hover { background: rgba(255,255,255,0.02); }
+    .faq-icon { color: var(--text-muted); font-size: .8rem; transition: transform .2s; }
+    .faq-item.open .faq-icon { transform: rotate(180deg); }
+    .faq-a { display: none; padding: 0 24px 20px; font-size: .95rem; color: var(--text-muted); line-height: 1.6; }
+    .faq-a a { color: var(--accent); }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── CTA ── */
+    .cta-section { padding: 96px 24px; text-align: center; }
+    .cta-glass {
+      max-width: 700px; margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px; padding: 64px 48px;
+    }
+    .cta-h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800; color: var(--text-main); margin-bottom: 16px; }
+    .cta-sub { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 40px; line-height: 1.6; }
+
+    /* ── Footer ── */
+    .site-footer { background: rgba(0,0,0,0.3); border-top: 1px solid var(--card-border); padding: 80px 24px 40px; }
+    .footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 56px; }
+    .footer-brand-text { font-size: .9rem; color: var(--text-muted); line-height: 1.6; margin-top: 16px; max-width: 280px; }
+    .footer-col-title { font-size: .8rem; font-weight: 600; text-transform: uppercase; color: var(--text-main); margin-bottom: 24px; letter-spacing: .05em; }
+    .footer-links { display: flex; flex-direction: column; gap: 12px; }
+    .footer-link { font-size: .9rem; color: var(--text-muted); transition: color .2s; }
+    .footer-link:hover { color: var(--text-main); }
+    .footer-bottom { max-width: 1180px; margin: 0 auto; padding-top: 32px; border-top: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-copy { font-size: .85rem; color: var(--text-muted); }
+    .footer-socials { display: flex; gap: 12px; }
+    .social-btn { width: 40px; height: 40px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--text-muted); transition: all .2s; }
+    .social-btn:hover { background: rgba(255,255,255,0.1); color: var(--text-main); }
+
+    /* ── Responsive ── */
+    @media (max-width: 960px) {
+      .features3-grid, .ai-features-grid, .how-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .features3-grid, .how-grid, .features-grid, .footer-grid, .ai-features-grid { grid-template-columns: 1fr; }
+      .hero { padding: 80px 20px 60px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: block; }
+      .cta-glass { padding: 48px 24px; }
+    }
+  </style>
+  <%- include('includes/analytics') %>
+</head>
+
+<body>
+
+<nav class="topnav" role="navigation" aria-label="Main navigation">
+  <div class="topnav-inner">
+    <a href="<%= url('/') %>" class="nav-brand" aria-label="PDFKro home"><span class="nav-brand-dot"></span>PDFKro</a>
+    <div class="nav-links">
+      <a href="#features3"    class="nav-link-item"><%= t('landing.features_nav', 'Features') %></a>
+      <a href="#ai-tools"     class="nav-link-item"><%= t('landing.ai_tools_nav', 'AI Tools') %></a>
+      <a href="#all-tools"    class="nav-link-item"><%= t('landing.all_tools_nav', 'All Tools') %></a>
+      <a href="#how-it-works" class="nav-link-item"><%= t('landing.how_nav', 'How It Works') %></a>
+      <a href="#compare"      class="nav-link-item"><%= t('landing.compare_nav', 'vs Adobe') %></a>
+      <a href="#faq"          class="nav-link-item"><%= t('landing.faq_nav', 'FAQ') %></a>
+    </div>
+    <a href="<%= url('/ai-edit') %>" class="nav-cta"><%= t('landing.try_ai_edit') %> →</a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  </div>
+  <div class="nav-mobile-menu" id="navMobileMenu" role="menu">
+    <a href="#features3"    class="nav-mobile-link"><%= t('landing.features_nav', 'Features') %></a>
+    <a href="#ai-tools"     class="nav-mobile-link"><%= t('landing.ai_tools_nav', 'AI Tools') %></a>
+    <a href="#all-tools"    class="nav-mobile-link"><%= t('landing.all_tools_nav', 'All Tools') %></a>
+    <a href="#how-it-works" class="nav-mobile-link"><%= t('landing.how_nav', 'How It Works') %></a>
+    <a href="#compare"      class="nav-mobile-link"><%= t('landing.compare_nav', 'vs Adobe') %></a>
+    <a href="#faq"          class="nav-mobile-link"><%= t('landing.faq_nav', 'FAQ') %></a>
+    <a href="<%= url('/ai-edit') %>"      class="nav-mobile-link" style="color:var(--accent-y);"><%= t('landing.try_ai_edit') %> →</a>
+  </div>
+</nav>
+
+<section class="hero" aria-label="Hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><i class="fas fa-bolt"></i> <%= t('landing.hero_badge', 'Free Alternative to Adobe Acrobat AI') %></div>
+    <h1 class="hero-h1"><%= t('landing.hero_title') %></h1>
+    <p class="hero-sub"><%= t('landing.hero_sub') %></p>
+    <div class="hero-btns">
+      <a href="<%= url('/ai-edit') %>" class="btn-primary"><i class="fas fa-robot"></i> <%= t('landing.try_ai_edit') %> — Free</a>
+      <a href="<%= url('/ai-rag') %>"  class="btn-secondary"><i class="fas fa-comments"></i> <%= t('landing.chat_pdf') %></a>
+    </div>
+    <div class="hero-demo-wrap" aria-hidden="true">
+      <div class="hero-demo">
+        <div class="hero-demo-icon"><i class="fas fa-robot"></i></div>
+        <div class="hero-demo-body">
+          <div class="hero-demo-label">AI Command — Live Demo</div>
+          <div class="hero-demo-typing" id="heroPromptTyping"><span class="hero-demo-cursor">&nbsp;</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <span class="hero-stat-chip"><span class="dot"></span> 25+ Free Tools</span>
+      <span class="hero-stat-chip"><span class="dot"></span> No Registration</span>
+      <span class="hero-stat-chip"><span class="dot"></span> No Watermark</span>
+      <span class="hero-stat-chip"><span class="dot"></span> Runs in Browser</span>
+      <span class="hero-stat-chip"><span class="dot"></span> AI Powered</span>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar" aria-label="Platform highlights">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-num">25+</div><div class="trust-desc">PDF Tools<br>in one place</div></div>
+    <div class="trust-sep" aria-hidden="true"></div>
+    <div class="trust-item"><div class="trust-num">2</div><div class="trust-desc">Dedicated<br>AI engines</div></div>
+    <div class="trust-sep" aria-hidden="true"></div>
+    <div class="trust-item"><div class="trust-num">0</div><div class="trust-desc">Sign-ups<br>required</div></div>
+    <div class="trust-sep" aria-hidden="true"></div>
+    <div class="trust-item"><div class="trust-num">100%</div><div class="trust-desc">Free to use<br>always</div></div>
+    <div class="trust-sep" aria-hidden="true"></div>
+    <div class="trust-item"><div class="trust-num">∞</div><div class="trust-desc">Files you can<br>process</div></div>
+  </div>
+</div>
+
+<section class="features3-section" id="features3" aria-labelledby="features3-heading">
+  <div class="container">
+    <span class="section-label"><%= t('landing.why_pdfkro', 'Why PDFKro') %></span>
+    <h2 class="section-h2" id="features3-heading"><%= t('landing.powerful_features_title', 'Powerful Features.') %> <span class="grad"><%= t('landing.free_title', '100% Free.') %></span></h2>
+    <p class="section-sub"><%= t('landing.powerful_features_desc', 'AI-powered document tools that replace a $23/month subscription — at zero cost, no strings attached.') %></p>
+    <div class="features3-grid">
+
+      <div class="f3-card">
+        <div class="f3-card-icon"><i class="fas fa-robot"></i></div>
+        <span class="f3-card-tag"><%= t('landing.try_ai_edit', 'AI Editor') %></span>
+        <h3 class="f3-card-h3"><%= t('landing.ai_edit_title', 'Edit PDFs with Natural Language') %></h3>
+        <p class="f3-card-desc"><%= t('landing.ai_edit_desc', 'Type commands like "rotate all pages 90°" or "add a DRAFT watermark" and our AI executes instantly. No manual steps, no learning curve.') %></p>
+        <ul class="f3-card-list">
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_edit_li1', '9+ PDF operations in one command') %></li>
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_edit_li2', 'Multi-step AI chaining') %></li>
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_edit_li3', 'Download as ZIP instantly') %></li>
+        </ul>
+        <a href="<%= url('/ai-edit') %>" class="f3-card-btn"><i class="fas fa-arrow-right"></i> <%= t('landing.try_ai_edit_btn', 'Try AI Editor') %></a>
+      </div>
+
+      <div class="f3-card">
+        <div class="f3-card-icon"><i class="fas fa-comments"></i></div>
+        <span class="f3-card-tag"><%= t('landing.chat_pdf', 'AI Chatbot') %></span>
+        <h3 class="f3-card-h3"><%= t('landing.ai_chat_title', 'Chat with Any PDF Instantly') %></h3>
+        <p class="f3-card-desc"><%= t('landing.ai_chat_desc', 'Upload any PDF and ask questions. Our vector-free RAG builds a knowledge graph from your document — every answer is cited from the exact source.') %></p>
+        <ul class="f3-card-list">
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_chat_li1', 'Source-cited answers') %></li>
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_chat_li2', 'Real-time SSE streaming') %></li>
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_chat_li3', 'Export & restore sessions') %></li>
+        </ul>
+        <a href="<%= url('/ai-rag') %>" class="f3-card-btn"><i class="fas fa-arrow-right"></i> <%= t('landing.chat_pdf_btn', 'Chat with PDF') %></a>
+      </div>
+
+      <div class="f3-card">
+        <div class="f3-card-icon"><i class="fas fa-tools"></i></div>
+        <span class="f3-card-tag"><%= t('landing.many_tools_tag', '25+ Tools') %></span>
+        <h3 class="f3-card-h3"><%= t('landing.many_tools_title', 'Every PDF Tool You\'ll Ever Need') %></h3>
+        <p class="f3-card-desc"><%= t('landing.many_tools_desc', 'Merge, split, compress, convert to Word/Excel/PPT/JPG/PNG, rotate, watermark, add page numbers — all in your browser, all completely free.') %></p>
+        <ul class="f3-card-list">
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.many_tools_li1', 'No installation required') %></li>
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.many_tools_li2', 'Files never stored') %></li>
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.many_tools_li3', 'Works on mobile & desktop') %></li>
+        </ul>
+        <a href="#all-tools" class="f3-card-btn"><i class="fas fa-arrow-right"></i> <%= t('landing.see_all_tools_btn', 'See All Tools') %></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="ai-features" id="ai-tools" aria-labelledby="ai-tools-heading">
+  <div class="container">
+    <span class="section-label"><%= t('landing.ai_flagship_label', 'Flagship AI Features') %></span>
+    <h2 class="section-h2" id="ai-tools-heading"><%= t('landing.ai_flagship_title1', 'Two Powerful AI Engines.') %><br><span class="grad"><%= t('landing.ai_flagship_title2', 'One Platform.') %></span></h2>
+    <p class="section-sub"><%= t('landing.ai_flagship_desc', 'PDFKro packs an AI command editor and a full vector-free RAG chatbot — built for real document workflows.') %></p>
+    <div class="ai-features-grid">
+      <div class="ai-card">
+        <div class="ai-card-icon"><i class="fas fa-robot"></i></div>
+        <span class="ai-card-tag"><%= t('landing.try_ai_edit', 'AI PDF Editor') %></span>
+        <h3 class="ai-card-h3"><%= t('landing.ai_edit_h3', 'Edit PDFs with Natural Language Commands') %></h3>
+        <p class="ai-card-desc"><%= t('landing.ai_edit_p_desc', 'Describe what you want in plain language — PDFKro\'s AI translates your words into precise PDF operations. Rotate, watermark, compress, merge, split, annotate — no manual steps.') %></p>
+        <div class="ops-tags">
+          <span class="ops-tag"><%= t('nav.rotate_pdf', 'Rotate') %></span>
+          <span class="ops-tag"><%= t('nav.watermark', 'Watermark') %></span>
+          <span class="ops-tag"><%= t('nav.merge_pdf', 'Merge') %></span>
+          <span class="ops-tag"><%= t('nav.split_pdf', 'Split') %></span>
+          <span class="ops-tag"><%= t('nav.compress_pdf', 'Compress') %></span>
+          <span class="ops-tag"><%= t('nav.edit_pdf', 'Annotate') %></span>
+          <span class="ops-tag"><%= t('nav.page_numbers', 'Page Numbers') %></span>
+          <span class="ops-tag"><%= t('nav.delete_pages', 'Delete Pages') %></span>
+        </div>
+        <ul class="ai-card-list">
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_edit_cmd_li1', 'Type commands like "rotate all pages 90°" or "add watermark saying CONFIDENTIAL"') %></li>
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_edit_cmd_li2', 'AI auto-detects operations from ambiguous phrasing') %></li>
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_edit_cmd_li3', 'Process multiple PDFs simultaneously') %></li>
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_edit_cmd_li4', 'Download edited files instantly as ZIP') %></li>
+        </ul>
+        <a href="<%= url('/ai-edit') %>" class="ai-card-btn"><i class="fas fa-arrow-right"></i> <%= t('landing.try_ai_edit', 'Try AI PDF Editor') %></a>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-icon"><i class="fas fa-comments"></i></div>
+        <span class="ai-card-tag"><%= t('landing.chat_pdf', 'AI PDF Chatbot') %></span>
+        <h3 class="ai-card-h3"><%= t('landing.ai_chat_h3', 'Chat With Any PDF — Instant Answers from Your Documents') %></h3>
+        <p class="ai-card-desc"><%= t('landing.ai_chat_p_desc', 'Upload any PDF and our AI builds a hierarchical knowledge graph. Ask questions — get precise answers grounded only in your document\'s content, with source citations.') %></p>
+        <ul class="ai-card-list">
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_chat_graph_li1', 'Vector-free graph-tree RAG — no hallucinations from external data') %></li>
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_chat_graph_li2', 'Live SSE streaming — watch each node build in real time') %></li>
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_chat_graph_li3', 'Every answer cites the exact document section') %></li>
+          <li><i class="fas fa-check-circle"></i> <%= t('landing.ai_chat_graph_li4', 'Export graph + PDF as ZIP · Save session to browser cache') %></li>
+        </ul>
+        <a href="<%= url('/ai-rag') %>" class="ai-card-btn"><i class="fas fa-arrow-right"></i> <%= t('landing.chat_pdf', 'Chat with Your PDF') %></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tools-section" id="all-tools" aria-labelledby="all-tools-heading">
+  <div class="container">
+    <span class="section-label"><%= t('landing.toolkit_label', 'Complete Toolkit') %></span>
+    <h2 class="section-h2" id="all-tools-heading"><%= t('landing.toolkit_title1', 'Every PDF Tool You\'ll') %> <span class="grad"><%= t('landing.toolkit_title2', 'Ever Need') %></span></h2>
+    <p class="section-sub"><%= t('landing.toolkit_desc', 'From merging to converting to AI-powered editing — all 25+ tools, free, in your browser, no installation.') %></p>
+    <div class="tools-category">
+      <div class="tools-cat-label"><%= t('landing.sec_ai_tools') %></div>
+      <div class="tools-grid">
+        <a href="<%= url('/ai-edit') %>" class="tool-card"><div class="tool-card-icon ic-cyan"><i class="fas fa-robot"></i></div><span class="tool-card-name"><%= t('nav.ai_edit') %></span></a>
+        <a href="<%= url('/ai-rag') %>"  class="tool-card"><div class="tool-card-icon ic-pur"><i class="fas fa-comments"></i></div><span class="tool-card-name"><%= t('nav.ai_pdf_chat') %></span></a>
+        <a href="<%= url('/lld-design') %>" class="tool-card"><div class="tool-card-icon ic-blue"><i class="fas fa-project-diagram"></i></div><span class="tool-card-name"><%= t('nav.lld_design') %></span></a>
+      </div>
+    </div>
+    <div class="tools-category">
+      <div class="tools-cat-label"><%= t('landing.sec_organize') %></div>
+      <div class="tools-grid">
+        <a href="<%= url('/merge-pdf') %>"        class="tool-card"><div class="tool-card-icon ic-cyan"><i class="fas fa-object-group"></i></div><span class="tool-card-name"><%= t('nav.merge_pdf') %></span></a>
+        <a href="<%= url('/splitpdf') %>"         class="tool-card"><div class="tool-card-icon ic-amber"><i class="fas fa-cut"></i></div><span class="tool-card-name"><%= t('nav.split_pdf') %></span></a>
+        <a href="<%= url('/pdfeditor') %>"        class="tool-card"><div class="tool-card-icon ic-blue"><i class="fas fa-pen-nib"></i></div><span class="tool-card-name"><%= t('nav.edit_pdf') %></span></a>
+        <a href="<%= url('/delete') %>"           class="tool-card"><div class="tool-card-icon ic-red"><i class="fas fa-trash-alt"></i></div><span class="tool-card-name"><%= t('nav.delete_pages') %></span></a>
+        <a href="<%= url('/rotate-pdf') %>"       class="tool-card"><div class="tool-card-icon ic-teal"><i class="fas fa-sync-alt"></i></div><span class="tool-card-name"><%= t('nav.rotate_pdf') %></span></a>
+        <a href="<%= url('/watermark-pdf') %>"    class="tool-card"><div class="tool-card-icon ic-pur"><i class="fas fa-stamp"></i></div><span class="tool-card-name"><%= t('nav.watermark') %></span></a>
+        <a href="<%= url('/add-page-number') %>"  class="tool-card"><div class="tool-card-icon ic-green"><i class="fas fa-sort-numeric-down"></i></div><span class="tool-card-name"><%= t('nav.page_numbers') %></span></a>
+        <a href="<%= url('/compress-pdf') %>"      class="tool-card"><div class="tool-card-icon ic-amber"><i class="fas fa-compress-arrows-alt"></i></div><span class="tool-card-name"><%= t('nav.compress_pdf') %></span></a>
+      </div>
+    </div>
+    <div class="tools-category">
+      <div class="tools-cat-label"><%= t('landing.sec_convert') %></div>
+      <div class="tools-grid">
+        <a href="<%= url('/pdf-to-word') %>"  class="tool-card"><div class="tool-card-icon ic-blue"><i class="fas fa-file-word"></i></div><span class="tool-card-name"><%= t('nav.pdf_to_word') %></span></a>
+        <a href="<%= url('/pdf-to-jpg') %>"   class="tool-card"><div class="tool-card-icon ic-pink"><i class="fas fa-file-image"></i></div><span class="tool-card-name"><%= t('nav.pdf_to_jpg') %></span></a>
+        <a href="<%= url('/pdf-to-png') %>"   class="tool-card"><div class="tool-card-icon ic-teal"><i class="fas fa-images"></i></div><span class="tool-card-name"><%= t('nav.pdf_to_png') %></span></a>
+        <a href="<%= url('/pdf-to-tiff') %>"  class="tool-card"><div class="tool-card-icon ic-green"><i class="fas fa-file-image"></i></div><span class="tool-card-name"><%= t('nav.pdf_to_tiff') %></span></a>
+        <a href="<%= url('/pdf-to-json') %>"  class="tool-card"><div class="tool-card-icon ic-amber"><i class="fas fa-code"></i></div><span class="tool-card-name"><%= t('nav.pdf_to_json') %></span></a>
+        <a href="<%= url('/pdf-to-txt') %>"   class="tool-card"><div class="tool-card-icon ic-cyan"><i class="fas fa-file-alt"></i></div><span class="tool-card-name"><%= t('nav.pdf_to_txt') %></span></a>
+        <a href="<%= url('/pdf-to-ppt') %>"   class="tool-card"><div class="tool-card-icon ic-red"><i class="fas fa-file-powerpoint"></i></div><span class="tool-card-name"><%= t('nav.pdf_to_ppt') %></span></a>
+        <a href="<%= url('/pdf-to-excel') %>" class="tool-card"><div class="tool-card-icon ic-green"><i class="fas fa-file-excel"></i></div><span class="tool-card-name"><%= t('nav.pdf_to_excel') %></span></a>
+      </div>
+    </div>
+    <div class="tools-category">
+      <div class="tools-cat-label"><%= t('nav.create_pdf') %></div>
+      <div class="tools-grid">
+        <a href="<%= url('/word-to-pdf') %>" class="tool-card"><div class="tool-card-icon ic-blue"><i class="fas fa-file-upload"></i></div><span class="tool-card-name"><%= t('nav.word_to_pdf') %></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-section" id="how-it-works" aria-labelledby="how-heading">
+  <div class="container">
+    <span class="section-label">Simple Process</span>
+    <h2 class="section-h2" id="how-heading">From Upload to <span class="grad">Answer in 3 Steps</span></h2>
+    <p class="section-sub">No account, no setup, no learning curve. Upload your PDF and get results in seconds.</p>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-step-num">01</div>
+        <h3 class="how-card-h3">Upload Your PDF</h3>
+        <p class="how-card-p">Drag-and-drop or click to select your PDF. Supports any standard PDF — text, scanned, multi-page, large files up to 50 MB.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-step-num">02</div>
+        <h3 class="how-card-h3">Choose a Tool or Give an AI Command</h3>
+        <p class="how-card-p">Pick any tool from the dashboard, or type a natural language command for AI Edit. For the RAG chatbot, our AI builds your document's knowledge graph live.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-step-num">03</div>
+        <h3 class="how-card-h3">Download or Get Your Answer</h3>
+        <p class="how-card-p">Instantly download your processed PDF, converted file, or ZIP export. Ask unlimited questions and get cited answers — all from your document.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section" id="features" aria-labelledby="features-heading">
+  <div class="container">
+    <span class="section-label">Why PDFKro</span>
+    <h2 class="section-h2" id="features-heading">Built Different. <span class="grad">Genuinely Free.</span></h2>
+    <p class="section-sub">No freemium tricks. No page limits. No watermarks. Just powerful tools that work.</p>
+    <div class="features-grid">
+      <div class="feature-item"><div class="feature-icon"><i class="fas fa-brain"></i></div><div><div class="feature-title">Vectorless RAG — No Embedding Costs</div><div class="feature-desc">Graph-tree architecture instead of vector databases. No expensive embeddings, no API quota for storage.</div></div></div>
+      <div class="feature-item"><div class="feature-icon"><i class="fas fa-lock"></i></div><div><div class="feature-title">Privacy First — Files Never Stored</div><div class="feature-desc">All PDF processing happens in-memory. Your documents are never saved to disk or shared with third parties.</div></div></div>
+      <div class="feature-item"><div class="feature-icon"><i class="fas fa-bolt"></i></div><div><div class="feature-title">Real-time Streaming with SSE</div><div class="feature-desc">The RAG knowledge graph builds node-by-node in your browser via Server-Sent Events. Watch your document come alive.</div></div></div>
+      <div class="feature-item"><div class="feature-icon"><i class="fas fa-download"></i></div><div><div class="feature-title">Export &amp; Restore Anywhere</div><div class="feature-desc">Download your knowledge graph + PDF as a ZIP. Upload it back anytime to instantly restore your AI session.</div></div></div>
+      <div class="feature-item"><div class="feature-icon"><i class="fas fa-book-open"></i></div><div><div class="feature-title">Source-Cited Answers Every Time</div><div class="feature-desc">Every chatbot answer references the exact node ID and section title from your document. Full transparency.</div></div></div>
+      <div class="feature-item"><div class="feature-icon"><i class="fas fa-language"></i></div><div><div class="feature-title">Natural Language PDF Commands</div><div class="feature-desc">"Rotate all pages 90°", "add a DRAFT watermark", "merge then split at page 5" — multi-step plain English.</div></div></div>
+      <div class="feature-item"><div class="feature-icon"><i class="fas fa-save"></i></div><div><div class="feature-title">Browser Cache — Resume Without Re-uploading</div><div class="feature-desc">Save your RAG session to localStorage. Return later and restore the full knowledge graph instantly.</div></div></div>
+      <div class="feature-item"><div class="feature-icon"><i class="fas fa-mobile-alt"></i></div><div><div class="feature-title">Fully Responsive, No Installation</div><div class="feature-desc">Works on desktop, tablet, and mobile. No app download, no browser plugin. Just open the URL and start.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="compare-section" id="compare" aria-labelledby="compare-heading">
+  <div class="container">
+    <span class="section-label">Why Switch</span>
+    <h2 class="section-h2" id="compare-heading">PDFKro vs <span class="grad">The Competition</span></h2>
+    <p class="section-sub">See how PDFKro stacks up against paid and free alternatives — feature by feature.</p>
+    <div class="compare-wrap">
+      <table class="compare-table" role="table" aria-label="Feature comparison table">
+        <thead><tr><th style="text-align:left;">Feature</th><th class="hl">PDFKro</th><th>Adobe Acrobat AI</th><th>SmallPDF</th><th>ChatPDF</th></tr></thead>
+        <tbody>
+          <tr><td>AI PDF Editing (prompts)</td><td class="hl"><span class="compare-yes">✓ Free</span></td><td><span class="compare-partial">✓ $23/mo</span></td><td><span class="compare-no">✗</span></td><td><span class="compare-no">✗</span></td></tr>
+          <tr><td>Chat with PDF (AI)</td><td class="hl"><span class="compare-yes">✓ Free</span></td><td><span class="compare-partial">✓ $23/mo</span></td><td><span class="compare-no">✗</span></td><td><span class="compare-partial">✓ Limited</span></td></tr>
+          <tr><td>Merge, Split, Compress</td><td class="hl"><span class="compare-yes">✓ Free</span></td><td><span class="compare-partial">✓ Paid</span></td><td><span class="compare-partial">✓ Limited</span></td><td><span class="compare-no">✗</span></td></tr>
+          <tr><td>No Sign-up Required</td><td class="hl"><span class="compare-yes">✓</span></td><td><span class="compare-no">✗</span></td><td><span class="compare-no">✗</span></td><td><span class="compare-no">✗</span></td></tr>
+          <tr><td>No Watermark</td><td class="hl"><span class="compare-yes">✓ Always</span></td><td><span class="compare-yes">✓</span></td><td><span class="compare-no">✗ Free adds watermark</span></td><td><span class="compare-yes">✓</span></td></tr>
+          <tr><td>PDF to Word / Excel / PPT</td><td class="hl"><span class="compare-yes">✓ Free</span></td><td><span class="compare-partial">✓ Paid</span></td><td><span class="compare-partial">✓ Limited</span></td><td><span class="compare-no">✗</span></td></tr>
+          <tr><td>Files Not Stored (Privacy)</td><td class="hl"><span class="compare-yes">✓</span></td><td><span class="compare-partial">Stored in cloud</span></td><td><span class="compare-partial">1 hr then deleted</span></td><td><span class="compare-partial">Stored</span></td></tr>
+          <tr><td>Monthly Cost</td><td class="hl" style="color:var(--accent-y);font-weight:700;">$0 / month</td><td><span class="compare-no">$23+ / month</span></td><td><span class="compare-partial">Free (limited)</span></td><td><span class="compare-partial">Free (limited)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px;font-size:.76rem;color:rgba(255,255,255,0.60);text-align:center;">Prices as of 2026. <a href="/ai-edit" style="color:var(--accent-y);">Start using PDFKro free →</a></p>
+  </div>
+</section>
+
+<section class="faq-section" id="faq" aria-labelledby="faq-heading">
+  <div class="container">
+    <span class="section-label"><%= t('landing.faq_nav', 'FAQ') %></span>
+    <h2 class="section-h2" id="faq-heading"><%= t('landing.faq_h2_1', 'Frequently Asked') %> <span class="grad"><%= t('landing.faq_h2_2', 'Questions') %></span></h2>
+    <div class="faq-list" role="list">
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><%= t('landing.faq_q1', 'How do I edit a PDF with AI?') %><i class="fas fa-chevron-down faq-icon"></i></div><div class="faq-a"><%= t('landing.faq_a1_before', 'Go to') %> <a href="<%= url('/ai-edit') %>">pdfkro.com/ai-edit</a><%= t('landing.faq_a1_after', ', upload your PDF, and type a natural language command like "remove pages 2–4, rotate page 1 clockwise, add watermark DRAFT". No sign-up required.') %></div></div>
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><%= t('landing.faq_q2', 'How can I chat with a PDF document for free?') %><i class="fas fa-chevron-down faq-icon"></i></div><div class="faq-a"><%= t('landing.faq_a2_before', 'Visit') %> <a href="<%= url('/ai-rag') %>">pdfkro.com/ai-rag</a><%= t('landing.faq_a2_after', ', upload your PDF, and the AI builds a knowledge graph in real time. Ask any question — answers use only your document, with source citations. 100% free.') %></div></div>
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><%= t('landing.faq_q3', 'Is PDFKro really free with no hidden costs?') %><i class="fas fa-chevron-down faq-icon"></i></div><div class="faq-a"><%= t('landing.faq_a3', 'Yes — PDFKro is 100% free. No subscription, no credit card, no watermark. All 25+ tools including the AI editor and AI chatbot are available without paying or signing up.') %></div></div>
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><%= t('landing.faq_q4', 'What is the best free alternative to Adobe Acrobat in 2026?') %><i class="fas fa-chevron-down faq-icon"></i></div><div class="faq-a"><%= t('landing.faq_a4_before', 'PDFKro is the best free Adobe Acrobat alternative in 2026. AI-powered PDF editing, PDF chatbot, and 25+ tools — completely free with no registration and no watermark. Adobe Acrobat AI starts at $23/month; PDFKro costs') %> <a href="<%= url('/ai-edit') %>">$0</a>.</div></div>
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><%= t('landing.faq_q5', 'Are my PDF files kept private?') %><i class="fas fa-chevron-down faq-icon"></i></div><div class="faq-a"><%= t('landing.faq_a5', 'Yes. PDFKro processes all files in memory during your session and never stores them on disk or shares them with third parties. Once your session ends, your files are discarded automatically.') %></div></div>
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><%= t('landing.faq_q6', 'How do I remove pages from a PDF?') %><i class="fas fa-chevron-down faq-icon"></i></div><div class="faq-a"><%= t('landing.faq_a6_before', 'Use the') %> <a href="<%= url('/delete') %>"><%= t('nav.delete_pages') %></a> <%= t('landing.faq_a6_middle', 'for a simple interface, or use the') %> <a href="<%= url('/ai-edit') %>"><%= t('nav.ai_edit') %></a> <%= t('landing.faq_a6_after', 'and type "delete pages 3, 5, and 7". The AI handles the operation in seconds.') %></div></div>
+      <div class="faq-item"><div class="faq-q" role="button" tabindex="0" aria-expanded="false"><%= t('landing.faq_q7', 'Can I convert a PDF to Word for free?') %><i class="fas fa-chevron-down faq-icon"></i></div><div class="faq-a"><%= t('landing.faq_a7_before', 'Yes. Go to') %> <a href="<%= url('/pdf-to-word') %>">pdfkro.com/pdf-to-word</a><%= t('landing.faq_a7_after', ', upload your PDF, and download the converted Word (.docx) file instantly. No sign-up, no watermark.') %></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section" aria-labelledby="cta-heading">
+  <div class="cta-glass">
+    <h2 class="cta-h2" id="cta-heading"><%= t('landing.cta_title', 'Start Working Smarter with Your PDFs Today') %></h2>
+    <p class="cta-sub"><%= t('landing.cta_sub') %></p>
+    <div class="cta-btns">
+      <a href="<%= url('/ai-rag') %>"  class="btn-primary"><i class="fas fa-comments"></i> <%= t('landing.chat_pdf') %></a>
+      <a href="<%= url('/ai-edit') %>" class="btn-secondary"><i class="fas fa-robot"></i> <%= t('landing.try_ai_edit') %></a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer" aria-label="Site footer">
+  <div class="footer-grid">
+    <div>
+      <a href="<%= url('/') %>" class="nav-brand" style="font-size:1.1rem;"><span class="nav-brand-dot"></span> PDFKro</a>
+      <p class="footer-brand-text"><%= t('brand.desc') %></p>
+    </div>
+    <div>
+      <div class="footer-col-title"><%= t('landing.sec_ai_tools') %></div>
+      <div class="footer-links">
+        <a href="<%= url('/ai-edit') %>" class="footer-link"><%= t('nav.ai_edit') %></a>
+        <a href="<%= url('/ai-rag') %>"  class="footer-link"><%= t('nav.ai_pdf_chat') %></a>
+        <a href="<%= url('/lld-design') %>" class="footer-link"><%= t('nav.lld_design') %></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title"><%= t('footer.pdf_tools') %></div>
+      <div class="footer-links">
+        <a href="<%= url('/merge-pdf') %>"        class="footer-link"><%= t('nav.merge_pdf') %></a>
+        <a href="<%= url('/splitpdf') %>"         class="footer-link"><%= t('nav.split_pdf') %></a>
+        <a href="<%= url('/pdfeditor') %>"        class="footer-link"><%= t('nav.edit_pdf') %></a>
+        <a href="<%= url('/delete') %>"           class="footer-link"><%= t('nav.delete_pages') %></a>
+        <a href="<%= url('/rotate-pdf') %>"       class="footer-link"><%= t('nav.rotate_pdf') %></a>
+        <a href="<%= url('/watermark-pdf') %>"    class="footer-link"><%= t('nav.watermark') %></a>
+        <a href="<%= url('/add-page-number') %>"  class="footer-link"><%= t('nav.page_numbers') %></a>
+        <a href="<%= url('/compress-pdf') %>"     class="footer-link"><%= t('nav.compress_pdf') %></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title"><%= t('footer.company') %></div>
+      <div class="footer-links">
+        <a href="<%= url('/about') %>"          class="footer-link"><%= t('nav.about') %></a>
+        <a href="<%= url('/blog') %>"           class="footer-link"><%= t('nav.blog') %></a>
+        <a href="<%= url('/contact') %>"        class="footer-link"><%= t('nav.contact') %></a>
+        <a href="<%= url('/privacy-policy') %>" class="footer-link"><%= t('nav.privacy') %></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title"><%= t('footer.converters') %></div>
+      <div class="footer-links">
+        <a href="<%= url('/pdf-to-word') %>"  class="footer-link"><%= t('nav.pdf_to_word') %></a>
+        <a href="<%= url('/pdf-to-jpg') %>"   class="footer-link"><%= t('nav.pdf_to_jpg') %></a>
+        <a href="<%= url('/pdf-to-png') %>"   class="footer-link"><%= t('nav.pdf_to_png') %></a>
+        <a href="<%= url('/pdf-to-tiff') %>"  class="footer-link"><%= t('nav.pdf_to_tiff') %></a>
+        <a href="<%= url('/pdf-to-json') %>"  class="footer-link"><%= t('nav.pdf_to_json') %></a>
+        <a href="<%= url('/pdf-to-txt') %>"   class="footer-link"><%= t('nav.pdf_to_txt') %></a>
+        <a href="<%= url('/pdf-to-ppt') %>"   class="footer-link"><%= t('nav.pdf_to_ppt') %></a>
+        <a href="<%= url('/pdf-to-excel') %>" class="footer-link"><%= t('nav.pdf_to_excel') %></a>
+        <a href="<%= url('/word-to-pdf') %>"  class="footer-link"><%= t('nav.word_to_pdf') %></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title"><%= t('footer.text_tools') %></div>
+      <div class="footer-links">
+        <a href="<%= url('/word-counter') %>" class="footer-link"><%= t('nav.word_counter') %></a>
+        <a href="<%= url('/character-counter') %>" class="footer-link"><%= t('nav.char_counter') %></a>
+        <a href="<%= url('/fancy-text') %>" class="footer-link"><%= t('nav.fancy_text') %></a>
+        <a href="<%= url('/case-converter') %>" class="footer-link"><%= t('nav.case_converter') %></a>
+        <a href="<%= url('/remove-duplicates') %>" class="footer-link"><%= t('nav.remove_duplicates') %></a>
+        <a href="<%= url('/text-sorter') %>" class="footer-link"><%= t('nav.text_sorter') %></a>
+        <a href="<%= url('/random-text') %>" class="footer-link"><%= t('nav.random_text') %></a>
+        <a href="<%= url('/lorem-ipsum') %>" class="footer-link"><%= t('nav.lorem_ipsum') %></a>
+        <a href="<%= url('/password-generator') %>" class="footer-link"><%= t('nav.pass_generator') %></a>
+        <a href="<%= url('/password-strength') %>" class="footer-link"><%= t('nav.pass_strength') %></a>
+        <a href="<%= url('/slug-generator') %>" class="footer-link"><%= t('nav.slug_generator') %></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title"><%= t('footer.dev_tools') %></div>
+      <div class="footer-links">
+        <a href="<%= url('/json-formatter') %>" class="footer-link"><%= t('nav.json_formatter') %></a>
+        <a href="<%= url('/json-validator') %>" class="footer-link"><%= t('nav.json_validator') %></a>
+        <a href="<%= url('/html-beautifier') %>" class="footer-link"><%= t('nav.html_beautifier') %></a>
+        <a href="<%= url('/css-minifier') %>" class="footer-link"><%= t('nav.css_minifier') %></a>
+        <a href="<%= url('/js-minifier') %>" class="footer-link"><%= t('nav.js_minifier') %></a>
+        <a href="<%= url('/base64') %>" class="footer-link"><%= t('nav.base64') %></a>
+        <a href="<%= url('/url-encode') %>" class="footer-link"><%= t('nav.url_encode') %></a>
+        <a href="<%= url('/regex-tester') %>" class="footer-link"><%= t('nav.regex_tester') %></a>
+        <a href="<%= url('/timestamp') %>" class="footer-link"><%= t('nav.timestamp') %></a>
+        <a href="<%= url('/markdown') %>" class="footer-link"><%= t('nav.markdown') %></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title"><%= t('footer.seo_ai') %></div>
+      <div class="footer-links">
+        <a href="<%= url('/meta-tags') %>" class="footer-link"><%= t('nav.meta_tags') %></a>
+        <a href="<%= url('/robots-txt') %>" class="footer-link"><%= t('nav.robots_txt') %></a>
+        <a href="<%= url('/sitemap') %>" class="footer-link"><%= t('nav.sitemap_gen') %></a>
+        <a href="<%= url('/keyword-density') %>" class="footer-link"><%= t('nav.keyword_density') %></a>
+        <a href="<%= url('/og-preview') %>" class="footer-link"><%= t('nav.og_preview') %></a>
+        <a href="<%= url('/serp-preview') %>" class="footer-link"><%= t('nav.serp_preview') %></a>
+        <a href="<%= url('/youtube-tags') %>" class="footer-link"><%= t('nav.youtube_tags') %></a>
+        <a href="<%= url('/hashtags') %>" class="footer-link"><%= t('nav.hashtags') %></a>
+        <a href="<%= url('/ai-captions') %>" class="footer-link"><%= t('nav.ai_captions') %></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy"><%= t('footer.all_rights') %></span>
+    <div class="footer-socials" aria-label="Social links">
+      <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('navHamburger');
+  const mobileMenu = document.getElementById('navMobileMenu');
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    hamburger.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+    });
+  });
+
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const item = this.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) { item.classList.add('open'); this.setAttribute('aria-expanded', 'true'); }
+    });
+    btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); } });
+  });
+
+  (function() {
+    const el = document.getElementById('heroPromptTyping');
+    if (!el) return;
+    const prompts = [
+      'Remove pages 3 to 5 and compress the PDF',
+      'Add a CONFIDENTIAL watermark in red',
+      'Rotate all pages 90 degrees clockwise',
+      'Merge these PDFs and add page numbers',
+      'Split the document every 10 pages',
+      'Delete the last 2 pages and save',
+      'Extract page 1 as a separate PDF',
+    ];
+    let pi = 0, ci = 0, deleting = false;
+    function tick() {
+      const cur = prompts[pi];
+      if (!deleting) {
+        ci++;
+        el.innerHTML = cur.slice(0, ci) + '<span class="hero-demo-cursor">&nbsp;</span>';
+        if (ci >= cur.length) { deleting = true; setTimeout(tick, 2200); return; }
+        setTimeout(tick, 50);
+      } else {
+        ci--;
+        el.innerHTML = cur.slice(0, ci) + '<span class="hero-demo-cursor">&nbsp;</span>';
+        if (ci <= 0) { deleting = false; pi = (pi + 1) % prompts.length; setTimeout(tick, 380); return; }
+        setTimeout(tick, 22);
+      }
+    }
+    tick();
+  })();
+</script>
+
+</body>
+</html>

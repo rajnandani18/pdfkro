@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="<%= currentLang %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <title>AI LLD Online Website Generator – LLD Generate Online & LLD Website Generator | PDFKro</title>
+  <meta name="description" content="Free AI Low-Level Design (LLD) online website generator. Input system requirements and generate solid design patterns, class structures, and interactive Canva-style diagrams. Run LLD generate online instantly.">
+  <meta name="keywords" content="lld online website generator, lld generate online, lld website generator, low level design generator, online lld diagram creator, ai lld generator, free system design tool">
+  <link rel="canonical" href="https://pdfkro.com/lld-design">
+
+  <!-- JSON-LD Structured Data Schema for SEO/AEO/GEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://pdfkro.com/#website",
+        "name": "PDFKro",
+        "url": "https://pdfkro.com/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://pdfkro.com/lld-design",
+        "url": "https://pdfkro.com/lld-design",
+        "name": "AI LLD Online Website Generator – LLD Generate Online",
+        "description": "Free AI Low-Level Design (LLD) online website generator. Input system requirements and generate solid design patterns, class structures, and interactive diagrams. Run LLD generate online instantly.",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://pdfkro.com/#website" },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pdfkro.com/" },
+            { "@type": "ListItem", "position": 2, "name": "AI LLD Online Website Generator", "item": "https://pdfkro.com/lld-design" }
+          ]
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "PDFKro AI LLD Online Website Generator",
+        "url": "https://pdfkro.com/lld-design",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Any",
+        "description": "Free AI low-level design (LLD) online website generator. LLD generate online dynamically with visual Canva-style grids.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    ]
+  }
+  </script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/merger.css">
+  <link rel="stylesheet" href="/css/nav-style.css">
+
+  <style>
+    :root {
+      --bg: #0D0D15;
+      --card-bg: #13141F;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #F1F1EE;
+      --text-muted: rgba(241, 241, 238, 0.7);
+      --accent: #0066FF;
+      --accent-glow: rgba(0, 102, 255, 0.4);
+      --accent-green: #10B981;
+      --accent-amber: #F59E0B;
+      --accent-red: #EF4444;
+      --radius: 12px;
+    }
+
+    /* Page body and dashboard shell adjustments to prevent parent scrollbars */
+    html, body {
+      height: 100vh !important;
+      overflow: hidden !important;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    .dashboard-shell {
+      height: 100vh !important;
+      overflow: hidden !important;
+    }
+
+    .dashboard-content {
+      height: 100vh !important;
+      overflow: hidden !important;
+    }
+
+    .dashboard-content-inner {
+      height: calc(100vh - 80px) !important;
+      overflow: hidden !important;
+      padding: 15px 20px !important;
+      box-sizing: border-box !important;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lld-shell {
+      display: flex;
+      flex: 1;
+      height: 100% !important;
+      min-height: 0; /* flex container sizing fix */
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar: Chat & Patterns */
+    .lld-sidebar {
+      width: 380px;
+      height: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .sidebar-tabs {
+      display: flex;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--card-border);
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 15px;
+      flex: 1;
+      min-height: 0;
+      box-sizing: border-box;
+    }
+
+    .tab-content.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Chat Tab */
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .chat-history {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 5px;
+      min-height: 0; /* ensure it shrinks properly inside flex container */
+    }
+
+    #chatForm {
+      margin-top: auto;
+      flex-shrink: 0;
+      width: 100%;
+    }
+
+    .chat-message {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      max-width: 85%;
+      word-wrap: break-word; /* prevent overflow of long words */
+    }
+
+    .chat-message.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .chat-message.ai {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+    }
+
+    .chat-input-wrap {
+      display: flex;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      resize: none;
+      height: 36px;
+      line-height: 18px;
+    }
+
+    .send-btn {
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .send-btn:hover {
+      background: #0052cc;
+    }
+
+    /* Patterns Tab & Explanation */
+    .system-summary {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 15px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .pattern-card {
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.01);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .pattern-header {
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .pattern-body {
+      padding: 12px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .pattern-code {
+      background: #07070c;
+      padding: 8px;
+      border-radius: 6px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.75rem;
+      color: #34d399;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin-top: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Right Main Panel: Canvas Workspace */
+    .lld-workspace {
+      flex: 1;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .workspace-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.15);
+      z-index: 10;
+    }
+
+    .workspace-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .workspace-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .control-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .control-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Canvas Viewport */
+    .canvas-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      background: #090A0F;
+    }
+
+    .canvas-viewport:active {
+      cursor: grabbing;
+    }
+
+    .canvas-grid {
+      position: absolute;
+      width: 4000px;
+      height: 4000px;
+      left: 0;
+      top: 0;
+      transform-origin: 0 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: auto;
+    }
+
+    /* SVG connections layer */
+    .connections-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Node Card / Box Pattern */
+    .node-card {
+      position: absolute;
+      width: 220px;
+      background: rgba(17, 18, 27, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      cursor: move;
+      z-index: 5;
+      backdrop-filter: blur(8px);
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .node-card:hover {
+      box-shadow: 0 6px 20px rgba(0, 102, 255, 0.2);
+      border-color: rgba(0, 102, 255, 0.4);
+    }
+
+    .node-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .node-header {
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    /* Colors by component types */
+    .type-gateway { background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%); }
+    .type-controller { background: linear-gradient(135deg, #6366F1 0%, #4338CA 100%); }
+    .type-websocket { background: linear-gradient(135deg, #A855F7 0%, #6B21A8 100%); }
+    .type-service { background: linear-gradient(135deg, #EC4899 0%, #BE185D 100%); }
+    .type-cache { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+    .type-db { background: linear-gradient(135deg, #10B981 0%, #047857 100%); }
+    .type-entity { background: linear-gradient(135deg, #6B7280 0%, #374151 100%); }
+
+    .node-type-label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.3);
+      font-weight: 700;
+    }
+
+    .node-body {
+      padding: 10px 12px;
+      font-size: 0.72rem;
+    }
+
+    .node-title-desc {
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .node-section-title {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      margin-top: 6px;
+      margin-bottom: 2px;
+      letter-spacing: 0.02em;
+    }
+
+    .node-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .node-list li {
+      font-family: 'Courier New', Courier, monospace;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    /* Detail Side panel drawer */
+    .detail-panel {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: 280px;
+      background: rgba(17, 18, 27, 0.95);
+      border-left: 1px solid var(--card-border);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -5px 0 25px rgba(0,0,0,0.5);
+      backdrop-filter: blur(12px);
+    }
+
+    .detail-panel.open {
+      transform: translateX(0);
+    }
+
+    .detail-header {
+      padding: 15px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .detail-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .detail-close:hover {
+      color: var(--text-main);
+    }
+
+    .detail-body {
+      padding: 20px;
+      overflow-y: auto;
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    .detail-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-top: 15px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Connection SVG Style */
+    .conn-path {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2px;
+      stroke-dasharray: 4 2;
+      animation: dash 30s linear infinite;
+      pointer-events: visibleStroke;
+      cursor: pointer;
+    }
+
+    .conn-path:hover {
+      stroke-width: 3.5px;
+      stroke: #fff;
+    }
+
+    @keyframes dash {
+      to {
+        stroke-dashoffset: -1000;
+      }
+    }
+
+    .conn-label-bg {
+      fill: #13141F;
+      stroke: var(--card-border);
+      rx: 4;
+      ry: 4;
+    }
+
+    .conn-text {
+      font-family: inherit;
+      font-size: 9px;
+      font-weight: 700;
+      fill: var(--text-muted);
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+
+    .welcome-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(13, 13, 21, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      text-align: center;
+      padding: 20px;
+      transition: opacity 0.3s ease;
+    }
+
+    .welcome-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .welcome-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .welcome-title span {
+      color: var(--accent);
+    }
+
+    .welcome-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 450px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .welcome-options {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .welcome-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .welcome-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .loader-wrap {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .spinner {
+      border: 4px solid rgba(255, 255, 255, 0.05);
+      border-left-color: var(--accent);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 991px) {
+      html, body {
+        height: auto !important;
+        overflow: auto !important;
+      }
+      .dashboard-shell, .dashboard-content {
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .dashboard-content-inner {
+        height: auto !important;
+        overflow: visible !important;
+        min-height: 100vh;
+      }
+      .lld-shell {
+        flex-direction: column;
+        height: auto !important;
+        overflow: visible !important;
+        gap: 15px;
+      }
+      .lld-sidebar {
+        width: 100%;
+        height: 500px;
+        flex-shrink: 0;
+      }
+      .lld-workspace {
+        width: 100%;
+        height: 600px;
+        flex-shrink: 0;
+      }
+      .detail-panel {
+        width: 100%;
+        height: 320px;
+        top: auto;
+        bottom: 0;
+        right: 0;
+        border-left: none;
+        border-top: 1px solid var(--card-border);
+        transform: translateY(100%) !important;
+      }
+      .detail-panel.open {
+        transform: translateY(0) !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <%- include('includes/nav.ejs') %>
+
+  <div class="lld-shell">
+    
+    <!-- Left Panel: Chat & Info -->
+    <aside class="lld-sidebar">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" onclick="switchTab(event, 'chat')"><i class="fas fa-comments"></i> Chat</button>
+        <button class="tab-btn" onclick="switchTab(event, 'patterns')"><i class="fas fa-cubes"></i> Patterns</button>
+      </div>
+
+      <!-- Chat Tab content -->
+      <div id="tab-chat" class="tab-content active">
+        <div class="chat-container">
+          <div class="chat-history" id="chatHistory">
+            <div class="chat-message ai">
+              Hello! Type in what system design or LLD you want to generate. For example: <strong>Google Docs Editor</strong>, <strong>Zomato</strong>, or <strong>Uber</strong>.
+            </div>
+          </div>
+          <form id="chatForm" onsubmit="sendPrompt(event)">
+            <div class="chat-input-wrap">
+              <textarea class="chat-input" id="chatInput" placeholder="Describe the system to build..."></textarea>
+              <button class="send-btn" type="submit" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Patterns Tab Content -->
+      <div id="tab-patterns" class="tab-content">
+        <div class="node-section-title">Architectural Overview</div>
+        <div class="system-summary" id="systemSummary">No system design generated yet. Use the chat tab to generate one!</div>
+        
+        <div class="node-section-title">Applied LLD Patterns</div>
+        <div id="patternsContainer">
+          <!-- Dynamically populated pattern cards -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Workspace Area -->
+    <main class="lld-workspace">
+      
+      <!-- Welcome overlay panel -->
+      <div class="welcome-overlay" id="welcomeOverlay">
+        <h2 class="welcome-title">AI LLD <span>System Designer</span></h2>
+        <p class="welcome-sub">Generate solid object-oriented low-level designs and visual architecture patterns in real-time, rendered as interactive diagrams.</p>
+        <div class="welcome-options">
+          <div class="welcome-card" onclick="quickGenerate('Google Docs Editor')">📝 Google Docs Editor</div>
+          <div class="welcome-card" onclick="quickGenerate('Zomato Delivery')">🍔 Zomato Food Delivery</div>
+          <div class="welcome-card" onclick="quickGenerate('Uber Ride Booking')">🚗 Uber Ride Hailing</div>
+        </div>
+        <div class="welcome-seo-info" style="margin-top: 30px; max-width: 600px; text-align: left; border-top: 1px solid var(--card-border); padding-top: 20px; font-size: 0.8rem; line-height: 1.5; color: var(--text-muted); overflow-y: auto; max-height: 200px; padding-right: 10px;">
+          <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Free LLD Online Website Generator</h3>
+          <p style="margin-bottom: 12px;">Welcome to PDFKro's free <strong>LLD website generator</strong>. If you want to <strong>LLD generate online</strong> for complex systems like Zomato, Uber, or Google Docs, this interactive visual diagram designer automates low-level OOP class relationships and solid design pattern generation.</p>
+          <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Why use our online LLD generator?</h4>
+          <ul style="list-style-type: disc; padding-left: 15px; margin-bottom: 12px;">
+            <li><strong>Automated LLD Generate Online:</strong> Describe what you want in natural language and watch classes, databases, and routes map visually.</li>
+            <li><strong>Canva-Style Visual Editor:</strong> Drag, drop, and rearrange class cards dynamically.</li>
+            <li><strong>Solid OOP & Design Patterns:</strong> Automatically generates pseudo-code and rationale for applying patterns (Observer, Factory, Singleton, etc.).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Spinner loader -->
+      <div class="loader-wrap" id="loaderWrap">
+        <div class="spinner"></div>
+        <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Generating design architecture...</span>
+      </div>
+
+      <!-- Workspace Header -->
+      <div class="workspace-header">
+        <div class="workspace-title" id="workspaceTitle">LLD Diagram Canvas</div>
+        <div class="workspace-controls">
+          <button class="control-btn" onclick="adjustZoom(0.1)" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+          <button class="control-btn" onclick="adjustZoom(-0.1)" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+          <button class="control-btn" onclick="resetView()" title="Fit Screen"><i class="fas fa-expand"></i> Reset View</button>
+          <button class="control-btn" onclick="toggleFullscreen()" id="fullscreenBtn" title="Toggle Fullscreen"><i class="fas fa-expand-arrows-alt"></i> Fullscreen</button>
+          <button class="control-btn" onclick="exportData()" title="Export JSON"><i class="fas fa-download"></i> JSON</button>
+        </div>
+      </div>
+
+      <!-- Canvas Viewport -->
+      <div class="canvas-viewport" id="canvasViewport" onmousedown="startPanning(event)" onwheel="handleWheel(event)">
+        <div class="canvas-grid" id="canvasGrid">
+          
+          <!-- Connections layer -->
+          <svg class="connections-layer" id="connectionsLayer">
+            <defs>
+              <!-- Arrow head definition -->
+              <marker id="arrow" viewBox="0 0 10 10" refX="18" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0066FF" />
+              </marker>
+            </defs>
+            <g id="connectionsGroup"></g>
+          </svg>
+
+          <!-- Nodes container -->
+          <div id="nodesContainer"></div>
+
+        </div>
+      </div>
+
+      <!-- Node Detail Side Panel -->
+      <div class="detail-panel" id="detailPanel">
+        <div class="detail-header">
+          <span style="font-weight: 800; font-size: 0.85rem;" id="detailNodeName">Component Details</span>
+          <button class="detail-close" onclick="closeDetails()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="detail-body">
+          <span class="detail-label">Type</span>
+          <span id="detailNodeType" class="node-type-label" style="display:inline-block; margin-bottom: 10px;">Service</span>
+          
+          <span class="detail-label">Description</span>
+          <p id="detailNodeDesc" style="color: var(--text-muted);">Responsibilities...</p>
+
+          <span class="detail-label">Fields / Properties</span>
+          <ul class="node-list" id="detailNodeProps" style="font-size: 0.78rem;"></ul>
+
+          <span class="detail-label">Methods / Operations</span>
+          <ul class="node-list" id="detailNodeMethods" style="font-size: 0.78rem; color: #60a5fa;"></ul>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  </section>
+  </main>
+  </div>
+
+  <!-- Workspace Canvas Interactions Script -->
+  <script>
+    let activeDesign = null;
+    let chatHistory = [];
+    
+    // Zoom and pan state
+    let zoom = 1.0;
+    let panX = 0;
+    let panY = 0;
+    let isPanning = false;
+    let startX = 0;
+    let startY = 0;
+
+    // Drag and drop state
+    let draggedElement = null;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+
+    function switchTab(e, tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+      if (e && e.currentTarget) {
+        e.currentTarget.classList.add('active');
+      } else {
+        const targetBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => btn.textContent.toLowerCase().includes(tabId));
+        if (targetBtn) targetBtn.classList.add('active');
+      }
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
+
+    // Zoom & pan management
+    const canvasViewport = document.getElementById('canvasViewport');
+    const canvasGrid = document.getElementById('canvasGrid');
+
+    function updateTransform() {
+      canvasGrid.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    }
+
+    function adjustZoom(factor) {
+      zoom = Math.max(0.3, Math.min(2.5, zoom + factor));
+      updateTransform();
+    }
+
+    function resetView() {
+      zoom = 0.95;
+      panX = 0;
+      panY = 0;
+      updateTransform();
+    }
+
+    function handleWheel(e) {
+      e.preventDefault();
+      const zoomFactor = e.deltaY < 0 ? 0.08 : -0.08;
+      adjustZoom(zoomFactor);
+    }
+
+    function startPanning(e) {
+      // Panning triggers on viewport click only, not on node drag
+      if (e.target !== canvasViewport && e.target !== canvasGrid && e.target.tagName !== 'svg' && e.target.tagName !== 'g') return;
+      isPanning = true;
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+      canvasViewport.style.cursor = 'grabbing';
+      
+      document.addEventListener('mousemove', handlePanning);
+      document.addEventListener('mouseup', stopPanning);
+    }
+
+    function handlePanning(e) {
+      if (!isPanning) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      updateTransform();
+    }
+
+    function stopPanning() {
+      isPanning = false;
+      canvasViewport.style.cursor = 'grab';
+      document.removeEventListener('mousemove', handlePanning);
+      document.removeEventListener('mouseup', stopPanning);
+    }
+
+    // Quick trigger
+    function quickGenerate(promptText) {
+      document.getElementById('welcomeOverlay').classList.add('hidden');
+      document.getElementById('chatInput').value = promptText;
+      document.getElementById('sendBtn').click();
+    }
+
+    // API chat sender
+    async function sendPrompt(e) {
+      if (e) e.preventDefault();
+      const inputEl = document.getElementById('chatInput');
+      const prompt = inputEl.value.trim();
+      if (!prompt) return;
+
+      // Add user message to chat history UI
+      addChatMessage('user', prompt);
+      inputEl.value = '';
+
+      // Close details panel and clear viewport nodes
+      closeDetails();
+      
+      // Show spinner loader
+      document.getElementById('welcomeOverlay').classList.add('hidden');
+      document.getElementById('loaderWrap').style.display = 'flex';
+
+      try {
+        const response = await fetch('/api/lld-design', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemPrompt: prompt,
+            history: chatHistory
+          })
+        });
+
+        if (!response.ok) {
+          try {
+            const errData = await response.json();
+            if (errData && errData.fallback) {
+              activeDesign = errData.fallback;
+              renderLLD();
+              addChatMessage('ai', `Displaying offline blueprint for <strong>${activeDesign.systemName}</strong>.`);
+              return;
+            }
+          } catch (_) {}
+          throw new Error('API server returned an error');
+        }
+        
+        const data = await response.json();
+        
+        // Save design data
+        activeDesign = data;
+        
+        // Push message to memory
+        chatHistory.push({ role: 'user', content: prompt });
+        chatHistory.push({ role: 'assistant', content: JSON.stringify(data) });
+
+        // Update UI
+        renderLLD();
+        addChatMessage('ai', `Design for <strong>${data.systemName}</strong> generated successfully! View class cards and drag/edit on canvas.`);
+      } catch (err) {
+        console.error('Error generating design:', err);
+        addChatMessage('ai', `Sorry, failed to generate LLD design automatically. Displaying local fallback blueprint.`);
+        activeDesign = getLocalFallback(prompt);
+        renderLLD();
+      } finally {
+        document.getElementById('loaderWrap').style.display = 'none';
+      }
+    }
+
+    function addChatMessage(role, content) {
+      const chatHistoryEl = document.getElementById('chatHistory');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `chat-message ${role}`;
+      messageDiv.innerHTML = content;
+      chatHistoryEl.appendChild(messageDiv);
+      chatHistoryEl.scrollTop = chatHistoryEl.scrollHeight;
+    }
+
+    // Main Renderer
+    function renderLLD() {
+      if (!activeDesign) return;
+
+      // Update workspace header
+      document.getElementById('workspaceTitle').textContent = activeDesign.systemName;
+      document.getElementById('systemSummary').textContent = activeDesign.explanation;
+
+      // Render tabbed LLD pattern cards
+      const patternsContainer = document.getElementById('patternsContainer');
+      patternsContainer.innerHTML = '';
+      if (Array.isArray(activeDesign.patterns)) {
+        activeDesign.patterns.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'pattern-card';
+          card.innerHTML = `
+            <div class="pattern-header">${p.name}</div>
+            <div class="pattern-body">
+              <p>${p.rationale}</p>
+              ${p.sampleCode ? `<pre class="pattern-code">${escapeHtml(p.sampleCode)}</pre>` : ''}
+            </div>
+          `;
+          patternsContainer.appendChild(card);
+        });
+      }
+
+      // Render boxes (Nodes)
+      const nodesContainer = document.getElementById('nodesContainer');
+      nodesContainer.innerHTML = '';
+      
+      if (Array.isArray(activeDesign.nodes)) {
+        activeDesign.nodes.forEach(n => {
+          const card = document.createElement('div');
+          card.className = `node-card`;
+          card.id = `node-${n.id}`;
+          card.style.left = `${n.x || 100}px`;
+          card.style.top = `${n.y || 100}px`;
+          
+          card.innerHTML = `
+            <div class="node-header type-${n.type || 'service'}">
+              <span>${n.name}</span>
+              <span class="node-type-label">${n.type || 'class'}</span>
+            </div>
+            <div class="node-body">
+              <p class="node-title-desc">${n.description || ''}</p>
+              ${n.properties && n.properties.length ? `
+                <div class="node-section-title">Properties</div>
+                <ul class="node-list">${n.properties.slice(0, 3).map(p => `<li>${escapeHtml(p)}</li>`).join('')}${n.properties.length > 3 ? '<li>...</li>' : ''}</ul>
+              ` : ''}
+              ${n.methods && n.methods.length ? `
+                <div class="node-section-title">Methods</div>
+                <ul class="node-list" style="color: #60a5fa;">${n.methods.slice(0, 3).map(m => `<li>${escapeHtml(m)}</li>`).join('')}${n.methods.length > 3 ? '<li>...</li>' : ''}</ul>
+              ` : ''}
+            </div>
+          `;
+
+          // Mouse dragging events
+          card.addEventListener('mousedown', (e) => startDrag(e, card, n.id));
+          card.addEventListener('click', () => selectNode(n.id));
+
+          nodesContainer.appendChild(card);
+        });
+      }
+
+      // Render lines (Connections)
+      redrawConnections();
+      resetView();
+    }
+
+    // SVG Connection drawing
+    function redrawConnections() {
+      const svgGroup = document.getElementById('connectionsGroup');
+      svgGroup.innerHTML = '';
+      if (!activeDesign || !Array.isArray(activeDesign.connections)) return;
+
+      activeDesign.connections.forEach(c => {
+        const fromCard = document.getElementById(`node-${c.from}`);
+        const toCard = document.getElementById(`node-${c.to}`);
+        if (!fromCard || !toCard) return;
+
+        const w1 = fromCard.offsetWidth;
+        const h1 = fromCard.offsetHeight;
+        const w2 = toCard.offsetWidth;
+        const h2 = toCard.offsetHeight;
+
+        const x1 = fromCard.offsetLeft + w1 / 2;
+        const y1 = fromCard.offsetTop + h1 / 2;
+        const x2 = toCard.offsetLeft + w2 / 2;
+        const y2 = toCard.offsetTop + h2 / 2;
+
+        // Smart routing borders
+        let startX = x1, startY = y1, endX = x2, endY = y2;
+        if (Math.abs(x2 - x1) > Math.abs(y2 - y1)) {
+          startX = x2 > x1 ? fromCard.offsetLeft + w1 : fromCard.offsetLeft;
+          endX = x2 > x1 ? toCard.offsetLeft : toCard.offsetLeft + w2;
+        } else {
+          startY = y2 > y1 ? fromCard.offsetTop + h1 : fromCard.offsetTop;
+          endY = y2 > y1 ? toCard.offsetTop : toCard.offsetTop + h2;
+        }
+
+        // Cubic bezier S-curve routing
+        const dx = Math.abs(endX - startX);
+        let controlX1 = startX;
+        let controlX2 = endX;
+        if (startX !== endX) {
+          controlX1 = startX + (endX - startX) * 0.4;
+          controlX2 = endX - (endX - startX) * 0.4;
+        }
+
+        const pathD = `M ${startX} ${startY} C ${controlX1} ${startY}, ${controlX2} ${endY}, ${endX} ${endY}`;
+        
+        // Draw the path
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', pathD);
+        path.setAttribute('class', 'conn-path');
+        path.setAttribute('marker-end', 'url(#arrow)');
+        svgGroup.appendChild(path);
+
+        // Connection Label mid-point rendering
+        if (c.label) {
+          const midX = (startX + endX) / 2;
+          const midY = (startY + endY) / 2;
+
+          // Label Background rectangle
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', midX - 40);
+          rect.setAttribute('y', midY - 7);
+          rect.setAttribute('width', 80);
+          rect.setAttribute('height', 14);
+          rect.setAttribute('class', 'conn-label-bg');
+          svgGroup.appendChild(rect);
+
+          // Label Text
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', midX);
+          text.setAttribute('y', midY);
+          text.setAttribute('class', 'conn-text');
+          text.textContent = c.label;
+          svgGroup.appendChild(text);
+        }
+      });
+    }
+
+    // Drag operations
+    function startDrag(e, card, nodeId) {
+      if (e.target.closest('a') || e.target.closest('button')) return;
+      e.stopPropagation();
+      
+      draggedElement = card;
+      // Coordinates taking zoom ratio into account
+      dragOffsetX = e.clientX / zoom - card.offsetLeft;
+      dragOffsetY = e.clientY / zoom - card.offsetTop;
+
+      card.classList.add('selected');
+
+      document.addEventListener('mousemove', handleDrag);
+      document.addEventListener('mouseup', stopDrag);
+    }
+
+    function handleDrag(e) {
+      if (!draggedElement) return;
+      const x = Math.max(50, Math.min(3800, e.clientX / zoom - dragOffsetX));
+      const y = Math.max(50, Math.min(3800, e.clientY / zoom - dragOffsetY));
+
+      draggedElement.style.left = `${x}px`;
+      draggedElement.style.top = `${y}px`;
+
+      // Update source nodes coordinates registry
+      const nodeId = draggedElement.id.replace('node-', '');
+      const node = activeDesign.nodes.find(n => n.id === nodeId);
+      if (node) {
+        node.x = x;
+        node.y = y;
+      }
+
+      // Live connections redraw
+      redrawConnections();
+    }
+
+    function stopDrag() {
+      if (draggedElement) {
+        draggedElement.classList.remove('selected');
+        draggedElement = null;
+      }
+      document.removeEventListener('mousemove', handleDrag);
+      document.removeEventListener('mouseup', stopDrag);
+    }
+
+    // Detail Panel Sidebar
+    function selectNode(nodeId) {
+      if (!activeDesign) return;
+      const node = activeDesign.nodes.find(n => n.id === nodeId);
+      if (!node) return;
+
+      document.querySelectorAll('.node-card').forEach(c => c.classList.remove('selected'));
+      document.getElementById(`node-${nodeId}`).classList.add('selected');
+
+      document.getElementById('detailNodeName').textContent = node.name;
+      document.getElementById('detailNodeType').textContent = node.type || 'class';
+      document.getElementById('detailNodeType').className = `node-type-label type-${node.type || 'service'}`;
+      document.getElementById('detailNodeDesc').textContent = node.description || 'No description available.';
+
+      const propsList = document.getElementById('detailNodeProps');
+      propsList.innerHTML = '';
+      if (node.properties && node.properties.length) {
+        node.properties.forEach(p => {
+          const li = document.createElement('li');
+          li.textContent = p;
+          propsList.appendChild(li);
+        });
+      } else {
+        propsList.innerHTML = '<li style="font-style:italic;color:grey;">None</li>';
+      }
+
+      const methodsList = document.getElementById('detailNodeMethods');
+      methodsList.innerHTML = '';
+      if (node.methods && node.methods.length) {
+        node.methods.forEach(m => {
+          const li = document.createElement('li');
+          li.textContent = m;
+          methodsList.appendChild(li);
+        });
+      } else {
+        methodsList.innerHTML = '<li style="font-style:italic;color:grey;">None</li>';
+      }
+
+      document.getElementById('detailPanel').classList.add('open');
+    }
+
+    function closeDetails() {
+      document.getElementById('detailPanel').classList.remove('open');
+      document.querySelectorAll('.node-card').forEach(c => c.classList.remove('selected'));
+    }
+
+    // Export Data JSON handler
+    function exportData() {
+      if (!activeDesign) return;
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(activeDesign, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `${activeDesign.systemName.toLowerCase().replace(/\s+/g, '_')}_lld.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Quick Local Mock generator fallback in case of errors
+    function getLocalFallback(systemName) {
+      return {
+        systemName: `${systemName || 'Google Docs'} LLD Diagram`,
+        explanation: "Static LLD diagram placeholder for connection testing.",
+        nodes: [
+          { id: "gateway", name: "APIGateway", type: "gateway", x: 450, y: 50, description: "Ingress component.", properties: ["- route: Router"], methods: ["+ route()"] },
+          { id: "service", name: "DocService", type: "service", x: 200, y: 220, description: "Logical component.", properties: ["- cache: Cache"], methods: ["+ save()"] },
+          { id: "cache", name: "DocCache", type: "cache", x: 700, y: 220, description: "Cache component.", properties: ["- redis: Client"], methods: ["+ get()"] },
+          { id: "db", name: "DocumentDatabase", type: "db", x: 450, y: 450, description: "Persistent database.", properties: ["- pool: Pool"], methods: ["+ execute()"] }
+        ],
+        connections: [
+          { from: "gateway", to: "service", label: "Forwards" },
+          { from: "service", to: "cache", label: "Resolves" },
+          { from: "service", to: "db", label: "Persists" }
+        ],
+        patterns: [
+          { name: "Singleton Pattern", rationale: "Used for Database connections to preserve resource pool allocations.", sampleCode: "class Database {\n  static getInstance() {\n    if(!this.instance) this.instance = new Database();\n    return this.instance;\n  }\n}" }
+        ]
+      };
+    }
+
+    // Initialize view scale/pan on load
+    resetView();
+
+    function toggleFullscreen() {
+      const workspace = document.querySelector('.lld-workspace');
+      const btn = document.getElementById('fullscreenBtn');
+      
+      if (!document.fullscreenElement) {
+        workspace.requestFullscreen().then(() => {
+          btn.innerHTML = '<i class="fas fa-compress-arrows-alt"></i> Exit';
+        }).catch(err => {
+          console.error(`Error enabling fullscreen: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btn = document.getElementById('fullscreenBtn');
+      if (!document.fullscreenElement) {
+        btn.innerHTML = '<i class="fas fa-expand-arrows-alt"></i> Fullscreen';
+      } else {
+        btn.innerHTML = '<i class="fas fa-compress-arrows-alt"></i> Exit';
+      }
+    });
+  </script>
+</body>
+</html>

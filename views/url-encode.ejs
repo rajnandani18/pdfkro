@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online URL Encoder & Decoder | PDFKro</title>
+    <meta name="description" content="URL encode and decode strings online for free. Safely translate special characters to URL-friendly percentage codes and decode URL paths back to raw text.">
+    <meta name="keywords" content="url encode, url decode, url encoder, url decoder, percent encoding converter">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/url-encode">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/url-encode",
+          "url": "https://pdfkro.com/url-encode",
+          "name": "Free Online URL Encoder & Decoder | PDFKro",
+          "description": "URL encode and decode strings online for free. Safely translate special characters to URL-friendly percentage codes.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro URL Converter",
+          "url": "https://pdfkro.com/url-encode",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "An online URL percent-encoding tool.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">URL Encoder / Decoder</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Convert string characters into percentage-escaped URL values, or decode them back to standard characters.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="textInput" style="font-weight: 600; color: #e9eef8;">Input Text</label>
+                        <textarea id="textInput" class="form-control" rows="10" placeholder="Type or paste query text to process..." style="background: #0b111b; border: 1px solid #243041; color: #e9eef8; border-radius: 8px; padding: 15px; font-size: 1rem; outline: none;"></textarea>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="textOutput" style="font-weight: 600; color: #e9eef8;">Output Result</label>
+                        <textarea id="textOutput" class="form-control" rows="10" readonly placeholder="Result will appear here..." style="background: #111a24; border: 1px solid #22344a; color: #e9eef8; border-radius: 8px; padding: 15px; font-size: 1rem; outline: none;"></textarea>
+                    </div>
+                </div>
+
+                <div class="row align-items-center mb-4 mt-2">
+                    <div class="col-md-6">
+                        <div class="form-group mb-0">
+                            <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                <label class="btn btn-outline-danger active" id="btnEncodeLabel">
+                                    <input type="radio" name="mode" id="btnEncode" checked> Encode
+                                </label>
+                                <label class="btn btn-outline-danger" id="btnDecodeLabel">
+                                    <input type="radio" name="mode" id="btnDecode"> Decode
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-md-right mt-3 mt-md-0">
+                        <span id="errorMsg" style="color: #ff5b5b; font-size: 0.85rem; font-weight: 600; margin-right: 15px; display: none;"></span>
+                        <button onclick="processUrl()" class="btn common-btn pl-5 pr-5" style="border-radius: 6px;">Convert</button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <button id="clearBtn" class="btn btn-outline-secondary pl-4 pr-4" style="border-radius: 6px; color: #9eabc1; border-color: #243041;">Clear All</button>
+                    <button id="copyBtn" class="btn btn-outline-danger pl-4 pr-4" style="border-radius: 6px;">Copy Output</button>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">What is URL Percent Encoding?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        URLs can only contain a specific set of ASCII characters. Special elements like spaces, slashes, questions marks, and ampersands have functional meanings in URL query routing. To include these symbols as raw parameters, they must be converted to percentage codes (e.g. space is converted to <code>%20</code>).
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        Our <strong>URL Converter</strong> processes everything locally, offering full data protection for confidential API tokens or query string strings.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const textInput = document.getElementById('textInput');
+        const textOutput = document.getElementById('textOutput');
+        const btnEncode = document.getElementById('btnEncode');
+        const errorMsg = document.getElementById('errorMsg');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+
+        function processUrl() {
+            const rawVal = textInput.value;
+            if (!rawVal.trim()) return;
+
+            errorMsg.style.display = 'none';
+            errorMsg.textContent = '';
+
+            try {
+                if (btnEncode.checked) {
+                    textOutput.value = encodeURIComponent(rawVal);
+                } else {
+                    textOutput.value = decodeURIComponent(rawVal);
+                }
+            } catch (err) {
+                errorMsg.style.display = 'inline-block';
+                errorMsg.textContent = `Conversion Error: Invalid percentage string`;
+                textOutput.value = '';
+            }
+        }
+
+        clearBtn.addEventListener('click', () => {
+            textInput.value = '';
+            textOutput.value = '';
+            errorMsg.style.display = 'none';
+            errorMsg.textContent = '';
+        });
+
+        copyBtn.addEventListener('click', () => {
+            if (!textOutput.value) return;
+            navigator.clipboard.writeText(textOutput.value);
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.textContent = originalText, 1500);
+        });
+    </script>
+</body>
+</html>

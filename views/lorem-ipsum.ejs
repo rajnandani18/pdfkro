@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <title>Free Online Lorem Ipsum Generator — Premium Placeholder Text | PDFKro</title>
+    <meta name="description" content="Generate Lorem Ipsum dummy placeholder text. Create paragraphs, sentences, words, or lists with customizable lengths. Perfect for web design mocks.">
+    <meta name="keywords" content="lorem ipsum generator, dummy text, placeholder text, lorem ipsum filler, developer text generator">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://pdfkro.com/lorem-ipsum">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/merger.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pdfkro.com/#website",
+          "name": "PDFKro",
+          "url": "https://pdfkro.com/"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdfkro.com/lorem-ipsum",
+          "url": "https://pdfkro.com/lorem-ipsum",
+          "name": "Free Online Lorem Ipsum Generator | PDFKro",
+          "description": "Generate Lorem Ipsum dummy placeholder text. Create paragraphs, sentences, words, or lists.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://pdfkro.com/#website" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "PDFKro Lorem Ipsum Generator",
+          "url": "https://pdfkro.com/lorem-ipsum",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "description": "Generate standard lorem ipsum dummy filler text.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
+    <%- include('includes/analytics') %>
+</head>
+<body>
+    <%- include('includes/nav.ejs') %>
+
+    <div class="container main-container">
+        <h1 class="text-center mt-5 font-weight-bold pt-4 heading-main">Lorem Ipsum Generator</h1>
+        <h5 class="text-center mt-3 font-weight-bold heading-main" style="color: #7a90ab; font-size: 0.95rem;">
+            Generate standard mock filler text to test your UI layouts, designs, and content containers.
+        </h5>
+
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-10">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div style="background: #111a24; border: 1px solid #22344a; border-radius: 8px; padding: 20px;">
+                            <h4 style="font-size: 1.1rem; font-weight: 700; color: #f2f6ff; margin-bottom: 20px;">Generator Options</h4>
+                            
+                            <div class="form-group">
+                                <label for="loremType" style="color: #9eabc1; font-size: 0.88rem;">Generate Type</label>
+                                <select id="loremType" class="form-control" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;">
+                                    <option value="paragraphs">Paragraphs</option>
+                                    <option value="words">Words</option>
+                                    <option value="sentences">Sentences</option>
+                                    <option value="lists">List Items</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="loremCount" style="color: #9eabc1; font-size: 0.88rem;">Count</label>
+                                <input type="number" id="loremCount" class="form-control" value="5" min="1" max="1000" style="background: #0b111b; border: 1px solid #243041; color: #e9eef8;">
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <div class="custom-control custom-checkbox mb-2">
+                                    <input type="checkbox" class="custom-control-input" id="startWithLorem" checked>
+                                    <label class="custom-control-label" for="startWithLorem" style="color: #c5d0e0; font-size: 0.85rem;">Start with 'Lorem ipsum dolor sit amet...'</label>
+                                </div>
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="wrapHtml">
+                                    <label class="custom-control-label" for="wrapHtml" style="color: #c5d0e0; font-size: 0.85rem;">Wrap in HTML Tags (&lt;p&gt; or &lt;li&gt;)</label>
+                                </div>
+                            </div>
+
+                            <button onclick="generateLorem()" class="btn common-btn btn-block" style="border-radius: 6px;">Generate</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="textOutput" style="font-weight: 600; color: #e9eef8;">Generated Lorem Ipsum</label>
+                        <textarea id="textOutput" class="form-control" rows="14" readonly placeholder="Dummy text will generate here..." style="background: #111a24; border: 1px solid #22344a; color: #e9eef8; border-radius: 8px; padding: 15px; font-size: 1rem; outline: none; height: calc(100% - 32px); min-height: 340px;"></textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-5 mt-3">
+                    <div></div>
+                    <button id="copyBtn" class="btn btn-outline-danger pl-5 pr-5" style="border-radius: 6px;">Copy Result</button>
+                </div>
+
+                <hr style="border-top: 1px solid rgba(99,179,237,.1); margin: 40px 0;">
+
+                <div style="background: #0f1724; border: 1px solid #1e2d40; border-radius: 12px; padding: 28px; text-align: left; color: #c5d0e0;">
+                    <h2 style="font-size: 1.4rem; font-weight: 700; color: #f2f6ff; margin-bottom: 16px;">What is Lorem Ipsum?</h2>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 14px;">
+                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. It has been the industry's standard dummy text ever since the 1500s.
+                    </p>
+                    <p style="font-size: .88rem; line-height: 1.7; margin-bottom: 0;">
+                        It is commonly used by web designers, developers, and graphic designers because the distribution of letters mimics real English, preventing visual bias when presenting layouts to clients.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('includes/alltools.ejs') %>
+    <%- include('includes/services.ejs') %>
+    <%- include('includes/howto.ejs') %>
+    <%- include('includes/footer.ejs') %>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const loremType = document.getElementById('loremType');
+        const loremCount = document.getElementById('loremCount');
+        const startWithLorem = document.getElementById('startWithLorem');
+        const wrapHtml = document.getElementById('wrapHtml');
+        const textOutput = document.getElementById('textOutput');
+        const copyBtn = document.getElementById('copyBtn');
+
+        const loremWords = ['lorem', 'ipsum', 'dolor', 'sit', 'amet', 'consectetur', 'adipiscing', 'elit', 'sed', 'do', 'eiusmod', 'tempor', 'incididunt', 'ut', 'labore', 'et', 'dolore', 'magna', 'aliqua', 'enim', 'ad', 'minim', 'veniam', 'quis', 'nostrud', 'exercitation', 'ullamco', 'laboris', 'nisi', 'ut', 'aliquip', 'ex', 'ea', 'commodo', 'consequat', 'duis', 'aute', 'irure', 'dolor', 'in', 'reprehenderit', 'in', 'voluptate', 'velit', 'esse', 'cillum', 'dolore', 'eu', 'fugiat', 'nulla', 'pariatur', 'excepteur', 'sint', 'occaecat', 'cupidatat', 'non', 'proident', 'sunt', 'in', 'culpa', 'qui', 'officia', 'deserunt', 'mollit', 'anim', 'id', 'est', 'laborum'];
+
+        function generateLorem() {
+            const type = loremType.value;
+            const count = parseInt(loremCount.value) || 5;
+            const start = startWithLorem.checked;
+            const html = wrapHtml.checked;
+
+            let result = '';
+
+            if (type === 'words') {
+                let words = [];
+                if (start) {
+                    words = ['Lorem', 'ipsum', 'dolor', 'sit', 'amet'];
+                }
+                while (words.length < count) {
+                    words.push(loremWords[Math.floor(Math.random() * loremWords.length)]);
+                }
+                result = words.slice(0, count).join(' ');
+            } 
+            else if (type === 'sentences') {
+                let sentences = [];
+                for (let i = 0; i < count; i++) {
+                    let s = makeSentence(i === 0 && start);
+                    sentences.push(s);
+                }
+                result = sentences.join(' ');
+            } 
+            else if (type === 'paragraphs') {
+                let paragraphs = [];
+                for (let i = 0; i < count; i++) {
+                    let numSentences = Math.floor(Math.random() * 4) + 4; // 4 to 7 sentences
+                    let sentences = [];
+                    for (let j = 0; j < numSentences; j++) {
+                        sentences.push(makeSentence(i === 0 && j === 0 && start));
+                    }
+                    let p = sentences.join(' ');
+                    if (html) p = `<p>${p}</p>`;
+                    paragraphs.push(p);
+                }
+                result = paragraphs.join(html ? '\n\n' : '\n\n');
+            } 
+            else if (type === 'lists') {
+                let items = [];
+                for (let i = 0; i < count; i++) {
+                    let item = makeSentence(i === 0 && start).replace(/\.$/, '');
+                    if (html) item = `<li>${item}</li>`;
+                    items.push(item);
+                }
+                if (html) {
+                    result = `<ul>\n` + items.map(it => `  ${it}`).join('\n') + `\n</ul>`;
+                } else {
+                    result = items.join('\n');
+                }
+            }
+
+            textOutput.value = result;
+        }
+
+        function makeSentence(isStart) {
+            let sentenceWords = [];
+            if (isStart) {
+                sentenceWords = ['Lorem', 'ipsum', 'dolor', 'sit', 'amet'];
+            }
+            const len = Math.floor(Math.random() * 8) + 6; // 6 to 13 words
+            while (sentenceWords.length < len) {
+                sentenceWords.push(loremWords[Math.floor(Math.random() * loremWords.length)]);
+            }
+            let s = sentenceWords.join(' ');
+            return s.charAt(0).toUpperCase() + s.slice(1) + '.';
+        }
+
+        copyBtn.addEventListener('click', () => {
+            if (!textOutput.value) return;
+            navigator.clipboard.writeText(textOutput.value);
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.textContent = originalText, 1500);
+        });
+    </script>
+</body>
+</html>
